@@ -8,8 +8,14 @@
 </div>
 
 <div class="split">
-  <form method="post" class="card">
+  <form method="post" class="card" enctype="multipart/form-data">
     {% csrf_token %}
+    {% if course.cover_url %}
+      <div class="cover-preview">
+        <p class="small muted" style="margin:0 0 6px">{% trans "Image actuelle de la formation" %}</p>
+        <img src="{{ course.cover_url }}" alt="" width="320" height="180">
+      </div>
+    {% endif %}
     {{ form.as_p }}
     <button class="btn" type="submit">{% trans "Enregistrer" %}</button>
   </form>

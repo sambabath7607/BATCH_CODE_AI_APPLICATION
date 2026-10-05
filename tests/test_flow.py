@@ -263,6 +263,7 @@ class ApiTests(Base):
 
 
 class AITests(Base):
+    @override_settings(ANTHROPIC_API_KEY="")
     def test_not_configured_message(self):
         with self.assertRaisesMessage(AIUnavailable, "ANTHROPIC_API_KEY"):
             ai.tutor_answer(self.student, self.intro, "Qu'est-ce que Python ?")
@@ -306,6 +307,7 @@ class AITests(Base):
         response = self.client.post(reverse("ai:tutor", args=[self.loops.pk]), {"question": "?"})
         self.assertEqual(response.status_code, 403)
 
+    @override_settings(ANTHROPIC_API_KEY="")
     def test_recommendations_page_falls_back_without_ai(self):
         self.client.force_login(self.student)
         self.assertEqual(self.client.get(reverse("ai:recommendations")).status_code, 200)

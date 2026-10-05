@@ -158,14 +158,16 @@ def tutor_answer(user, lesson, question, code=""):
     source = (lesson.content or "")[:MAX_SOURCE_CHARS]
     return ask(
         user, "tutor",
-        "Réponds à la question de l'étudiant en t'appuyant d'abord sur la leçon. "
-        "Si la question sort du sujet du cours, dis-le poliment et reviens à la leçon. "
+        "Réponds à la question de l'étudiant. Appuie-toi sur la leçon quand elle est pertinente, "
+        "et complète librement avec tes propres connaissances (explications, exemples, notions voisines) "
+        "quand la leçon ne suffit pas, est vide ou illisible, ou quand la question va au-delà du cours. "
+        "Dans ce cas, précise brièvement ce qui vient de la leçon et ce qui est un complément. "
         "Si un <code_etudiant> est fourni, repère l'erreur et explique-la sans écrire toute la solution à la place de l'étudiant. "
-        "Reste sous 200 mots.\n"
+        "Reste sous 300 mots.\n"
         f"<cours titre=\"{lesson.title}\">\n{source or '(leçon sans texte : vidéo ou PDF)'}\n</cours>\n"
         + (f"<code_etudiant langage=\"{lesson.code_language}\">\n{code.strip()[:4000]}\n</code_etudiant>\n" if code.strip() and lesson.kind == "code" else "")
         + f"<question_etudiant>\n{question}\n</question_etudiant>",
-        max_tokens=700,
+        max_tokens=1000,
     )
 
 

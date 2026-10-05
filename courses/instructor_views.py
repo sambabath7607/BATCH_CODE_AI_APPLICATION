@@ -101,7 +101,7 @@ def earnings(request):
 
 @instructor_required
 def course_create(request):
-    form = CourseForm(request.POST or None)
+    form = CourseForm(request.POST or None, request.FILES or None)
     if request.method == "POST" and form.is_valid():
         course = form.save(commit=False)
         course.instructor = request.user
@@ -114,9 +114,12 @@ def course_create(request):
 @instructor_required
 def course_edit(request, pk):
     course = _owned_course(request.user, pk)
-    form = CourseForm(request.POST or None, instance=course)
+    old_cover = course.cover_image.name
+    form = CourseForm(request.POST or None, request.FILES or None, instance=course)
     if request.method == "POST" and form.is_valid():
         form.save()
+        if old_cover and old_cover != course.cover_image.name:
+            course.cover_image.storage.delete(old_cover)  # image remplacée ou retirée
         messages.success(request, gettext("Cours enregistré."))
         return redirect("courses:course_edit", pk=course.pk)
     modules = course.modules.prefetch_related("lessons")

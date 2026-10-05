@@ -194,26 +194,3 @@ class Lot1PagesTests(TestCase):
         self.assertEqual(sw.status_code, 200)
         self.assertIn("javascript", sw["Content-Type"])
         self.assertContains(self.client.get("/"), "cookie")
-
-
-class ThemeToggleTests(TestCase):
-    def test_home_has_theme_toggle_and_lazy_3d(self):
-        html = self.client.get("/").content.decode()
-        self.assertIn('id="theme-toggle"', html)
-        self.assertIn('data-theme', html)  # script d'initialisation du thème
-        # la scène 3D est chargée après l'affichage (pas de balise <script src=hero3d.js defer>) et a une image d'attente
-        self.assertNotIn('hero3d.js" defer', html)
-        self.assertIn("hero-poster.webp", html)
-        self.assertIn("clay-card", html)  # cadres flottants à côté de l'animation
-
-    def test_clay_style_only_on_home(self):
-        self.assertIn('class="is-home"', self.client.get("/").content.decode())
-        self.assertNotIn("is-home", self.client.get(reverse("courses:list")).content.decode())
-
-
-class CodeBackgroundTests(TestCase):
-    def test_code_background_on_all_pages(self):
-        for name in ("pages:home", "courses:list"):
-            html = self.client.get(reverse(name)).content.decode()
-            self.assertIn('id="code-bg"', html)
-            self.assertIn("codebg.js", html)

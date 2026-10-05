@@ -1,0 +1,1 @@
+<div class="cover{% if course.cover_url %} has-image{% endif %}"{% if hidden %} aria-hidden="true"{% endif %}>{% if course.cover_url %}<img src="{{ course.cover_url }}" alt="" loading="lazy" decoding="async">{% endif %}<span>{{ course.category|default:"Formation" }}</span></div>

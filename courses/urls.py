@@ -10,6 +10,7 @@ urlpatterns = [
     path("formations/", views.course_list, name="list"),
     path("cours/<slug:slug>/", views.course_detail, name="detail"),
     path("cours/<slug:slug>/avis/", views.review_create, name="review"),
+    path("cours/<slug:slug>/image/", views.course_cover, name="cover"),
     # espace professeur
     path("professeur/", iv.dashboard, name="instructor_dashboard"),
     path("professeur/revenus/", iv.earnings, name="instructor_earnings"),

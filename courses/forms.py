@@ -4,14 +4,26 @@ from django import forms
 from .models import Course, Lesson, Module, Resource, Review
 
 MAX_PDF_BYTES = 20 * 1024 * 1024
+MAX_COVER_BYTES = 5 * 1024 * 1024
+COVER_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")
 
 
 class CourseForm(forms.ModelForm):
     class Meta:
         model = Course
-        fields = ("title", "subtitle", "category", "level", "price", "description")
-        labels = {"title": "Titre", "subtitle": "Sous-titre", "category": gettext_lazy("Catégorie"), "level": "Niveau", "price": "Prix ($)", "description": "Description"}
-        widgets = {"description": forms.Textarea(attrs={"rows": 6})}
+        fields = ("title", "subtitle", "category", "level", "price", "cover_image", "description")
+        labels = {"title": "Titre", "subtitle": "Sous-titre", "category": gettext_lazy("Catégorie"), "level": "Niveau", "price": "Prix ($)", "cover_image": gettext_lazy("Image de la formation (affichée dans les cartes)"), "description": "Description"}
+        help_texts = {"cover_image": gettext_lazy("JPG, PNG ou WebP, 5 Mo maximum. Format paysage conseillé (ex. 1200 × 675).")}
+        widgets = {"description": forms.Textarea(attrs={"rows": 6}), "cover_image": forms.ClearableFileInput(attrs={"accept": "image/jpeg,image/png,image/webp"})}
+
+    def clean_cover_image(self):
+        image = self.cleaned_data.get("cover_image")
+        if image and hasattr(image, "size"):
+            if not image.name.lower().endswith(COVER_EXTENSIONS):
+                raise forms.ValidationError(gettext("Formats acceptés : JPG, PNG ou WebP."))
+            if image.size > MAX_COVER_BYTES:
+                raise forms.ValidationError(gettext("L'image dépasse 5 Mo."))
+        return image
 
     def clean_price(self):
         price = self.cleaned_data["price"]

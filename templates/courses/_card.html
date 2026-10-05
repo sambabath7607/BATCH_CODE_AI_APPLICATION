@@ -1,5 +1,5 @@
 {% load i18n %}<a class="card course-card" href="{{ course.get_absolute_url }}">
-  <div class="cover">{{ course.category|default:"Formation" }}</div>
+  {% include "courses/_cover.html" %}
   <h3>{{ course.title }}</h3>
   <p class="small muted" style="margin:0">{{ course.subtitle }}</p>
   <p class="meta"><span>{{ course.instructor }}</span><span class="tag">{{ course.get_level_display }}</span></p>

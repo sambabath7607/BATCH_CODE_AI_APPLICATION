@@ -35,7 +35,7 @@
     </tbody>
   </table></div>
 {% else %}
-  <div class="notice">{% trans "Vous n'avez pas encore de cours." %} <a href="{% url 'courses:course_create' %}">{% trans "Créez le premier" %}</a>{% if TEACHER_SIGNUP_ENABLED %} {% trans "ou" %} <a href="{% url 'courses:list' %}">{% trans "postulez pour enseigner dans une formation existante" %}</a> {% trans "(bouton sur la page de la formation)." %}{% else %}.{% endif %}</div>
+  <div class="notice">{% trans "Vous n'avez pas encore de cours." %} <a href="{% url 'courses:course_create' %}">{% trans "Créez le premier" %}</a> {% trans "ou" %} <a href="{% url 'courses:list' %}">{% trans "postulez pour enseigner dans une formation existante" %}</a> {% trans "(bouton sur la page de la formation)." %}</div>
 {% endif %}
 
 {% if teaching %}

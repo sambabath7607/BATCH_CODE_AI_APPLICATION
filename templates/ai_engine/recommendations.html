@@ -11,7 +11,7 @@
     <div class="grid">
       {% for p in picks %}
         <a class="card course-card" href="{{ p.course.get_absolute_url }}">
-          <div class="cover">{{ p.course.category|default:"Formation" }}</div>
+          {% include "courses/_cover.html" with course=p.course %}
           <h3>{{ p.course.title }}</h3>
           <p class="small muted" style="margin:0">{{ p.reason }}</p>
           <span class="price{% if p.course.is_free %} free{% endif %}">{% if p.course.is_free %}{% trans "Gratuit" %}{% else %}{{ p.course.price|floatformat:2 }} ${% endif %}</span>

@@ -79,7 +79,7 @@
     <div class="grid">
       {% for course in suggestions %}
         <a class="card course-card" href="{{ course.get_absolute_url }}">
-          <div class="cover">{{ course.category|default:"Formation" }}</div>
+          {% include "courses/_cover.html" %}
           <h3>{{ course.title }}</h3>
           <span class="price{% if course.is_free %} free{% endif %}">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} $ {% endif %}</span>
         </a>

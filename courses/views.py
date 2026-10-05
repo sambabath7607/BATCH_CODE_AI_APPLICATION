@@ -4,7 +4,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Q
-from django.http import Http404, HttpResponse, HttpResponseBadRequest
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
@@ -99,6 +99,26 @@ def course_detail(request, slug):
             "rating_count": course.reviews.count(),
         },
     )
+
+
+COVER_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
+
+
+def course_cover(request, slug):
+    """Image de couverture : publique pour un cours publié, réservée à l'équipe du cours sinon."""
+    course = get_object_or_404(Course, slug=slug)
+    if not course.cover_image or (not course.is_published and not can_teach_course(request.user, course)):
+        raise Http404
+    content_type = COVER_TYPES.get(course.cover_image.name.rsplit(".", 1)[-1].lower())
+    if not content_type:
+        raise Http404
+    try:
+        resp = FileResponse(course.cover_image.open("rb"), content_type=content_type)
+    except OSError:
+        raise Http404
+    # L'adresse change à chaque modification du cours (?v=…) : on peut la garder longtemps en cache.
+    resp["Cache-Control"] = ("public" if course.is_published else "private") + ", max-age=604800"
+    return resp
 
 
 @login_required

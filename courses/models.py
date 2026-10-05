@@ -41,6 +41,7 @@ class Course(models.Model):
     slug = models.SlugField(max_length=220, unique=True, blank=True)
     subtitle = models.CharField("Sous-titre", max_length=250, blank=True)
     description = models.TextField(blank=True)
+    cover_image = models.ImageField(gettext_lazy("Image de la formation"), upload_to="courses/covers/", blank=True)
     level = models.CharField(max_length=14, choices=Level.choices, default=Level.BEGINNER)
     price = models.DecimalField("Prix", max_digits=8, decimal_places=2, default=Decimal("0.00"))
     is_published = models.BooleanField(gettext_lazy("Publié"), default=False)
@@ -75,6 +76,13 @@ class Course(models.Model):
 
     def get_absolute_url(self):
         return reverse("courses:detail", args=[self.slug])
+
+    @property
+    def cover_url(self):
+        """Adresse de l'image de couverture (servie par une vue : media/ n'est pas public), ou chaîne vide."""
+        if not self.cover_image:
+            return ""
+        return f"{reverse('courses:cover', args=[self.slug])}?v={int(self.updated_at.timestamp())}"
 
     @property
     def is_free(self):

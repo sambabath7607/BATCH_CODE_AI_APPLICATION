@@ -21,7 +21,8 @@ Django + Django REST Framework. Paiement par **Stripe (mode test)**, assistance 
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
-cp .env.example .env            # puis renseignez vos clés (voir « Configuration ») ; le fichier .env est lu automatiquement au démarrage
+cp .env.example .env            # puis renseignez vos clés (voir « Configuration »)
+set -a; source .env; set +a
 
 python manage.py migrate
 python manage.py createsuperuser   # compte administrateur
@@ -152,7 +153,7 @@ Les réglages de sécurité s'activent tout seuls quand `DJANGO_DEBUG=0` (redire
 ## Tests et vérifications
 
 ```bash
-DJANGO_TESTING=1 python manage.py test tests      # 321 tests
+DJANGO_TESTING=1 python manage.py test tests      # 316 tests
 python manage.py check
 python manage.py makemigrations --check --dry-run
 ```
@@ -209,13 +210,3 @@ tests/         tests automatiques
 - **Application mobile** : testée dans le navigateur contre l'API ; **jamais sur un appareil réel**. La publication sur l'App Store et Google Play demande vos comptes développeur (Apple : 99 $/an, Google : 25 $ une fois) et une revue des magasins.
 - **Stockage cloud (S3)** des fichiers, **suivi des erreurs** (Sentry) : à ajouter selon votre hébergeur.
 - **Paiement réel** : Stripe n'a été testé qu'avec des simulations ; faites un achat en mode test avec vos clés avant le lancement.
-
-
-## Thème clair / sombre et performance de l'accueil
-
-- Une bascule soleil/lune dans le menu change le thème. Le choix est mémorisé dans le navigateur ; sans choix, le site suit le réglage de l'appareil. Les couleurs sont des variables CSS dans `static/css/app.css` (bloc `:root[data-theme="light"]`). L'éditeur de code reste sombre dans les deux thèmes.
-- La scène 3D de l'accueil (`frontend/hero3d.src.js`, Three.js) montre un ordinateur, un cerveau en réseau de neurones, les icônes Python, JavaScript et Django et une base de données. Elle est animée en continu et suit légèrement la souris. Le script (`static/js/hero3d.js`, ~580 Ko, ~150 Ko compressé) est chargé juste après l'affichage de la page, sans la bloquer. En attendant, l'image `static/img/hero-poster.webp` (la première image de la scène) reste affichée ; avec « mouvement réduit » ou « économie de données », c'est elle qui reste. En production (`DJANGO_DEBUG=0`), WhiteNoise compresse les fichiers statiques.
-- Trois cadres 3D flottants (quiz, assistant IA, certificat) sont placés à côté de la scène (`.clay-float` dans `templates/pages/home.html`, styles en bas de `static/css/app.css`). Le style « argile » (cartes et encadrés arrondis, relief doux, variables `--clay-*`) ne s'applique qu'à la page d'accueil, grâce à la classe `is-home` sur `<body>` ; les autres pages gardent le style habituel.
-- Pour modifier la scène : `cd frontend && npm install && npm run build`, puis, le site étant lancé, `python tools/make_poster.py http://127.0.0.1:8000` régénère l'image d'attente.
-- Le fond de toutes les pages est un dégradé qui bouge lentement (`bg-drift` dans `static/css/app.css`, 32 s, désactivé avec « mouvement réduit »). Les couleurs viennent des variables `--glow-1` à `--glow-3` ; en thème clair : blanc très clair avec touches bleues.
-- Par-dessus ce dégradé, des lignes de code défilent doucement sur toutes les pages (`static/js/codebg.js`, canvas `#code-bg`). Il est chargé après la page, mis en pause quand l'onglet est caché et désactivé avec « mouvement réduit » ou l'économie de données. Pour le changer, modifiez `SNIPPETS` (le texte) et `COLORS` (les couleurs) dans ce fichier.

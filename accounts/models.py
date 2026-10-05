@@ -27,6 +27,9 @@ class User(AbstractUser):
     )
 
     language = models.CharField(max_length=5, blank=True, editable=False)  # langue des courriels et notifications
+    last_seen = models.DateTimeField(gettext_lazy("Dernière activité"), null=True, blank=True, editable=False)
+
+    ONLINE_MINUTES = 5  # actif dans les 5 dernières minutes = « en ligne »
 
     def save(self, *args, **kwargs):
         if not self.language:
@@ -46,6 +49,14 @@ class User(AbstractUser):
     @property
     def is_platform_admin(self):
         return self.role == self.Role.ADMIN or self.is_superuser
+
+    @property
+    def is_online(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        return bool(self.last_seen and self.last_seen >= timezone.now() - timedelta(minutes=self.ONLINE_MINUTES))
 
     def __str__(self):
         return self.get_full_name() or self.username

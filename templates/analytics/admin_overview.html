@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Cours et professeurs" %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% trans "Cours et professeurs" %}</h1>
+  <span class="row">
+    <a class="btn secondary small" href="{% url 'analytics:admin_dashboard' %}">{% trans "Statistiques" %}</a>
+    <a class="btn secondary small" href="{% url 'admin:index' %}">{% trans "Administration Django" %}</a>
+  </span>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ course_total }}</b><span>{% trans "cours sur la plateforme" %}</span></div>
+  <div class="stat"><b>{{ teachers|length }}</b><span>{% trans "professeurs inscrits" %}</span></div>
+  <div class="stat"><b>{{ online_count }}</b><span>{% blocktrans with m=online_minutes trimmed %}professeurs en ligne (actifs depuis moins de {{ m }} min){% endblocktrans %}</span></div>
+</div>
+
+<section style="margin-top:28px">
+  <h2>{% trans "Professeurs" %}</h2>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th>{% trans "Statut" %}</th><th>{% trans "Professeur" %}</th><th>{% trans "Courriel" %}</th>
+      <th class="num">{% trans "Cours" %}</th><th class="num">{% trans "Publiés" %}</th><th>{% trans "Dernière activité" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for t in teachers %}
+      <tr>
+        <td>{% if t.is_online %}<span class="presence on">{% trans "En ligne" %}</span>{% else %}<span class="presence">{% trans "Hors ligne" %}</span>{% endif %}</td>
+        <td><a href="{% url 'instructor_profile' t.username %}">{{ t }}</a>{% if t.get_full_name %} <span class="muted small">@{{ t.username }}</span>{% endif %}</td>
+        <td class="small"><a href="mailto:{{ t.email }}">{{ t.email }}</a></td>
+        <td class="num">{{ t.n_courses }}</td>
+        <td class="num">{{ t.n_published }}</td>
+        <td class="small">{% if t.is_online %}{% trans "maintenant" %}{% elif t.last_seen %}{% blocktrans with since=t.last_seen|timesince trimmed %}il y a {{ since }}{% endblocktrans %}{% elif t.last_login %}{% blocktrans with since=t.last_login|timesince trimmed %}connexion il y a {{ since }}{% endblocktrans %}{% else %}<span class="muted">{% trans "jamais connecté" %}</span>{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="muted">{% trans "Aucun professeur inscrit." %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section style="margin-top:36px">
+  <div class="row between">
+    <h2>{% trans "Tous les cours" %}</h2>
+    <form method="get" class="row filters" role="search">
+      <label for="ov-q" class="sr-only">{% trans "Rechercher" %}</label>
+      <input id="ov-q" type="search" name="q" value="{{ q }}" placeholder="{% trans "Titre ou professeur" %}">
+      <label for="ov-status" class="sr-only">{% trans "Statut" %}</label>
+      <select id="ov-status" name="statut">
+        <option value="">{% trans "Tous les statuts" %}</option>
+        <option value="publies"{% if selected_status == "publies" %} selected{% endif %}>{% trans "Publiés" %}</option>
+        <option value="brouillons"{% if selected_status == "brouillons" %} selected{% endif %}>{% trans "Non publiés" %}</option>
+      </select>
+      <button class="btn small" type="submit">{% trans "Filtrer" %}</button>
+    </form>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr>
+      <th>{% trans "Cours" %}</th><th>{% trans "Professeur" %}</th><th>{% trans "Catégorie" %}</th><th>{% trans "Niveau" %}</th>
+      <th class="num">{% trans "Prix" %}</th><th class="num">{% trans "Leçons" %}</th><th class="num">{% trans "Étudiants" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Créé le" %}</th>
+    </tr></thead>
+    <tbody>
+    {% for c in courses %}
+      <tr>
+        <td><a href="{{ c.get_absolute_url }}">{{ c.title }}</a> <a class="small" href="{% url 'courses:course_edit' c.pk %}">{% trans "modifier" %}</a></td>
+        <td>{{ c.instructor }}</td>
+        <td class="small">{{ c.category|default:"—" }}</td>
+        <td class="small">{{ c.get_level_display }}</td>
+        <td class="num">{% if c.is_free %}{% trans "Gratuit" %}{% else %}{{ c.price|floatformat:2 }} ${% endif %}</td>
+        <td class="num">{{ c.n_lessons }}</td>
+        <td class="num">{{ c.n_students }}</td>
+        <td><span class="tag">{% if c.is_published %}{% trans "Publié" %}{% else %}{{ c.get_review_status_display }}{% endif %}</span></td>
+        <td class="small">{{ c.created_at|date:"j M Y" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="9" class="muted">{% trans "Aucun cours ne correspond." %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endblock %}

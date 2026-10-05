@@ -7,34 +7,13 @@ Les secrets et clés d'API se lisent dans les variables d'environnement
 from decimal import Decimal
 import os
 from pathlib import Path
+from dotenv import load_dotenv   # ← AJOUTER ICI
+
+load_dotenv()                    # ← AJOUTER ICI
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-def _load_dotenv(path):
-    """Lit le fichier .env (lignes CLE=valeur) sans écraser les variables déjà définies.
-
-    Sur l'hébergeur, les variables viennent du tableau de bord : le fichier n'existe pas et
-    cette fonction ne fait rien. En local, elle évite d'exporter chaque variable à la main.
-    """
-    try:
-        lines = path.read_text(encoding="utf-8-sig").splitlines()
-    except OSError:
-        return
-    for line in lines:
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, _, value = line.partition("=")
-        key, value = key.strip(), value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
-        if key and value:
-            os.environ.setdefault(key, value)
-
-
-if not os.environ.get("DJANGO_TESTING"):
-    _load_dotenv(BASE_DIR / ".env")
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def env(name, default=""):
@@ -76,6 +55,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "config.middleware.LastSeenMiddleware",  # « en ligne » sur la page administrateur
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -131,12 +111,6 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
-if not DEBUG:
-    # En production, WhiteNoise compresse les fichiers statiques (gzip) : la scène 3D passe de ~595 Ko à ~150 Ko.
-    STORAGES = {
-        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
-        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
-    }
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
@@ -158,8 +132,6 @@ CURRENCY = env("CURRENCY", "cad")
 REQUIRE_VERIFIED_EMAIL = env("REQUIRE_VERIFIED_EMAIL", "0" if DEBUG else "1") == "1"
 # 1 = un professeur ne publie un nouveau cours qu'après validation par un administrateur.
 COURSE_REVIEW_REQUIRED = env("COURSE_REVIEW_REQUIRED", "0") == "1"
-# 1 = les visiteurs peuvent s'inscrire comme professeur. 0 (défaut) = inscription étudiant seulement.
-TEACHER_SIGNUP_ENABLED = env("TEACHER_SIGNUP_ENABLED", "0") == "1"
 # Taxes : "TPS:5,TVQ:9.975". Vide = aucune taxe. Les numéros d'inscription s'affichent sur la facture.
 TAX_RATES = [
     (name.strip(), Decimal(rate))

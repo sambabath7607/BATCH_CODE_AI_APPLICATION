@@ -2,7 +2,7 @@
 {% load i18n %}
 {% block title %}{% trans "Statistiques" %}{% endblock %}
 {% block content %}
-<div class="row between"><h1>{% trans "Statistiques de la plateforme" %}</h1><a class="btn secondary small" href="{% url 'admin:index' %}">{% trans "Administration Django" %}</a></div>
+<div class="row between"><h1>{% trans "Statistiques de la plateforme" %}</h1><span class="row"><a class="btn secondary small" href="{% url 'analytics:admin_overview' %}">{% trans "Cours et professeurs" %}</a><a class="btn secondary small" href="{% url 'admin:index' %}">{% trans "Administration Django" %}</a></span></div>
 
 <div class="stats">
   <div class="stat"><b>{{ total_users }}</b><span>{% blocktrans with student=users_by_role.student|default:0 instructor=users_by_role.instructor|default:0 trimmed %}utilisateurs ({{ student }} étudiants, {{ instructor }} professeurs){% endblocktrans %}</span></div>

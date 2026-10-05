@@ -31,7 +31,7 @@ class CourseListSerializer(serializers.ModelSerializer):
         model = Course
         fields = (
             "id", "slug", "title", "subtitle", "category", "instructor", "level", "level_label",
-            "price", "average_rating", "student_count", "lesson_count",
+            "price", "average_rating", "student_count", "lesson_count", "cover_url",
         )
 
 

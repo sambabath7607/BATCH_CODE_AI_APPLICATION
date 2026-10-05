@@ -1,6 +1,25 @@
+from datetime import timedelta
+
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.middleware.locale import LocaleMiddleware
-from django.utils import translation
+from django.utils import timezone, translation
+
+
+class LastSeenMiddleware:
+    """Note la dernière activité de l'utilisateur connecté (au plus une écriture par minute)."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        user = getattr(request, "user", None)
+        if user is not None and user.is_authenticated:
+            now = timezone.now()
+            if not user.last_seen or now - user.last_seen > timedelta(minutes=1):
+                get_user_model().objects.filter(pk=user.pk).update(last_seen=now)
+                user.last_seen = now
+        return self.get_response(request)
 
 
 class SiteLocaleMiddleware(LocaleMiddleware):

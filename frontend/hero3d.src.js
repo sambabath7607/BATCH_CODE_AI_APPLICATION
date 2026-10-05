@@ -6,20 +6,18 @@ const BLUE = 0x2d7bff;
 const GREEN = 0x35d07f;
 const CYAN = 0x38d6c9;
 const VIOLET = 0x7c5cff;
-const PY_BLUE = 0x1f8bff;
-const JS_GREEN = 0x1fbf4a;
-const DJ_PURPLE = 0x8b4be8;
-const SQL_AMBER = 0xffa11a;
-const IA_ORANGE = 0xff6a13;
-const BRAIN_YELLOW = 0xeee34a;
-const GOLD = 0xffb81c;
 
-const POSTER = location.search.includes("poster"); // outil tools/make_poster.py : image d'attente
+// Couleurs du cerveau : lumineuses sur fond sombre, foncées et contrastées sur fond clair.
+const BRAIN_DARK = { core: 0xffffff, green: GREEN, cyan: CYAN, line: CYAN, lineOpacity: 0.34, pulse: 0xbafcf3, ring: CYAN };
+const BRAIN_LIGHT = { core: 0x1e3a8a, green: 0x0f8a4f, cyan: 0x0b6f86, line: 0x1565a8, lineOpacity: 0.45, pulse: 0x2d7bff, ring: 0x1565a8 };
+const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
+
 const host = document.getElementById("hero-3d");
 if (host) {
+  // La police est préchargée par la page : l'attente est courte, et bornée pour ne pas retarder la scène.
   const fontsReady =
     document.fonts && document.fonts.load
-      ? Promise.race([document.fonts.load("800 64px Poppins"), new Promise((r) => setTimeout(r, 1500))])
+      ? Promise.race([document.fonts.load("800 64px Poppins"), new Promise((r) => setTimeout(r, 300))])
       : Promise.resolve();
   fontsReady.catch(() => {}).then(() => start(host));
 }
@@ -47,7 +45,7 @@ function canvas(w, h) {
 function texture(c) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
+  t.anisotropy = 8;
   return t;
 }
 
@@ -197,31 +195,19 @@ function labelTexture(text, hex, fontSize) {
   const s = 256;
   const c = canvas(s, s);
   const g = c.getContext("2d");
-  const face = g.createLinearGradient(0, 14, 0, s - 14);
-  face.addColorStop(0, `rgb(${rgb(lighten(hex, 0.28))})`);
-  face.addColorStop(1, `rgb(${rgb(hex)})`);
-  g.fillStyle = face;
+  g.fillStyle = "#0b1642";
   g.beginPath();
   g.roundRect(14, 14, s - 28, s - 28, 40);
   g.fill();
-  g.strokeStyle = "rgba(255,255,255,.55)";
-  g.lineWidth = 6;
+  g.strokeStyle = `rgb(${rgb(hex)})`;
+  g.lineWidth = 7;
   g.stroke();
-  g.fillStyle = "#ffffff";
-  g.shadowColor = "rgba(0,0,0,.35)";
-  g.shadowBlur = 8;
-  g.shadowOffsetY = 4;
+  g.fillStyle = `rgb(${rgb(hex)})`;
   g.font = `800 ${fontSize}px Poppins, Inter, system-ui, sans-serif`;
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(text, s / 2, s / 2 + 8);
   return texture(c);
-}
-
-function lighten(hex, amount) {
-  const r = (hex >> 16) & 255, gg = (hex >> 8) & 255, b = hex & 255;
-  const f = (v) => Math.round(v + (255 - v) * amount);
-  return (f(r) << 16) | (f(gg) << 8) | f(b);
 }
 
 /* -------------------------------------------------------------------- objets */
@@ -328,27 +314,29 @@ function buildBrain() {
   const group = new THREE.Group();
   const lines = new THREE.LineSegments(
     new THREE.BufferGeometry().setFromPoints(segments),
-    new THREE.LineBasicMaterial({ color: 0xe0a800, transparent: true, opacity: 0.6, depthWrite: false })
+    new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false })
   );
   group.add(lines);
 
   const colors = new Float32Array(pts.length * 3);
   const tint = new THREE.Color();
-  pts.forEach((_, i) => {
-    tint.set(i % 7 === 0 ? 0xfff2a8 : i % 3 === 0 ? 0xf0b400 : 0xe6b800);
-    colors.set([tint.r, tint.g, tint.b], i * 3);
-  });
+  function paintNodes(palette) {
+    pts.forEach((_, i) => {
+      tint.set(i % 7 === 0 ? palette.core : i % 3 === 0 ? palette.green : palette.cyan);
+      colors.set([tint.r, tint.g, tint.b], i * 3);
+    });
+  }
+  paintNodes(BRAIN_DARK);
   const nodeGeo = new THREE.BufferGeometry().setFromPoints(pts);
   nodeGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  group.add(
-    new THREE.Points(
-      nodeGeo,
-      new THREE.PointsMaterial({
-        size: 0.15, map: glowTexture(0xffffff), vertexColors: true, transparent: true, depthWrite: false,
-        sizeAttenuation: true,
-      })
-    )
+  const nodes = new THREE.Points(
+    nodeGeo,
+    new THREE.PointsMaterial({
+      size: 0.13, map: glowTexture(0xffffff), vertexColors: true, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, sizeAttenuation: true,
+    })
   );
+  group.add(nodes);
 
   // impulsions lumineuses qui voyagent de neurone en neurone
   const pulses = Array.from({ length: 16 }, () => {
@@ -357,15 +345,14 @@ function buildBrain() {
   });
   const pulseGeo = new THREE.BufferGeometry();
   pulseGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pulses.length * 3), 3));
-  group.add(
-    new THREE.Points(
-      pulseGeo,
-      new THREE.PointsMaterial({
-        size: 0.34, map: glowTexture(0xffffff), color: 0xbafcf3, transparent: true, depthWrite: false,
-        blending: THREE.AdditiveBlending, sizeAttenuation: true,
-      })
-    )
+  const pulsePoints = new THREE.Points(
+    pulseGeo,
+    new THREE.PointsMaterial({
+      size: 0.34, map: glowTexture(0xffffff), color: 0xbafcf3, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, sizeAttenuation: true,
+    })
   );
+  group.add(pulsePoints);
   const tmp = new THREE.Vector3();
   group.userData.update = (dt) => {
     const arr = pulseGeo.attributes.position.array;
@@ -385,7 +372,25 @@ function buildBrain() {
     pulseGeo.attributes.position.needsUpdate = true;
   };
   group.userData.update(0);
-  group.add(glowSprite(BRAIN_YELLOW, 5.4, 0.36));
+  const halo = glowSprite(CYAN, 5.4, 0.42);
+  group.add(halo);
+
+  /* En mode clair, le mélange additif disparaît sur le fond pâle : couleurs foncées et mélange normal. */
+  group.userData.setTheme = (light) => {
+    const palette = light ? BRAIN_LIGHT : BRAIN_DARK;
+    const blending = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+    [lines, nodes, pulsePoints, halo].forEach((obj) => {
+      obj.material.blending = blending;
+      obj.material.needsUpdate = true;
+    });
+    lines.material.color.set(palette.line);
+    lines.material.opacity = palette.lineOpacity;
+    paintNodes(palette);
+    nodeGeo.attributes.color.needsUpdate = true;
+    nodes.material.size = light ? 0.15 : 0.13;
+    pulsePoints.material.color.set(palette.pulse);
+    halo.material.opacity = light ? 0.12 : 0.42;
+  };
   return group;
 }
 
@@ -393,7 +398,7 @@ function buildTile(text, hex, fontSize = 112) {
   const tile = new THREE.Group();
   const body = new THREE.Mesh(
     roundedBox(1, 1, 0.22, 0.18),
-    new THREE.MeshStandardMaterial({ color: hex, metalness: 0.25, roughness: 0.38, emissive: hex, emissiveIntensity: 0.18 })
+    new THREE.MeshStandardMaterial({ color: 0x0d1944, metalness: 0.6, roughness: 0.3, emissive: hex, emissiveIntensity: 0.22 })
   );
   tile.add(body);
   const label = new THREE.Mesh(
@@ -410,8 +415,8 @@ function buildTile(text, hex, fontSize = 112) {
 
 function buildDatabase() {
   const db = new THREE.Group();
-  const body = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 0.55, roughness: 0.3, emissive: 0xff9d00, emissiveIntensity: 0.2 });
-  const rim = new THREE.MeshBasicMaterial({ color: 0xfff1b0, toneMapped: false });
+  const body = new THREE.MeshStandardMaterial({ color: 0x1a2a68, metalness: 0.65, roughness: 0.32, emissive: BLUE, emissiveIntensity: 0.12 });
+  const rim = new THREE.MeshBasicMaterial({ color: 0x8fa6ff, toneMapped: false });
   for (let i = 0; i < 3; i++) {
     const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.26, 56), body);
     disc.position.y = i * 0.36;
@@ -488,12 +493,15 @@ function buildPlatform() {
 function start(host) {
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: POSTER });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch (error) {
-    return; // l'image de repli reste affichée
+    host.classList.add("no-3d"); // WebGL refusé : on affiche l'image de repli
+    return;
   }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  renderer.setPixelRatio(POSTER ? 2 : Math.min(window.devicePixelRatio || 1, 1.5));
+  // Sans ces vérifications, la compilation des shaders ne bloque plus le navigateur (gain de plusieurs centaines de ms).
+  renderer.debug.checkShaderErrors = false;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -542,12 +550,11 @@ function start(host) {
   });
 
   const tiles = [
-    { mesh: buildTile("PY", PY_BLUE), at: [3.15, 0.75, 1.85], size: 1.0, phase: 0 },
-    { mesh: buildTile("JS", JS_GREEN), at: [4.15, 0.55, 0.55], size: 1.0, phase: 1.3 },
-    { mesh: buildTile("DJ", DJ_PURPLE, 100), at: [4.5, 0.3, -0.85], size: 0.85, phase: 2.1 },
-    { mesh: buildTile("SQL", SQL_AMBER, 84), at: [4.35, 0.1, -2.65], size: 0.8, phase: 5.3 },
+    { mesh: buildTile("PY", BLUE), at: [3.15, 0.75, 1.85], size: 1.0, phase: 0 },
+    { mesh: buildTile("JS", GREEN), at: [4.15, 0.55, 0.55], size: 1.0, phase: 1.3 },
+    { mesh: buildTile("DJ", GREEN, 100), at: [4.5, 0.3, -0.85], size: 0.85, phase: 2.1 },
     { mesh: buildTile("</>", BLUE, 92), at: [-3.5, 3.1, 0.2], size: 0.95, phase: 3.2 },
-    { mesh: buildTile("IA", IA_ORANGE), at: [-3.7, 1.3, 1.5], size: 0.8, phase: 4.4 },
+    { mesh: buildTile("IA", VIOLET), at: [-3.7, 1.3, 1.5], size: 0.8, phase: 4.4 },
   ];
   tiles.forEach((tile) => {
     tile.mesh.position.set(...tile.at);
@@ -612,25 +619,44 @@ function start(host) {
     renderer.render(scene, camera);
   }
 
-  host.appendChild(renderer.domElement);
-  host.classList.add("is-3d");
-  new ResizeObserver(resize).observe(host);
-  resize();
-  render(0.016);
-  host.dataset.ready = "true";
-  if (POSTER) { window.__poster = renderer.domElement.toDataURL("image/png"); return; }
-  if (reduced) return;
-
-  let visible = true;
-  let last = performance.now();
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-  }).observe(host);
-  function loop(now) {
-    requestAnimationFrame(loop);
-    const dt = Math.min((now - last) / 1000, 0.05);
-    last = now;
-    if (visible && !document.hidden) render(dt);
+  function applyTheme() {
+    const light = isLight();
+    brain.userData.setTheme(light);
+    brainRings.forEach((ring) => ring.material.color.set(light ? BRAIN_LIGHT.ring : BRAIN_DARK.ring));
+    if (reduced && shown) render(0);
   }
-  requestAnimationFrame(loop);
+  let shown = false;
+  applyTheme();
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // Les shaders sont compilés en parallèle par le GPU (sans figer la page) avant le premier affichage.
+  renderer.compileAsync(scene, camera).catch(() => {}).then(show);
+
+  function show() {
+    shown = true;
+    host.appendChild(renderer.domElement);
+    new ResizeObserver(resize).observe(host);
+    resize();
+    render(0.016);
+    // Fondu : le canevas (opacité 0) apparaît au cadre suivant.
+    requestAnimationFrame(() => {
+      host.classList.remove("no-3d"); // la 3D arrive après le délai de secours : elle reprend la place
+      host.classList.add("is-3d");
+    });
+    host.dataset.ready = "true";
+    if (reduced) return;
+
+    let visible = true;
+    let last = performance.now();
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+    }).observe(host);
+    function loop(now) {
+      requestAnimationFrame(loop);
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (visible && !document.hidden) render(dt);
+    }
+    requestAnimationFrame(loop);
+  }
 }

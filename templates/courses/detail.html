@@ -63,7 +63,7 @@
   </div>
 
   <aside class="card stack buy-card">
-    <div class="cover" aria-hidden="true">{{ course.category|default:"Formation" }}</div>
+    {% include "courses/_cover.html" with hidden=True %}
     <div class="price big{% if course.is_free %} free{% endif %}">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} ${% endif %}</div>
     {% if enrolled %}
       <a class="btn block" href="{% url 'learning:course_home' course.slug %}">{% trans "Accéder au cours" %}</a>
