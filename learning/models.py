@@ -199,6 +199,14 @@ class Submission(models.Model):
     def is_graded(self):
         return self.graded_at is not None
 
+    @property
+    def pass_mark(self):
+        return settings.ASSIGNMENT_PASS_MARK
+
+    @property
+    def is_passed(self):
+        return self.is_graded and self.score is not None and self.score >= self.pass_mark
+
 
 class Discussion(models.Model):
     """Question posée par un étudiant à propos d'un cours (ou d'une leçon)."""

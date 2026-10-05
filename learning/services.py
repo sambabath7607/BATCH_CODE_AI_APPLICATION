@@ -9,7 +9,7 @@ from courses.models import Lesson
 from notifications.models import Notification
 from notifications.services import Msg, notify
 
-from .models import LessonProgress, QuizAttempt
+from .models import LessonProgress, QuizAttempt, Submission
 
 
 class LessonLocked(Exception):
@@ -57,12 +57,29 @@ def lock_reason(lesson, done_ids):
     return None
 
 
-def is_course_complete(enrollment, lessons=None, done_ids=None):
-    """Un cours est terminé quand toutes les leçons des modules obligatoires le sont."""
+def required_lessons_done(enrollment, lessons=None, done_ids=None):
+    """Toutes les leçons des modules obligatoires sont terminées."""
     lessons = course_lessons(enrollment.course) if lessons is None else lessons
     done_ids = completed_lesson_ids(enrollment) if done_ids is None else done_ids
     required = [lesson for lesson in lessons if lesson.module.is_required]
     return bool(required) and all(lesson.pk in done_ids for lesson in required)
+
+
+def pending_assignments(enrollment, lessons=None):
+    """Devoirs des modules obligatoires pas encore corrigés et réussis : ils bloquent le certificat."""
+    lessons = course_lessons(enrollment.course) if lessons is None else lessons
+    required = [lesson for lesson in lessons if lesson.module.is_required and lesson.kind == Lesson.Kind.ASSIGNMENT]
+    if not required:
+        return []
+    subs = {s.lesson_id: s for s in Submission.objects.filter(enrollment=enrollment, lesson__in=required)}
+    return [lesson for lesson in required if not (lesson.pk in subs and subs[lesson.pk].is_passed)]
+
+
+def is_course_complete(enrollment, lessons=None, done_ids=None):
+    """Un cours est terminé quand toutes les leçons des modules obligatoires le sont
+    et que tous leurs devoirs sont corrigés et réussis."""
+    lessons = course_lessons(enrollment.course) if lessons is None else lessons
+    return required_lessons_done(enrollment, lessons, done_ids) and not pending_assignments(enrollment, lessons)
 
 
 def next_lesson(enrollment, lessons=None, done_ids=None):
@@ -93,11 +110,14 @@ def build_outline(enrollment):
                 "locked_reason": lock_reason(lesson, done_ids),
             }
         )
+    lessons_done = required_lessons_done(enrollment, lessons, done_ids)
+    pending = pending_assignments(enrollment, lessons) if lessons_done else []
     return {
         "modules": modules,
         "percent": progress_percent(enrollment, lessons, done_ids),
         "next_lesson": next_lesson(enrollment, lessons, done_ids),
-        "complete": is_course_complete(enrollment, lessons, done_ids),
+        "complete": lessons_done and not pending,
+        "awaiting_grading": pending,  # leçons finies, mais devoirs à corriger ou à refaire
     }
 
 
@@ -119,18 +139,25 @@ def _complete(enrollment, lesson, seconds=0):
         for code in award_badges(enrollment.user):
             notify(enrollment.user, Msg("Nouveau badge : %(name)s", name=BADGES[code][0]), BADGES[code][1],
                    url="/compte/tableau-de-bord/", kind=Notification.Kind.PROGRESS)
-    if not enrollment.is_completed and is_course_complete(enrollment):
-        enrollment.issue_certificate()
-        log_activity(enrollment.user, ActivityLog.Action.COMPLETE_COURSE, course=enrollment.course)
-        notify(
-            enrollment.user,
-            Msg("Cours terminé : %(title)s", title=enrollment.course.title),
-            Msg("Bravo! Votre certificat est disponible."),
-            url=f"/apprendre/{enrollment.course.slug}/certificat/",
-            kind=Notification.Kind.PROGRESS,
-            email=True,
-        )
+    issue_certificate_if_complete(enrollment)
     return progress
+
+
+def issue_certificate_if_complete(enrollment):
+    """Délivre le certificat si le cours est terminé : après chaque leçon terminée et chaque devoir corrigé."""
+    if enrollment.is_completed or not is_course_complete(enrollment):
+        return False
+    enrollment.issue_certificate()
+    log_activity(enrollment.user, ActivityLog.Action.COMPLETE_COURSE, course=enrollment.course)
+    notify(
+        enrollment.user,
+        Msg("Cours terminé : %(title)s", title=enrollment.course.title),
+        Msg("Bravo! Votre certificat est disponible."),
+        url=f"/apprendre/{enrollment.course.slug}/certificat/",
+        kind=Notification.Kind.PROGRESS,
+        email=True,
+    )
+    return True
 
 
 def mark_lesson_complete(enrollment, lesson, seconds=0):
@@ -146,19 +173,21 @@ def mark_lesson_complete(enrollment, lesson, seconds=0):
 
 
 def submit_assignment(enrollment, lesson, text):
-    """Enregistre (ou remplace, tant qu'il n'est pas noté) le devoir, puis termine la leçon."""
-    from .models import Submission
-
+    """Enregistre le devoir, puis termine la leçon. Il reste modifiable tant qu'il n'est pas noté,
+    et peut être renvoyé pour une nouvelle correction s'il a été noté sous le seuil de réussite."""
     reason = lock_reason(lesson, completed_lesson_ids(enrollment))
     if reason:
         raise LessonLocked(reason)
     sub, created = Submission.objects.get_or_create(enrollment=enrollment, lesson=lesson, defaults={"text": text})
+    resubmitted = False
     if not created:
-        if sub.is_graded:
+        if sub.is_passed:
             raise ValueError(gettext("Ce devoir est déjà noté."))
+        resubmitted = sub.is_graded  # devoir échoué : la note est effacée et le professeur le corrige de nouveau
         sub.text = text
+        sub.score, sub.graded_at = None, None
         sub.save()
-    if created:
+    if created or resubmitted:
         notify(enrollment.teacher or lesson.module.course.instructor, Msg("Nouveau devoir à corriger : %(title)s", title=lesson.title),
                Msg("%(user)s a rendu son devoir.", user=enrollment.user.username),
                url=f"/professeur/cours/{lesson.module.course_id}/devoirs/")

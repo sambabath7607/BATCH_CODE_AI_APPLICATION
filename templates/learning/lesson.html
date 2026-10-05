@@ -81,20 +81,24 @@
       <div class="text">{{ lesson.content|linebreaks }}</div>
       {% if not enrollment %}
         <div class="notice">{% trans "Inscrivez-vous au cours pour rendre ce devoir." %}</div>
-      {% elif submission and submission.is_graded %}
+      {% else %}
+        {% if submission.is_graded %}
         <div class="card stack">
           <h3>{% blocktrans with score=submission.score trimmed %}Votre note : {{ score }} / 100{% endblocktrans %}</h3>
           {% if submission.feedback %}<div class="text">{{ submission.feedback|linebreaks }}</div>{% endif %}
           <details><summary class="small muted">{% trans "Voir mon devoir" %}</summary><div class="text">{{ submission.text|linebreaks }}</div></details>
         </div>
-      {% else %}
-        {% if submission %}<div class="notice">{% blocktrans with submitted_at=submission.submitted_at|date:"j F Y à H:i" trimmed %}Devoir envoyé le {{ submitted_at }}, en attente de correction. Vous pouvez le modifier jusqu'à sa correction.{% endblocktrans %}</div>{% endif %}
+        {% endif %}
+        {% if not submission.is_passed %}
+          {% if submission.is_graded %}<div class="notice">{% blocktrans with pass_mark=submission.pass_mark trimmed %}Il faut au moins {{ pass_mark }} / 100 pour réussir ce devoir. Corrigez votre réponse et renvoyez-la : votre professeur la corrigera de nouveau.{% endblocktrans %}</div>
+          {% elif submission %}<div class="notice">{% blocktrans with submitted_at=submission.submitted_at|date:"j F Y à H:i" trimmed %}Devoir envoyé le {{ submitted_at }}, en attente de correction. Vous pouvez le modifier jusqu'à sa correction.{% endblocktrans %}</div>{% endif %}
         <form method="post" action="{% url 'learning:assignment_submit' course.slug lesson.pk %}" class="stack">
           {% csrf_token %}
           <label for="assignment-text">{% trans "Votre réponse" %}</label>
           <textarea id="assignment-text" name="text" rows="10" maxlength="20000" required>{{ submission.text }}</textarea>
-          <button class="btn" type="submit">{% if submission %}{% trans "Mettre à jour mon devoir" %}{% else %}{% trans "Envoyer mon devoir" %}{% endif %}</button>
+          <button class="btn" type="submit">{% if submission.is_graded %}{% trans "Renvoyer mon devoir" %}{% elif submission %}{% trans "Mettre à jour mon devoir" %}{% else %}{% trans "Envoyer mon devoir" %}{% endif %}</button>
         </form>
+        {% endif %}
       {% endif %}
     {% elif lesson.kind == "code" %}
       <div class="text">{{ lesson.content|linebreaks }}</div>

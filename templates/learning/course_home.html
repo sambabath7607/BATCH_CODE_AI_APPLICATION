@@ -13,6 +13,10 @@
     </div>
   </div>
 
+  {% if outline.awaiting_grading and not enrollment.is_completed %}
+  <div class="notice">{% trans "Toutes vos leçons sont terminées. Votre certificat sera disponible quand ces devoirs auront été corrigés et réussis :" %} {% for l in outline.awaiting_grading %}<a href="{{ l.get_absolute_url }}">{{ l.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.</div>
+  {% endif %}
+
   <div class="card stack">
     <div class="row between"><strong>{% trans "Progression" %}</strong><span>{{ outline.percent }} %</span></div>
     <div class="progress" aria-hidden="true"><i style="width: {{ outline.percent }}%"></i></div>

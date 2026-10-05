@@ -3873,3 +3873,15 @@ msgstr "Batch Code IA · password reset"
 
 msgid "Bonjour %(user)s,\n\nVous avez demandé à changer votre mot de passe sur Batch Code IA. Ouvrez ce lien pour en choisir un nouveau :"
 msgstr "Hello %(user)s,\n\nYou asked to change your password on Batch Code IA. Open this link to choose a new one:"
+
+msgid "Votre certificat sera disponible quand tous vos devoirs auront été corrigés et réussis."
+msgstr "Your certificate will be available once all your assignments have been graded and passed."
+
+msgid "Toutes vos leçons sont terminées. Votre certificat sera disponible quand ces devoirs auront été corrigés et réussis :"
+msgstr "All your lessons are complete. Your certificate will be available once these assignments have been graded and passed:"
+
+msgid "Il faut au moins %(pass_mark)s / 100 pour réussir ce devoir. Corrigez votre réponse et renvoyez-la : votre professeur la corrigera de nouveau."
+msgstr "You need at least %(pass_mark)s / 100 to pass this assignment. Revise your answer and send it again: your teacher will grade it again."
+
+msgid "Renvoyer mon devoir"
+msgstr "Resubmit my assignment"

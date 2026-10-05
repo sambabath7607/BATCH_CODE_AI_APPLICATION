@@ -198,3 +198,52 @@ class ReviewWorkflowTests(TestCase):
         self.course.refresh_from_db()
         self.assertFalse(self.course.is_published)
         self.assertEqual(self.course.review_status, "rejected")
+
+
+class AssignmentCertificateTests(Base):
+    """Le certificat exige que tous les devoirs obligatoires soient corrigés et réussis."""
+
+    def setUp(self):
+        super().setUp()
+        from learning.services import _complete
+        self.hw = Lesson.objects.create(module=self.intro.module, title="Devoir final", kind="devoir", content="Écrivez une boucle.", order=9)
+        for lesson in Lesson.objects.filter(module=self.intro.module).exclude(pk=self.hw.pk):
+            _complete(self.enr, lesson)
+        self.enr.refresh_from_db()
+
+    def grade(self, sub, score):
+        self.client.login(username="prof", password="pw-Solide-123")
+        self.client.post(reverse("courses:assignment_grade", args=[sub.pk]), {"score": str(score)})
+        self.client.login(username="eleve", password="pw-Solide-123")
+        self.enr.refresh_from_db()
+
+    def test_no_certificate_while_assignment_not_graded(self):
+        submit_assignment(self.enr, self.hw, "ma réponse")
+        self.enr.refresh_from_db()
+        self.assertFalse(self.enr.is_completed)
+        self.assertContains(self.client.get(reverse("learning:course_home", args=[self.course.slug])), "Toutes vos leçons sont terminées")
+        r = self.client.get(reverse("learning:certificate", args=[self.course.slug]), follow=True)
+        self.assertContains(r, "corrigés et réussis")
+
+    @override_settings(ASSIGNMENT_PASS_MARK=50)
+    def test_failed_assignment_blocks_certificate_and_can_be_resubmitted(self):
+        sub = submit_assignment(self.enr, self.hw, "première version")
+        self.grade(sub, 40)
+        self.assertFalse(self.enr.is_completed)
+        self.assertContains(self.client.get(self.hw.get_absolute_url()), "Renvoyer mon devoir")
+        Notification.objects.filter(user=self.teacher).delete()
+        submit_assignment(self.enr, self.hw, "version corrigée")
+        sub.refresh_from_db()
+        self.assertEqual((sub.text, sub.score, sub.is_graded), ("version corrigée", None, False))
+        self.assertTrue(Notification.objects.filter(user=self.teacher, title__contains="devoir").exists())
+        self.grade(sub, 80)
+        self.assertTrue(self.enr.is_completed)
+        self.assertTrue(self.enr.certificate_code)
+
+    def test_grading_last_assignment_issues_certificate(self):
+        sub = submit_assignment(self.enr, self.hw, "ma réponse")
+        self.grade(sub, 90)
+        self.assertTrue(self.enr.is_completed)
+        self.assertTrue(Notification.objects.filter(user=self.student, title__contains="Cours terminé").exists())
+        with self.assertRaises(ValueError):
+            submit_assignment(self.enr, self.hw, "modif après réussite")

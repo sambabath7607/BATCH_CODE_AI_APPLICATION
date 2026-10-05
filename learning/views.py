@@ -30,6 +30,7 @@ from .services import (
     mark_lesson_complete,
     progress_percent,
     quiz_review,
+    required_lessons_done,
 )
 
 MAX_SECONDS_PER_REPORT = 4 * 60 * 60  # on ignore les durées irréalistes envoyées par le navigateur
@@ -231,7 +232,10 @@ def certificate(request, slug):
     course = get_object_or_404(Course, slug=slug)
     enrollment = get_object_or_404(Enrollment, user=request.user, course=course)
     if not enrollment.is_completed:
-        messages.info(request, gettext("Terminez toutes les leçons obligatoires pour obtenir le certificat."))
+        if required_lessons_done(enrollment):
+            messages.info(request, gettext("Votre certificat sera disponible quand tous vos devoirs auront été corrigés et réussis."))
+        else:
+            messages.info(request, gettext("Terminez toutes les leçons obligatoires pour obtenir le certificat."))
         return redirect("learning:course_home", slug=slug)
     return render(request, "learning/certificate.html", {"course": course, "enrollment": enrollment})
 

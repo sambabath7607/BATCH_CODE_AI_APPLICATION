@@ -13,7 +13,7 @@ from django.views.decorators.http import require_POST
 
 from accounts.permissions import instructor_required
 from learning.models import Choice, Enrollment, LessonProgress, Question, Quiz, QuizAttempt, Submission
-from learning.services import course_lessons, progress_percent
+from learning.services import course_lessons, issue_certificate_if_complete, progress_percent
 from marketplace.models import OrderItemShare
 from notifications.services import Msg, notify
 
@@ -347,6 +347,7 @@ def assignment_grade(request, pk):
             sub.save()
             notify(sub.enrollment.user, Msg("Devoir corrigé : %(title)s", title=sub.lesson.title), Msg("Note : %(score)s / 100", score=score),
                    url=sub.lesson.get_absolute_url(), email=True)
+            issue_certificate_if_complete(sub.enrollment)  # c'était peut-être le dernier devoir à réussir
             messages.success(request, gettext("Note enregistrée."))
             return redirect("courses:course_assignments", pk=course.pk)
     return render(request, "instructor/assignment_grade.html", {"sub": sub, "course": course})

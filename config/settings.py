@@ -135,6 +135,8 @@ REQUIRE_VERIFIED_EMAIL = env("REQUIRE_VERIFIED_EMAIL", "0" if DEBUG else "1") ==
 COURSE_REVIEW_REQUIRED = env("COURSE_REVIEW_REQUIRED", "0") == "1"
 # 1 = les visiteurs peuvent s'inscrire comme professeur. 0 (défaut) = inscription étudiant seulement.
 TEACHER_SIGNUP_ENABLED = env("TEACHER_SIGNUP_ENABLED", "0") == "1"
+# Note minimale (sur 100) pour réussir un devoir. Le certificat exige que tous les devoirs soient corrigés et réussis.
+ASSIGNMENT_PASS_MARK = int(env("ASSIGNMENT_PASS_MARK", "50"))
 # Taxes : "TPS:5,TVQ:9.975". Vide = aucune taxe. Les numéros d'inscription s'affichent sur la facture.
 TAX_RATES = [
     (name.strip(), Decimal(rate))
