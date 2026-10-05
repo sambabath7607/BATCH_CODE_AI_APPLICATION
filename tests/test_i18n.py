@@ -154,3 +154,25 @@ class CatalogTests(TestCase):
         out = subprocess.run([sys.executable, os.path.join(settings.BASE_DIR, "tools", "missing_messages.py")],
                              capture_output=True, text=True, cwd=settings.BASE_DIR)
         self.assertEqual(out.stdout.strip(), "", out.stdout)
+
+
+class PasswordResetTests(TestCase):
+    def tearDown(self):  # la langue active est propre au fil d'exécution : on la remet pour les tests suivants
+        translation.activate(settings.LANGUAGE_CODE)
+        super().tearDown()
+
+    def test_pages_use_site_theme_not_admin(self):
+        for url in ("/compte/password_reset/", "/en/compte/password_reset/", "/compte/password_reset/done/", "/compte/reset/done/"):
+            r = self.client.get(url)
+            self.assertContains(r, "site-header", msg_prefix=url)
+            self.assertNotContains(r, "Administration de Django", msg_prefix=url)
+
+    def test_reset_email_in_each_language(self):
+        User.objects.create_user("fra", "f@x.co", "pw-Solide-123")
+        self.client.post("/compte/password_reset/", {"email": "f@x.co"})
+        self.assertIn("réinitialisation", mail.outbox[-1].subject)
+        self.assertIn("/compte/reset/", mail.outbox[-1].body)
+        self.client.post("/en/compte/password_reset/", {"email": "f@x.co"})
+        self.assertIn("password reset", mail.outbox[-1].subject)
+        self.assertIn("You asked to change your password", mail.outbox[-1].body)
+        self.assertIn("/en/compte/reset/", mail.outbox[-1].body)

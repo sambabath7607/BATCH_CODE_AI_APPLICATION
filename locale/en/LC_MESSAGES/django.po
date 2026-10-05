@@ -3831,3 +3831,45 @@ msgstr "Programming and AI courses, with quizzes, progress tracking, and AI supp
 
 msgid "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité."
 msgstr "A small catalog to discover programming at your own pace. Full courses (Python, Django…) are bought individually."
+
+msgid "Mot de passe modifié"
+msgstr "Password changed"
+
+msgid "Votre mot de passe a été changé. Vous pouvez maintenant vous connecter."
+msgstr "Your password has been changed. You can now sign in."
+
+msgid "Nouveau mot de passe"
+msgstr "New password"
+
+msgid "Enregistrer le mot de passe"
+msgstr "Save password"
+
+msgid "Ce lien n'est plus valide (déjà utilisé ou expiré)."
+msgstr "This link is no longer valid (already used or expired)."
+
+msgid "Demander un nouveau lien"
+msgstr "Request a new link"
+
+msgid "Courriel envoyé"
+msgstr "Email sent"
+
+msgid "Si un compte correspond à ce courriel, un lien de réinitialisation vient de partir. Il peut prendre quelques minutes ; pensez à vérifier vos courriels indésirables."
+msgstr "If an account matches this email, a reset link is on its way. It can take a few minutes; remember to check your spam folder."
+
+msgid "Retour à la connexion"
+msgstr "Back to sign in"
+
+msgid "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé."
+msgstr "If you didn't make this request, ignore this message: your password stays unchanged."
+
+msgid "Entrez le courriel de votre compte. Si un compte existe, nous vous envoyons un lien pour choisir un nouveau mot de passe."
+msgstr "Enter your account's email. If an account exists, we'll send you a link to choose a new password."
+
+msgid "Envoyer le lien"
+msgstr "Send the link"
+
+msgid "Batch Code IA · réinitialisation du mot de passe"
+msgstr "Batch Code IA · password reset"
+
+msgid "Bonjour %(user)s,\n\nVous avez demandé à changer votre mot de passe sur Batch Code IA. Ouvrez ce lien pour en choisir un nouveau :"
+msgstr "Hello %(user)s,\n\nYou asked to change your password on Batch Code IA. Open this link to choose a new one:"
