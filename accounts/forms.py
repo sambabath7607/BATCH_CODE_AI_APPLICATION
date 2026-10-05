@@ -1,12 +1,13 @@
 from django.utils.translation import gettext, gettext_lazy
 from django import forms
+from django.conf import settings
 from django.contrib.auth.forms import UserCreationForm
 
 from .models import User
 
 
 class SignUpForm(UserCreationForm):
-    """Inscription publique : on ne peut devenir qu'étudiant ou professeur."""
+    """Inscription publique : étudiant, ou professeur si TEACHER_SIGNUP_ENABLED=1."""
 
     ROLE_CHOICES = [
         (User.Role.STUDENT, "Je veux apprendre"),
@@ -19,6 +20,12 @@ class SignUpForm(UserCreationForm):
         model = User
         fields = ("username", "first_name", "last_name", "email", "role")
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not settings.TEACHER_SIGNUP_ENABLED:
+            # Le choix du rôle disparaît : tout nouveau compte est étudiant.
+            del self.fields["role"]
+
     def clean_email(self):
         email = self.cleaned_data["email"].strip().lower()
         if User.objects.filter(email__iexact=email).exists():
@@ -28,7 +35,7 @@ class SignUpForm(UserCreationForm):
     def save(self, commit=True):
         user = super().save(commit=False)
         user.email = self.cleaned_data["email"]
-        user.role = self.cleaned_data["role"]
+        user.role = self.cleaned_data.get("role", User.Role.STUDENT)
         if commit:
             user.save()
         return user
