@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Corriger un devoir" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <a class="small" href="{% url 'courses:course_assignments' course.pk %}">{% trans "← Devoirs" %}</a>
+  <h1 style="margin:0">{{ sub.lesson.title }}</h1>
+  <p class="muted" style="margin:0">{% blocktrans with username=sub.enrollment.user.username submitted_at=sub.submitted_at|date:"j F Y H:i" trimmed %}{{ username }} · rendu le {{ submitted_at }}{% endblocktrans %}</p>
+  <div class="card"><div class="text">{{ sub.text|linebreaks }}</div></div>
+  <form method="post" class="card stack">{% csrf_token %}
+    <label for="score">{% trans "Note (0 à 100)" %}</label>
+    <input id="score" type="number" name="score" min="0" max="100" required value="{{ sub.score|default_if_none:'' }}">
+    <label for="feedback">{% trans "Commentaire pour l'étudiant" %}</label>
+    <textarea id="feedback" name="feedback" rows="5" maxlength="4000">{{ sub.feedback }}</textarea>
+    <button class="btn" type="submit">{% trans "Enregistrer la note" %}</button>
+  </form>
+</div>
+{% endblock %}

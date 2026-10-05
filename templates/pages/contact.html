@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Contact" %}{% endblock %}
+{% block meta_description %}{% trans "Écrivez à l'équipe Batch Code IA." %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Nous joindre" %}</h1><p>{% trans "Une question, un problème, une idée ? Nous répondons par courriel. Pensez d'abord à la" %} <a href="{% url 'pages:faq' %}">{% trans "FAQ" %}</a>.</p></div>
+<form method="post" class="card narrow contact-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">{% trans "Envoyer le message" %}</button>
+</form>
+{% endblock %}

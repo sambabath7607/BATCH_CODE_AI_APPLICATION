@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Votre cadeau" %}{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>{% trans "Votre cadeau est prêt" %}</h1>
+<p>{% trans "Formation offerte :" %} <strong>{{ gift.course.title }}</strong>{% if gift.recipient_name %} {% blocktrans with recipient_name=gift.recipient_name trimmed %}pour {{ recipient_name }}{% endblocktrans %}{% endif %}.</p>
+{% if gift.redeemed_at %}
+  <div class="notice">{% blocktrans with redeemed_at=gift.redeemed_at|date:"j M Y" trimmed %}Ce cadeau a été activé le {{ redeemed_at }}.{% endblocktrans %}</div>
+{% else %}
+  <p>{% trans "Transmettez ce lien à la personne : elle se connecte (ou crée un compte) puis active le cadeau." %}</p>
+  <input type="text" readonly value="{{ url }}" onclick="this.select()" aria-label="{% trans "Lien du cadeau" %}">
+  {% if gift.recipient_email %}<p class="small muted">{% blocktrans with recipient_email=gift.recipient_email trimmed %}Un courriel a déjà été envoyé à {{ recipient_email }}.{% endblocktrans %}</p>{% endif %}
+{% endif %}
+<p><a href="{% url 'marketplace:orders' %}">{% trans "Retour à mes achats" %}</a></p>
+</div>
+{% endblock %}

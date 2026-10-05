@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes cours" %}{% endblock %}
+{% block content %}
+<div class="row between"><h1>{% trans "Mes cours" %}</h1><a class="btn secondary small" href="{% url 'marketplace:orders' %}">{% trans "Historique des achats" %}</a></div>
+{% if cards %}
+  <div class="grid">
+    {% for c in cards %}
+      <div class="card stack my-course">
+        <h3><a href="{% url 'learning:course_home' c.enrollment.course.slug %}">{{ c.enrollment.course.title }}</a></h3>
+        <p class="small muted" style="margin:0">{{ c.enrollment.course.instructor }}</p>
+        <div class="progress" aria-hidden="true"><i style="width: {{ c.percent }}%"></i></div>
+        <p class="small muted" style="margin:0">{% blocktrans with percent=c.percent trimmed %}{{ percent }} % terminé{% endblocktrans %}{% if c.enrollment.is_completed %} {% trans "· certificat disponible" %}{% endif %}</p>
+        <a class="btn small" href="{% url 'learning:course_home' c.enrollment.course.slug %}">{% if c.percent %}{% trans "Reprendre" %}{% else %}{% trans "Commencer" %}{% endif %}</a>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="notice">{% trans "Vous n'avez pas encore de cours." %} <a href="{% url 'courses:list' %}">{% trans "Parcourez le catalogue" %}</a>.</div>
+{% endif %}
+{% endblock %}

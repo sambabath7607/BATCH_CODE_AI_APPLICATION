@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Statistiques" %}{% endblock %}
+{% block content %}
+<div class="row between"><h1>{% trans "Statistiques de la plateforme" %}</h1><a class="btn secondary small" href="{% url 'admin:index' %}">{% trans "Administration Django" %}</a></div>
+
+<div class="stats">
+  <div class="stat"><b>{{ total_users }}</b><span>{% blocktrans with student=users_by_role.student|default:0 instructor=users_by_role.instructor|default:0 trimmed %}utilisateurs ({{ student }} étudiants, {{ instructor }} professeurs){% endblocktrans %}</span></div>
+  <div class="stat"><b>{{ courses_published }}</b><span>{% blocktrans with courses_draft=courses_draft courses_draft2=courses_draft|pluralize trimmed %}cours publiés · {{ courses_draft }} brouillon{{ courses_draft2 }}{% endblocktrans %}</span></div>
+  <div class="stat"><b>{{ enrollments }}</b><span>{% blocktrans with completions=completions completions2=completions|pluralize trimmed %}inscriptions · {{ completions }} terminée{{ completions2 }}{% endblocktrans %}</span></div>
+  <div class="stat"><b>{{ money.gross|floatformat:2 }} $</b><span>{% trans "ventes brutes" %}</span></div>
+  <div class="stat"><b>{{ money.fees|floatformat:2 }} $</b><span>{% trans "commission plateforme" %}</span></div>
+  <div class="stat"><b>{{ money.payouts|floatformat:2 }} $</b><span>{% trans "dû aux professeurs" %}</span></div>
+</div>
+{% if orders_pending %}<div class="notice" style="margin-bottom:20px">{% blocktrans with orders_pending=orders_pending orders_pending2=orders_pending|pluralize trimmed %}{{ orders_pending }} commande{{ orders_pending2 }} en attente de paiement.{% endblocktrans %}</div>{% endif %}
+
+<div class="card" style="margin-bottom:24px">
+  <h2>{% trans "Activité des 14 derniers jours" %}</h2>
+  <div class="bars" role="img" aria-label="{% trans "Nombre d'actions par jour" %}">
+    {% for s in series %}<div style="height: {{ s.pct }}%" title="{{ s.day|date:'j M' }} : {{ s.n }} action{{ s.n|pluralize }}"></div>{% endfor %}
+  </div>
+  <div class="row between small muted"><span>{{ series.0.day|date:"j M" }}</span><span>{{ series|last|default_if_none:"" }}</span></div>
+</div>
+
+<div class="split" style="grid-template-columns: 1fr 1fr">
+  <div>
+    <h2>{% trans "Cours les plus suivis" %}</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>{% trans "Cours" %}</th><th class="num">{% trans "Étudiants" %}</th><th class="num">{% trans "Ventes" %}</th></tr></thead>
+      <tbody>
+      {% for c in top_courses %}<tr><td>{{ c.title }}</td><td class="num">{{ c.n }}</td><td class="num">{{ c.revenue|floatformat:2 }} $</td></tr>
+      {% empty %}<tr><td colspan="3" class="muted">{% trans "Aucune inscription." %}</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>{% trans "Activité récente" %}</h2>
+    <div class="table-wrap"><table>
+      <tbody>
+      {% for a in recent %}<tr><td class="small">{{ a.created_at|date:"j M H:i" }}</td><td>{{ a.user|default:"Visiteur" }}</td><td class="small">{{ a.get_action_display }}{% if a.course %} · {{ a.course.title }}{% endif %}</td></tr>
+      {% empty %}<tr><td class="muted">{% trans "Rien pour le moment." %}</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+{% endblock %}

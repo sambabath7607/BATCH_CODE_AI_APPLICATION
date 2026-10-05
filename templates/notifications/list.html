@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}{% load notif %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% trans "Notifications" %}</h1>
+  {% if unread_notifications %}<form method="post" action="{% url 'notifications:mark_all_read' %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% trans "Tout marquer comme lu" %}</button></form>{% endif %}
+</div>
+{% if notifications %}
+  <div class="stack">
+    {% for n in notifications %}
+      <div class="card" {% if not n.is_read %}style="border-left: 4px solid var(--warm)"{% endif %}>
+        <div class="row between"><strong>{{ n.title }}</strong><span class="small muted">{{ n.created_at|date:"j M H:i" }} · {{ n.get_kind_display }}</span></div>
+        {% if n.body %}<p style="margin:6px 0 0">{{ n.body }}</p>{% endif %}
+        {% if n.url %}<p style="margin:6px 0 0"><a href="{{ n.url|localize_url }}">{% trans "Ouvrir" %}</a></p>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="notice">{% trans "Aucune notification." %}</div>
+{% endif %}
+{% endblock %}

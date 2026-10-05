@@ -1,0 +1,191 @@
+{% load i18n %}{% load static %}{% load seo %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060b1f">
+  <meta name="description" content="{% block meta_description %}{% trans "Formations en programmation et en intelligence artificielle : cours pratiques, quiz corrigés, éditeur de code intégré et assistant IA." %}{% endblock %}">
+  <meta property="og:site_name" content="Batch Code IA">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'en' %}en_CA{% else %}fr_CA{% endif %}">
+  <meta property="og:title" content="{% block og_title %}Batch Code IA{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% trans "Apprenez. Codez. Innovez avec l'IA." %}{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/icon-512.png' %}">
+  <meta name="twitter:card" content="summary">
+  <title>{% block title %}Batch Code IA{% endblock %} {% trans "· Batch Code IA" %}</title>
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+  {% language_links %}
+  <link rel="manifest" href="{% url 'pages:manifest' %}">
+  <script>
+    /* Thème : choix mémorisé, sinon réglage de l'appareil. Appliqué avant l'affichage pour éviter un flash. */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body{% block body_attr %}{% endblock %}>
+{% with current=request.resolver_match.view_name %}
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="{% url 'pages:home' %}" aria-label="{% trans "Batch Code IA, accueil" %}">
+      <img src="{% static 'img/logo.svg' %}" alt="" width="52" height="40">
+      <span class="name">Batch<br><b>Code</b><span class="ia">IA</span></span>
+    </a>
+    <nav class="nav" aria-label="{% trans "Navigation principale" %}">
+      <a href="{% url 'pages:home' %}" {% if current == 'pages:home' %}aria-current="page"{% endif %}>{% trans "Accueil" %}</a>
+      <a href="{% url 'courses:list' %}" {% if current == 'courses:list' or current == 'courses:detail' %}aria-current="page"{% endif %}>{% trans "Formations" %}</a>
+      <a href="{% url 'learning:paths' %}" {% if current == 'learning:paths' or current == 'learning:path_detail' %}aria-current="page"{% endif %}>{% trans "Parcours" %}</a>
+      <a href="{% url 'pages:playground' %}" {% if current == 'pages:playground' %}aria-current="page"{% endif %}>{% trans "Atelier" %}</a>
+      <a href="{% url 'pages:projects' %}" {% if current == 'pages:projects' %}aria-current="page"{% endif %}>{% trans "Projets" %}</a>
+      <a href="{% url 'pages:resources' %}" {% if current == 'pages:resources' %}aria-current="page"{% endif %}>{% trans "Ressources" %}</a>
+      <a href="{% url 'pages:about' %}" {% if current == 'pages:about' %}aria-current="page"{% endif %}>{% trans "À propos" %}</a>
+      {% if user.is_authenticated %}
+        <details class="account">
+          <summary>{{ user.username }}{% if unread_notifications %} <span class="badge">{{ unread_notifications }}</span>{% endif %}</summary>
+          <div class="menu">
+            <a href="{% url 'accounts:dashboard' %}">{% trans "Tableau de bord" %}</a>
+            {% if not user.is_instructor or user.enrollments.exists %}<a href="{% url 'learning:my_courses' %}">{% trans "Mes cours" %}</a>{% endif %}
+            {% if user.is_instructor %}<a href="{% url 'courses:instructor_dashboard' %}">{% trans "Espace professeur" %}</a>{% endif %}
+            {% if user.is_platform_admin %}
+              <a href="{% url 'analytics:admin_dashboard' %}">{% trans "Statistiques" %}</a>
+              <a href="{% url 'admin:index' %}">{% trans "Administration" %}</a>
+            {% endif %}
+            <a href="{% url 'notifications:list' %}">{% trans "Notifications" %}{% if unread_notifications %} <span class="badge">{{ unread_notifications }}</span>{% endif %}</a>
+            <a href="{% url 'chat:inbox' %}">{% trans "Messages" %}</a>
+            <a href="{% url 'live:schedule' %}">{% trans "Séances en direct" %}</a>
+            <a href="{% url 'marketplace:wishlist' %}">{% trans "Mes favoris" %}</a>
+            <a href="{% url 'marketplace:orders' %}">{% trans "Mes achats" %}</a>
+            <a href="{% url 'marketplace:licenses' %}">{% trans "Mes licences" %}</a>
+            <a href="{% url 'accounts:profile' %}">{% trans "Mon profil" %}</a>
+            <form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link" type="submit">{% trans "Déconnexion" %}</button></form>
+          </div>
+        </details>
+      {% else %}
+        <a href="{% url 'accounts:signup' %}">{% trans "Créer un compte" %}</a>
+        <a class="btn-login" href="{% url 'login' %}">{% trans "Se connecter" %}</a>
+      {% endif %}
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="{% trans "Changer de thème" %}" title="{% trans "Changer de thème" %}">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+{% endwith %}
+
+<main class="container">
+  {% if REQUIRE_VERIFIED_EMAIL and user.is_authenticated and not user.email_verified %}
+    <div class="notice verify-banner">{% trans "Confirmez votre courriel pour pouvoir acheter et publier." %}
+      <form method="post" action="{% url 'accounts:resend_verification' %}" style="display:inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.path }}"><button class="link" type="submit">{% trans "Renvoyer le lien" %}</button></form></div>
+  {% endif %}
+  {% if messages %}
+    <ul class="messages" role="status">
+      {% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="{% url 'pages:home' %}"><img src="{% static 'img/logo.svg' %}" alt="" height="34"><span class="name">Batch<br><b>Code</b><span class="ia">IA</span></span></a>
+      <p>{% trans "Des formations en programmation et en intelligence artificielle, avec des cours pratiques, des quiz corrigés et un assistant IA." %}</p>
+      <form class="newsletter" method="post" action="{% url 'pages:newsletter' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <label for="nl-email" class="sr-only">{% trans "Courriel pour l'infolettre" %}</label>
+        <input id="nl-email" type="email" name="email" placeholder="{% trans "Votre courriel" %}" required autocomplete="email">
+        <button class="btn small" type="submit">{% trans "S'abonner" %}</button>
+      </form>
+      <p class="small muted newsletter-note">{% trans "Nouveautés et conseils, sans spam. Désabonnement en un clic." %}</p>
+    </div>
+    <div>
+      <h4>{% trans "Plateforme" %}</h4>
+      <ul>
+        <li><a href="{% url 'courses:list' %}">{% trans "Formations" %}</a></li>
+        <li><a href="{% url 'learning:paths' %}">{% trans "Parcours" %}</a></li>
+        <li><a href="{% url 'marketplace:membership' %}">{% trans "Abonnement" %}</a></li>
+        <li><a href="{% url 'learning:leaderboard' %}">{% trans "Classement" %}</a></li>
+        <li><a href="{% url 'pages:playground' %}">{% trans "Atelier de code" %}</a></li>
+        <li><a href="{% url 'pages:projects' %}">{% trans "Projets" %}</a></li>
+        <li><a href="{% url 'pages:resources' %}">{% trans "Ressources" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{% trans "Compte" %}</h4>
+      <ul>
+        <li><a href="{% url 'pages:about' %}">{% trans "À propos" %}</a></li>
+        <li><a href="{% url 'accounts:signup' %}">{% trans "Créer un compte" %}</a></li>
+        <li><a href="{% url 'login' %}">{% trans "Se connecter" %}</a></li>
+        {% if YOUTUBE_URL %}<li><a href="{{ YOUTUBE_URL }}" target="_blank" rel="noopener noreferrer">{% trans "Chaîne YouTube" %}</a></li>{% endif %}
+      </ul>
+    </div>
+    <div>
+      <h4>{% trans "Aide" %}</h4>
+      <ul>
+        <li><a href="{% url 'pages:faq' %}">{% trans "Questions fréquentes" %}</a></li>
+        <li><a href="{% url 'pages:contact' %}">{% trans "Nous joindre" %}</a></li>
+        <li><a href="{% url 'pages:terms' %}">{% trans "Conditions d'utilisation" %}</a></li>
+        <li><a href="{% url 'pages:privacy' %}">{% trans "Confidentialité" %}</a></li>
+        <li><a href="{% url 'pages:refund_policy' %}">{% trans "Remboursement" %}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <form method="post" action="{% url 'set_language' %}" class="lang-switch" style="display:inline-flex;gap:6px">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% get_current_language as CURRENT_LANGUAGE %}{% get_available_languages as LANGS %}
+      {% for code, name in LANGS %}{% get_language_info for code as li %}<button class="link" type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == CURRENT_LANGUAGE %} aria-current="true" style="font-weight:700;text-decoration:underline"{% endif %}>{{ li.name_local|capfirst }}</button>{% endfor %}
+    </form><span>© {% now "Y" %} {{ COMPANY_NAME }}</span><span>{% trans "Apprendre. Coder. Innover." %}</span></div>
+</footer>
+
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="{% trans "Témoins" %}" hidden>
+  <p>{% trans "Nous utilisons uniquement des témoins nécessaires (connexion et sécurité). Aucun suivi publicitaire." %} <a href="{% url 'pages:privacy' %}">{% trans "En savoir plus" %}</a></p>
+  <button type="button" class="btn small" id="cookie-ok">{% trans "J'ai compris" %}</button>
+</div>
+<script>
+  (function () {
+    var b = document.getElementById("theme-toggle");
+    if (!b) return;
+    var root = document.documentElement;
+    function sync() {
+      var light = root.getAttribute("data-theme") === "light";
+      b.setAttribute("aria-pressed", light ? "true" : "false");
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", light ? "#f4f7fd" : "#060b1f");
+    }
+    b.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  })();
+</script>
+<script>
+  (function () {
+    try {
+      var banner = document.getElementById("cookie-banner");
+      if (!window.localStorage.getItem("bci-cookies-ok")) banner.hidden = false;
+      document.getElementById("cookie-ok").addEventListener("click", function () {
+        window.localStorage.setItem("bci-cookies-ok", "1"); banner.hidden = true;
+      });
+    } catch (e) {}
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () { navigator.serviceWorker.register("{% url 'pages:service_worker' %}", { scope: "/" }).catch(function () {}); });
+    }
+  })();
+</script>
+<canvas id="code-bg" aria-hidden="true"></canvas>
+<script>(function(){var c=navigator.connection||{};if(c.saveData||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function load(){var s=document.createElement("script");s.src="{% static 'js/codebg.js' %}";s.async=true;document.body.appendChild(s);}if(document.readyState==="complete")setTimeout(load,200);else addEventListener("load",function(){setTimeout(load,200);});})();</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

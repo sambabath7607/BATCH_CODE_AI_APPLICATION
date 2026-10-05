@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Conditions d'utilisation" %}{% endblock %}
+{% block meta_description %}{% trans "Conditions d'utilisation de la plateforme Batch Code IA." %}{% endblock %}
+{% block content %}
+<article class="legal">
+  <h1>{% trans "Conditions d'utilisation" %}</h1>
+  {% include "pages/_legal_note.html" %}
+  <p class="muted">{% trans "Dernière mise à jour : à compléter à la publication." %}</p>
+
+  <h2>{% trans "1. Qui sommes-nous" %}</h2>
+  <p>{% blocktrans with company_name=COMPANY_NAME legal_name=legal_name address=address trimmed %}{{ company_name }} est exploitée par {{ legal_name }}, {{ address }}. Pour nous joindre :{% endblocktrans %} <a href="{% url 'pages:contact' %}">{% trans "page de contact" %}</a>.</p>
+
+  <h2>{% trans "2. Comptes" %}</h2>
+  <p>{% trans "Vous devez fournir des renseignements exacts et garder votre mot de passe confidentiel. Vous êtes responsable de l'activité de votre compte. Nous pouvons suspendre un compte qui enfreint ces conditions." %}</p>
+
+  <h2>{% trans "3. Achat de formations" %}</h2>
+  <p>{% trans "Les prix sont affichés en dollars canadiens. Le paiement est traité par Stripe : nous ne conservons pas vos numéros de carte. Après le paiement, l'accès à la formation est immédiat et vous est accordé pour votre usage personnel." %}</p>
+
+  <h2>{% trans "4. Licence d'utilisation du contenu" %}</h2>
+  <p>{% trans "Les formations, vidéos, textes, quiz et fichiers sont protégés par le droit d'auteur. Vous ne pouvez ni les copier, ni les revendre, ni partager votre accès. Les certificats attestent la réussite d'une formation sur la plateforme." %}</p>
+
+  <h2>{% trans "5. Remboursements" %}</h2>
+  <p>{% trans "Voir la" %} <a href="{% url 'pages:refund_policy' %}">{% trans "politique de remboursement" %}</a>.</p>
+
+  <h2>{% trans "6. Professeurs" %}</h2>
+  <p>{% trans "Les professeurs restent propriétaires de leurs contenus et nous accordent le droit de les diffuser sur la plateforme. Ils garantissent détenir les droits sur ce qu'ils publient. La plateforme retient une commission sur chaque vente, indiquée dans l'espace professeur. Nous pouvons refuser ou retirer un contenu qui ne respecte pas la loi ou ces conditions." %}</p>
+
+  <h2>{% trans "7. Éditeur de code et assistant IA" %}</h2>
+  <p>{% trans "Le code que vous écrivez dans l'éditeur s'exécute dans votre navigateur. L'assistant IA peut se tromper : vérifiez ses réponses. Ne lui transmettez pas de renseignements confidentiels." %}</p>
+
+  <h2>{% trans "8. Comportement interdit" %}</h2>
+  <p>{% trans "Il est interdit de tenter d'accéder à des comptes ou à des contenus qui ne sont pas les vôtres, de perturber le service, de publier du contenu illégal ou haineux, ou d'utiliser la plateforme pour du harcèlement." %}</p>
+
+  <h2>{% trans "9. Responsabilité" %}</h2>
+  <p>{% trans "Nous faisons de notre mieux pour offrir un service fiable, mais il est fourni tel quel et peut être interrompu. Dans les limites permises par la loi, notre responsabilité est limitée au montant que vous avez payé pour la formation concernée. Rien ici ne limite les droits que la loi vous accorde comme consommateur." %}</p>
+
+  <h2>{% trans "10. Modifications et droit applicable" %}</h2>
+  <p>{% trans "Nous pouvons modifier ces conditions ; la date de mise à jour sera indiquée. Les lois du Québec et du Canada s'appliquent." %}</p>
+</article>
+{% endblock %}

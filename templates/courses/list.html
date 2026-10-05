@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Catalogue" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% trans "Apprenez à votre rythme" %}</h1>
+  <p>{% trans "Des formations créées par des professeurs, avec quiz, suivi de progression et accompagnement par l'IA." %}</p>
+</section>
+
+<form class="filters" method="get" role="search">
+  <div><label for="q">{% trans "Rechercher" %}</label><input id="q" type="search" name="q" value="{{ q }}" placeholder="{% trans "Python, design, comptabilité…" %}"></div>
+  <div><label for="categorie">{% trans "Catégorie" %}</label>
+    <select id="categorie" name="categorie">
+      <option value="">{% trans "Toutes" %}</option>
+      {% for c in categories %}<option value="{{ c.slug }}" {% if c.slug == selected_category %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select></div>
+  <div><label for="niveau">{% trans "Niveau" %}</label>
+    <select id="niveau" name="niveau">
+      <option value="">{% trans "Tous" %}</option>
+      {% for value, label in levels %}<option value="{{ value }}" {% if value == selected_level %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select></div>
+  <div><label for="tri">{% trans "Trier par" %}</label>
+    <select id="tri" name="tri">
+      <option value="recent" {% if selected_sort == "recent" %}selected{% endif %}>{% trans "Plus récents" %}</option>
+      <option value="popular" {% if selected_sort == "popular" %}selected{% endif %}>{% trans "Plus suivis" %}</option>
+      <option value="rating" {% if selected_sort == "rating" %}selected{% endif %}>{% trans "Mieux notés" %}</option>
+      <option value="price_asc" {% if selected_sort == "price_asc" %}selected{% endif %}>{% trans "Prix croissant" %}</option>
+      <option value="price_desc" {% if selected_sort == "price_desc" %}selected{% endif %}>{% trans "Prix décroissant" %}</option>
+    </select></div>
+  <div class="row"><label style="margin:0"><input type="checkbox" name="gratuit" value="1" {% if free_only %}checked{% endif %}>{% trans "Gratuits" %}</label>
+    <button class="btn" type="submit">{% trans "Filtrer" %}</button></div>
+</form>
+
+{% if page.object_list %}
+  <div class="grid">
+    {% for course in page.object_list %}
+      {% include "courses/_card.html" %}
+    {% endfor %}
+  </div>
+  {% if page.has_other_pages %}
+    <nav class="pager" aria-label="{% trans "Pagination" %}">
+      {% if page.has_previous %}<a class="btn secondary small" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page.previous_page_number }}">{% trans "Précédent" %}</a>{% endif %}
+      <span class="muted">{% blocktrans with number=page.number num_pages=page.paginator.num_pages trimmed %}Page {{ number }} / {{ num_pages }}{% endblocktrans %}</span>
+      {% if page.has_next %}<a class="btn secondary small" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page.next_page_number }}">{% trans "Suivant" %}</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="notice">{% trans "Aucun cours ne correspond à votre recherche." %}</div>
+{% endif %}
+{% endblock %}

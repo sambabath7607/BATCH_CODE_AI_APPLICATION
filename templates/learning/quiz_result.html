@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Résultat du quiz" %}{% endblock %}
+{% block content %}
+<div class="stack" style="max-width: 760px">
+  <h1>{{ attempt.quiz.title }}</h1>
+  <div class="card">
+    <div class="stat" style="border:0;padding:0"><b>{{ attempt.score }} %</b><span>{% blocktrans with pass_mark=attempt.quiz.pass_mark trimmed %}seuil de réussite : {{ pass_mark }} %{% endblocktrans %}</span></div>
+    <p>{% if attempt.passed %}<span class="ok">{% trans "Réussi — la leçon est terminée." %}</span>{% else %}<span class="ko">{% trans "Pas encore — relisez la leçon et réessayez." %}</span>{% endif %}</p>
+  </div>
+
+  {% for row in review %}
+    <div class="card">
+      <p><strong>{{ forloop.counter }}. {{ row.question.text }}</strong></p>
+      {% if row.is_correct %}
+        <p class="ok">✓ {{ row.chosen.text }}</p>
+      {% else %}
+        <p class="ko">{% blocktrans with text=row.chosen.text|default:"(aucune)" trimmed %}✗ Votre réponse : {{ text }}{% endblocktrans %}</p>
+        <p class="ok">{% blocktrans with text=row.right.text trimmed %}Bonne réponse : {{ text }}{% endblocktrans %}</p>
+      {% endif %}
+      {% if row.question.explanation %}<p class="small muted">{{ row.question.explanation }}</p>{% endif %}
+    </div>
+  {% endfor %}
+
+  <div class="row">
+    <a class="btn" href="{{ lesson.get_absolute_url }}">{% if attempt.passed %}{% trans "Retour à la leçon" %}{% else %}{% trans "Réessayer" %}{% endif %}</a>
+    <a class="btn secondary" href="{% url 'learning:course_home' course.slug %}">{% trans "Retour au cours" %}</a>
+    {% if not attempt.passed or attempt.score < 100 %}
+      <form method="post" action="{% url 'ai:explain_attempt' attempt.pk %}">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Comprendre mes erreurs (IA)" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

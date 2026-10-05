@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with username=other.username trimmed %}Conversation avec {{ username }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="narrow" style="max-width:720px">
+<div class="row between"><h1>{{ other.get_full_name|default:other.username }}</h1><a class="btn secondary small" href="{% url 'chat:inbox' %}">{% trans "Messages" %}</a></div>
+<p class="muted">{{ conv.course.title }}</p>
+<div class="thread" style="display:flex;flex-direction:column;gap:10px;margin:16px 0">
+  {% for m in items %}
+    <div class="card" style="padding:10px 14px;max-width:85%;{% if m.sender_id == user.pk %}align-self:flex-end{% endif %}">
+      <div class="small muted">{{ m.sender.username }} · {{ m.created_at|date:"j M H:i" }}</div>
+      <div style="white-space:pre-wrap">{{ m.body }}</div>
+    </div>
+  {% empty %}
+    <div class="notice">{% trans "Écrivez le premier message." %}</div>
+  {% endfor %}
+</div>
+{% if open %}
+<form method="post" class="stack">{% csrf_token %}
+  <textarea name="body" rows="3" maxlength="2000" required aria-label="Votre message" placeholder="Votre message"></textarea>
+  <button class="btn" type="submit">{% trans "Envoyer" %}</button>
+</form>
+{% else %}
+<div class="notice">{% trans "Cette conversation est fermée : l'inscription à la formation n'est plus active." %}</div>
+{% endif %}
+</div>
+{% endblock %}

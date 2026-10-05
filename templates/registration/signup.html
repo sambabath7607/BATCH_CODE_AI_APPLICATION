@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Créer un compte" %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-side">
+    <h2>{% trans "Rejoignez Batch Code IA." %}</h2>
+    <p>{% trans "Un compte gratuit pour suivre des formations en programmation et en IA, ou pour publier vos propres cours." %}</p>
+    <ul class="checks"><li>{% trans "Cours en texte, vidéo et PDF" %}</li><li>{% trans "Assistant IA dans chaque leçon" %}</li><li>{% trans "Espace professeur pour vendre vos cours" %}</li></ul>
+  </aside>
+  <section class="auth-card">
+    <h1>{% trans "Créer un compte" %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn large block" type="submit">{% trans "Créer mon compte" %}</button>
+    </form>
+    {% if SOCIAL_PROVIDERS %}
+    <div class="stack" style="margin-top:14px">
+      {% for key, label in SOCIAL_PROVIDERS %}<a class="btn secondary block" href="{% url 'accounts:social_start' key %}">{% blocktrans with label=label trimmed %}S'inscrire avec {{ label }}{% endblocktrans %}</a>{% endfor %}
+      <p class="muted small" style="margin:0">{% trans "Le compte créé est un compte étudiant." %}</p>
+    </div>
+    {% endif %}
+    <p class="muted small">{% trans "Déjà inscrit ?" %} <a href="{% url 'login' %}">{% trans "Connectez-vous" %}</a></p>
+  </section>
+</div>
+{% endblock %}

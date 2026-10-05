@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ teacher }}{% endblock %}
+{% block meta_description %}{{ teacher.bio|truncatechars:150 }}{% endblock %}
+{% block content %}
+<header class="course-hero">
+  <span class="tag">{% trans "Professeur" %}</span>
+  <h1>{{ teacher }}</h1>
+  {% if teacher.bio %}<div class="text">{{ teacher.bio|linebreaks }}</div>{% endif %}
+  <ul class="facts"><li>{% blocktrans with courses=courses|length courses2=courses|length|pluralize trimmed %}{{ courses }} formation{{ courses2 }}{% endblocktrans %}</li><li>{% blocktrans with students=students students2=students|pluralize trimmed %}{{ students }} étudiant{{ students2 }}{% endblocktrans %}</li></ul>
+</header>
+<h2>{% trans "Ses formations" %}</h2>
+<div class="grid">{% for course in courses %}{% include "courses/_card.html" %}{% endfor %}</div>
+{% endblock %}

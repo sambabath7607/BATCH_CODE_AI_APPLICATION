@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with title=lesson.title trimmed %}Quiz · {{ title }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% blocktrans with title=lesson.title trimmed %}Quiz : {{ title }}{% endblocktrans %}</h1>
+  <a class="btn secondary small" href="{% url 'courses:course_edit' course.pk %}">{% trans "Retour au cours" %}</a>
+</div>
+
+<div class="split">
+  <div class="stack">
+    {% for question in questions %}
+      <div class="card">
+        <div class="row between">
+          <strong>{{ forloop.counter }}. {{ question.text }}</strong>
+          <form class="inline" method="post">{% csrf_token %}<input type="hidden" name="action" value="delete_question"><input type="hidden" name="question_id" value="{{ question.pk }}"><button class="btn danger small" type="submit">{% trans "Supprimer" %}</button></form>
+        </div>
+        <ul>{% for c in question.choices.all %}<li{% if c.is_correct %} class="ok"{% endif %}>{{ c.text }}{% if c.is_correct %} ✓{% endif %}</li>{% endfor %}</ul>
+        {% if question.explanation %}<p class="small muted">{{ question.explanation }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <div class="notice">{% trans "Aucune question pour le moment. Ajoutez-en à la main ou laissez l'IA vous proposer un premier jet." %}</div>
+    {% endfor %}
+
+    <form method="post" class="card">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_question">
+      <h3>{% trans "Ajouter une question" %}</h3>
+      {{ form.as_p }}
+      <button class="btn" type="submit">{% trans "Ajouter la question" %}</button>
+    </form>
+  </div>
+
+  <aside class="stack">
+    <form method="post" class="card stack">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="pass_mark">
+      <label for="pass_mark">{% trans "Seuil de réussite (%)" %}</label>
+      <input id="pass_mark" type="number" name="pass_mark" min="1" max="100" value="{{ quiz.pass_mark }}">
+      <button class="btn secondary small" type="submit">{% trans "Enregistrer" %}</button>
+    </form>
+
+    <form method="post" action="{% url 'ai:generate_quiz' lesson.pk %}" class="card stack">
+      {% csrf_token %}
+      <h3>{% trans "Générer avec l'IA" %}</h3>
+      <p class="small muted">{% trans "Les questions s'appuient sur les leçons texte du même module. Relisez-les avant de publier." %}</p>
+      <label for="count">{% trans "Nombre de questions" %}</label>
+      <input id="count" type="number" name="count" min="1" max="10" value="5">
+      <button class="btn warm small" type="submit">{% trans "Générer" %}</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

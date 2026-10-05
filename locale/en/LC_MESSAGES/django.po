@@ -1,0 +1,3806 @@
+# English translation of Batch Code IA (source language: French).
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Batch Code IA VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-10-04 00:13-0400\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Un compte existe déjà avec ce courriel."
+msgstr "An account with this email already exists."
+
+#, python-format
+msgid "Trop de tentatives. Réessayez dans %(lock_minutes)s minutes."
+msgstr "Too many attempts. Try again in %(lock_minutes)s minutes."
+
+msgid "Code à 6 chiffres"
+msgstr "6-digit code"
+
+msgid "Mot de passe"
+msgstr "Password"
+
+msgid "Présentation"
+msgstr "Introduction"
+
+msgid "Courriel vérifié"
+msgstr "Email verified"
+
+msgid "Apparaître dans le classement public"
+msgstr "Appear on the public leaderboard"
+
+msgid "Votre nom d'utilisateur et vos points seront visibles par tous. Désactivé par défaut."
+msgstr "Your username and points will be visible to everyone. Off by default."
+
+msgid "Cet espace est réservé aux professeurs."
+msgstr "This area is for teachers only."
+
+msgid "Cet espace est réservé aux administrateurs."
+msgstr "This area is for administrators only."
+
+msgid "Bienvenue! Votre compte a été créé."
+msgstr "Welcome! Your account has been created."
+
+msgid "Profil mis à jour."
+msgstr "Profile updated."
+
+msgid "Code invalide ou déjà utilisé."
+msgstr "Invalid or already used code."
+
+msgid "Code incorrect. Vérifiez l'heure de votre téléphone et réessayez."
+msgstr "Incorrect code. Check the time on your phone and try again."
+
+msgid "Double authentification activée."
+msgstr "Two-factor authentication enabled."
+
+msgid "Double authentification désactivée."
+msgstr "Two-factor authentication disabled."
+
+msgid "Mot de passe ou code incorrect."
+msgstr "Incorrect password or code."
+
+msgid "Ce lien de confirmation est invalide ou expiré."
+msgstr "This confirmation link is invalid or has expired."
+
+msgid "Courriel confirmé. Merci!"
+msgstr "Email confirmed. Thank you!"
+
+msgid "Votre courriel est déjà confirmé."
+msgstr "Your email is already confirmed."
+
+msgid "Courriel de confirmation envoyé."
+msgstr "Confirmation email sent."
+
+msgid "Dépubliez d'abord vos cours (ils appartiennent à votre compte)."
+msgstr "Unpublish your courses first (they belong to your account)."
+
+msgid "Un compte administrateur ne peut pas être supprimé ici."
+msgstr "An administrator account can't be deleted here."
+
+msgid "Mot de passe incorrect."
+msgstr "Incorrect password."
+
+msgid "Votre compte a été supprimé."
+msgstr "Your account has been deleted."
+
+msgid "La connexion a expiré ou est invalide. Réessayez."
+msgstr "The sign-in has expired or is invalid. Try again."
+
+msgid "La connexion a été annulée."
+msgstr "Sign-in was canceled."
+
+msgid "Ce compte est déjà lié à un autre utilisateur."
+msgstr "This account is already linked to another user."
+
+msgid "Ce compte est désactivé."
+msgstr "This account is disabled."
+
+msgid "Définissez d'abord un mot de passe (« Mot de passe oublié ») : c'est votre seul moyen de connexion."
+msgstr "Set a password first (“Forgot password”): it's your only way to sign in."
+
+msgid "Compte délié."
+msgstr "Account unlinked."
+
+msgid "Consultation d'un cours"
+msgstr "Course view"
+
+msgid "Ouverture d'une leçon"
+msgstr "Lesson opened"
+
+msgid "Leçon terminée"
+msgstr "Lesson completed"
+
+msgid "Tentative de quiz"
+msgstr "Quiz attempt"
+
+msgid "Cours terminé"
+msgstr "Course completed"
+
+msgid "Requête IA"
+msgstr "AI request"
+
+msgid "Jeton invalide ou révoqué."
+msgstr "Invalid or revoked token."
+
+msgid "Le prix doit être 0 (gratuit) ou au moins 1,00."
+msgstr "The price must be 0 (free) or at least 1.00."
+
+msgid "Réservé aux professeurs."
+msgstr "Teachers only."
+
+msgid "Achetez ce cours pour accéder à cette leçon."
+msgstr "Buy this course to access this lesson."
+
+msgid "Accès refusé."
+msgstr "Access denied."
+
+msgid "Inscrivez-vous au cours pour passer ce quiz."
+msgstr "Enroll in the course to take this quiz."
+
+msgid "Le champ « answers » doit être un objet."
+msgstr "The “answers” field must be an object."
+
+msgid "« course_ids » doit être une liste d'identifiants."
+msgstr "“course_ids” must be a list of IDs."
+
+msgid "« teachers » doit associer un cours à un professeur."
+msgstr "“teachers” must map a course to a teacher."
+
+msgid "Ces cours sont déjà dans votre bibliothèque."
+msgstr "These courses are already in your library."
+
+msgid "Service de paiement indisponible."
+msgstr "Payment service unavailable."
+
+msgid "Ce cours a des étudiants ou des ventes : dépubliez-le plutôt que de le supprimer."
+msgstr "This course has students or sales: unpublish it instead of deleting it."
+
+msgid "Accès refusé à cette leçon."
+msgstr "Access to this lesson is denied."
+
+msgid "Cette leçon ne vous appartient pas."
+msgstr "This lesson doesn't belong to you."
+
+msgid "Entrez le code de votre application d'authentification."
+msgstr "Enter the code from your authenticator app."
+
+msgid "Écrivez votre réponse."
+msgstr "Write your answer."
+
+msgid "Jeton de notification invalide."
+msgstr "Invalid notification token."
+
+msgid "Vous ne pouvez pas écrire à cette personne pour cette formation."
+msgstr "You can't message this person about this course."
+
+msgid "Écrivez un message."
+msgstr "Write a message."
+
+#, python-format
+msgid "Message trop long (maximum %(max_length)s caractères)."
+msgstr "Message too long (maximum %(max_length)s characters)."
+
+msgid "Cette conversation est fermée : l'inscription à la formation n'est plus active."
+msgstr "This conversation is closed: your enrollment in the course is no longer active."
+
+msgid "Trop de messages envoyés. Réessayez dans un moment."
+msgstr "Too many messages sent. Try again in a moment."
+
+msgid "Catégorie"
+msgstr "Category"
+
+msgid "Le prix ne peut pas être négatif."
+msgstr "The price can't be negative."
+
+msgid "Le prix minimum d'un cours payant est de 1,00 $."
+msgstr "The minimum price for a paid course is $1.00."
+
+msgid "Titre du module"
+msgstr "Module title"
+
+msgid "Titre de la leçon"
+msgstr "Lesson title"
+
+msgid "Type de leçon"
+msgstr "Lesson type"
+
+msgid "Contenu (texte ou consignes de l'exercice)"
+msgstr "Content (text or exercise instructions)"
+
+msgid "Langage du code"
+msgstr "Code language"
+
+msgid "Code de départ (modifiable par l'étudiant)"
+msgstr "Starter code (editable by the student)"
+
+msgid "Contexte (CSS : la page HTML à mettre en forme ; SQL : création des tables et données)"
+msgstr "Context (CSS: the HTML page to style; SQL: table creation and data)"
+
+msgid "Résultat attendu (facultatif, Python / JavaScript / SQL)"
+msgstr "Expected output (optional, Python / JavaScript / SQL)"
+
+msgid "Lien de la vidéo (YouTube, Vimeo…)"
+msgstr "Video link (YouTube, Vimeo…)"
+
+msgid "Ou téléverser une vidéo (MP4, WebM)"
+msgstr "Or upload a video (MP4, WebM)"
+
+msgid "Langue des sous-titres (ex. fr, en)"
+msgstr "Subtitle language (e.g. fr, en)"
+
+msgid "Aperçu gratuit (visible sans achat)"
+msgstr "Free preview (visible without purchase)"
+
+msgid "Leçon à terminer avant celle-ci"
+msgstr "Lesson to complete before this one"
+
+msgid "Seuls les fichiers PDF sont acceptés."
+msgstr "Only PDF files are accepted."
+
+msgid "Le PDF dépasse 20 Mo."
+msgstr "The PDF exceeds 20 MB."
+
+msgid "Ajoutez un lien, téléversez un fichier vidéo ou envoyez la vidéo à Mux (après avoir enregistré la leçon)."
+msgstr "Add a link, upload a video file, or send the video to Mux (after saving the lesson)."
+
+msgid "Ajoutez le fichier PDF."
+msgstr "Add the PDF file."
+
+msgid "Écrivez les consignes de l'exercice."
+msgstr "Write the exercise instructions."
+
+msgid "Décrivez la consigne du devoir."
+msgstr "Describe the assignment instructions."
+
+msgid "Rédigez le contenu de la leçon."
+msgstr "Write the lesson content."
+
+msgid "Réponse 1"
+msgstr "Answer 1"
+
+msgid "Réponse 2"
+msgstr "Answer 2"
+
+msgid "Réponse 3"
+msgstr "Answer 3"
+
+msgid "Réponse 4"
+msgstr "Answer 4"
+
+msgid "Bonne réponse"
+msgstr "Correct answer"
+
+msgid "La bonne réponse doit correspondre à une réponse remplie."
+msgstr "The correct answer must match a filled-in answer."
+
+msgid "Le fichier dépasse 20 Mo."
+msgstr "The file exceeds 20 MB."
+
+msgid "Ce cours ne vous appartient pas."
+msgstr "This course doesn't belong to you."
+
+msgid "Vous n'enseignez pas dans cette formation."
+msgstr "You don't teach this course."
+
+msgid "Cours créé. Ajoutez maintenant des modules et des leçons."
+msgstr "Course created. Now add modules and lessons."
+
+msgid "Cours enregistré."
+msgstr "Course saved."
+
+msgid "Cours dépublié. Les étudiants inscrits gardent leur accès."
+msgstr "Course unpublished. Enrolled students keep their access."
+
+msgid "Module ajouté."
+msgstr "Module added."
+
+msgid "Module invalide : donnez-lui un titre."
+msgstr "Invalid module: give it a title."
+
+msgid "Module supprimé avec ses leçons."
+msgstr "Module deleted along with its lessons."
+
+msgid "Créez d'abord un module pour y placer la leçon."
+msgstr "Create a module first to place the lesson in."
+
+msgid "Leçon créée."
+msgstr "Lesson created."
+
+msgid "Ressource ajoutée."
+msgstr "Resource added."
+
+msgid "Ressource supprimée."
+msgstr "Resource deleted."
+
+msgid "Leçon enregistrée."
+msgstr "Lesson saved."
+
+msgid "Leçon supprimée."
+msgstr "Lesson deleted."
+
+msgid "Question ajoutée."
+msgstr "Question added."
+
+msgid "Question supprimée."
+msgstr "Question deleted."
+
+msgid "Seuil de réussite mis à jour."
+msgstr "Passing score updated."
+
+msgid "Le seuil doit être entre 1 et 100."
+msgstr "The passing score must be between 1 and 100."
+
+msgid "Ce devoir n'est pas celui d'un de vos étudiants."
+msgstr "This assignment isn't from one of your students."
+
+msgid "La note doit être un nombre entre 0 et 100."
+msgstr "The grade must be a number between 0 and 100."
+
+msgid "Note enregistrée."
+msgstr "Grade saved."
+
+msgid "Vous êtes déjà le responsable de cette formation."
+msgstr "You're already the lead of this course."
+
+#, python-format
+msgid "Votre candidature est déjà enregistrée (%(lower)s)."
+msgstr "Your application is already on file (%(lower)s)."
+
+msgid "Candidature envoyée. Un administrateur vous répondra."
+msgstr "Application sent. An administrator will get back to you."
+
+msgid "Mux n'est pas configuré ou la leçon n'est pas une vidéo."
+msgstr "Mux isn't configured or the lesson isn't a video."
+
+msgid "Mux est injoignable. Réessayez."
+msgstr "Mux is unreachable. Try again."
+
+msgid "catégories"
+msgstr "categories"
+
+msgid "Débutant"
+msgstr "Beginner"
+
+msgid "Intermédiaire"
+msgstr "Intermediate"
+
+msgid "Avancé"
+msgstr "Advanced"
+
+msgid "Publié"
+msgstr "Published"
+
+msgid "Inclus dans l'abonnement « Notions de base »"
+msgstr "Included in the Basics subscription"
+
+msgid "Les abonnés y accèdent sans l'acheter. Aucun professeur n'est choisi et la plateforme garde les revenus de l'abonnement."
+msgstr "Subscribers can access it without buying it. No teacher is chosen and the platform keeps the subscription earnings."
+
+msgid "En attente de validation"
+msgstr "Pending review"
+
+msgid "Validé"
+msgstr "Approved"
+
+msgid "Refusé"
+msgstr "Rejected"
+
+msgid "Remarque de l'équipe"
+msgstr "Note from the team"
+
+msgid "Vidéo"
+msgstr "Video"
+
+msgid "Exercice de code"
+msgstr "Code exercise"
+
+msgid "Devoir noté"
+msgstr "Graded assignment"
+
+msgid "Lien vidéo"
+msgstr "Video link"
+
+msgid "Fichier vidéo"
+msgstr "Video file"
+
+msgid "Langue des sous-titres"
+msgstr "Subtitle language"
+
+msgid "Code de départ"
+msgstr "Starter code"
+
+msgid "Contexte de l'exercice"
+msgstr "Exercise context"
+
+msgid "CSS : la page HTML à mettre en forme. SQL : les instructions qui créent les tables et leurs données."
+msgstr "CSS: the HTML page to style. SQL: the statements that create the tables and their data."
+
+msgid "Résultat attendu"
+msgstr "Expected output"
+
+msgid "Facultatif : si le programme affiche exactement ce texte, l'étudiant voit un message de réussite."
+msgstr "Optional: if the program prints exactly this text, the student sees a success message."
+
+msgid "Aperçu gratuit"
+msgstr "Free preview"
+
+msgid "Leçon à terminer avant d'ouvrir celle-ci."
+msgstr "Lesson to complete before opening this one."
+
+msgid "En attente"
+msgstr "Pending"
+
+msgid "Accepté"
+msgstr "Accepted"
+
+msgid "Message de candidature"
+msgstr "Application message"
+
+msgid "Confirmez votre courriel avant de publier un cours."
+msgstr "Confirm your email before publishing a course."
+
+msgid "Ajoutez au moins une leçon avant de publier le cours."
+msgstr "Add at least one lesson before publishing the course."
+
+msgid "Votre cours est déjà en attente de validation."
+msgstr "Your course is already pending review."
+
+msgid "Cours envoyé pour validation. Vous serez averti de la décision."
+msgstr "Course submitted for review. You'll be notified of the decision."
+
+msgid "Cours publié : il apparaît dans le catalogue."
+msgstr "Course published: it now appears in the catalog."
+
+msgid "Formats acceptés : MP4, WebM ou MOV."
+msgstr "Accepted formats: MP4, WebM or MOV."
+
+#, python-format
+msgid "La vidéo dépasse %(video_max_mb)s Mo. Pour de gros fichiers, utilisez Mux."
+msgstr "The video exceeds %(video_max_mb)s MB. For large files, use Mux."
+
+msgid "Ce fichier n'est pas une vidéo valide."
+msgstr "This file isn't a valid video."
+
+msgid "Les sous-titres doivent être un fichier .vtt (WebVTT)."
+msgstr "Subtitles must be a .vtt (WebVTT) file."
+
+msgid "Le fichier de sous-titres dépasse 1 Mo."
+msgstr "The subtitle file exceeds 1 MB."
+
+msgid "Ce fichier n'est pas un fichier WebVTT (il doit commencer par WEBVTT)."
+msgstr "This file isn't a WebVTT file (it must start with WEBVTT)."
+
+msgid "Seuls les étudiants inscrits peuvent laisser un avis."
+msgstr "Only enrolled students can leave a review."
+
+msgid "Merci pour votre avis!"
+msgstr "Thanks for your review!"
+
+msgid "Avis invalide : choisissez une note de 1 à 5."
+msgstr "Invalid review: choose a rating from 1 to 5."
+
+msgid "Premier pas"
+msgstr "First step"
+
+msgid "Terminer une première leçon"
+msgstr "Complete your first lesson"
+
+msgid "En route"
+msgstr "On the way"
+
+msgid "Terminer 10 leçons"
+msgstr "Complete 10 lessons"
+
+msgid "Terminer 50 leçons"
+msgstr "Complete 50 lessons"
+
+msgid "Diplômé"
+msgstr "Graduate"
+
+msgid "Terminer un cours et obtenir son certificat"
+msgstr "Complete a course and earn its certificate"
+
+msgid "Obtenir 100 % à un quiz"
+msgstr "Get 100% on a quiz"
+
+msgid "Apprendre 3 jours consécutifs"
+msgstr "Learn 3 days in a row"
+
+msgid "Semaine complète"
+msgstr "Full week"
+
+msgid "Apprendre 7 jours consécutifs"
+msgstr "Learn 7 days in a row"
+
+msgid "Leçon concernée (facultatif)"
+msgstr "Related lesson (optional)"
+
+msgid "Votre question"
+msgstr "Your question"
+
+msgid "Tout le cours"
+msgstr "Whole course"
+
+msgid "Votre réponse"
+msgstr "Your answer"
+
+msgid "Accès par abonnement"
+msgstr "Subscription access"
+
+msgid "Seuil de réussite (%)"
+msgstr "Passing score (%)"
+
+msgid "Pourcentage de bonnes réponses"
+msgstr "Percentage of correct answers"
+
+msgid "Prix du parcours"
+msgstr "Learning path price"
+
+msgid "Vide = somme des prix des cours."
+msgstr "Empty = sum of the course prices."
+
+msgid "Réponse"
+msgstr "Answer"
+
+msgid "Note (sur 100)"
+msgstr "Grade (out of 100)"
+
+msgid "Commentaire du professeur"
+msgstr "Teacher feedback"
+
+msgid "réponses"
+msgstr "answers"
+
+msgid "Réussissez le quiz pour terminer cette leçon."
+msgstr "Pass the quiz to complete this lesson."
+
+msgid "Rendez votre devoir pour terminer cette leçon."
+msgstr "Submit your assignment to complete this lesson."
+
+msgid "Ce devoir est déjà noté."
+msgstr "This assignment has already been graded."
+
+msgid "Ce quiz ne contient aucune question."
+msgstr "This quiz has no questions."
+
+msgid "Achetez ce cours pour y accéder."
+msgstr "Buy this course to access it."
+
+msgid "Connectez-vous pour accéder à vos cours."
+msgstr "Sign in to access your courses."
+
+msgid "Cette leçon fait partie d'un cours payant."
+msgstr "This lesson is part of a paid course."
+
+msgid "Cours terminé! Votre certificat est prêt."
+msgstr "Course completed! Your certificate is ready."
+
+msgid "Leçon terminée."
+msgstr "Lesson completed."
+
+msgid "Terminez d'abord la leçon précédente."
+msgstr "Complete the previous lesson first."
+
+msgid "Terminez toutes les leçons obligatoires pour obtenir le certificat."
+msgstr "Complete all required lessons to get the certificate."
+
+msgid "Écrivez votre réponse avant de l'envoyer."
+msgstr "Write your answer before submitting it."
+
+msgid "Devoir envoyé. Votre professeur le corrigera."
+msgstr "Assignment submitted. Your teacher will review it."
+
+msgid "Les questions sont réservées aux étudiants inscrits."
+msgstr "Questions are reserved for enrolled students."
+
+msgid "Question publiée."
+msgstr "Question posted."
+
+msgid "Classe en direct"
+msgstr "Live class"
+
+msgid "Rendez-vous individuel"
+msgstr "One-on-one appointment"
+
+msgid "Vide = illimité (un rendez-vous individuel : 1)."
+msgstr "Empty = unlimited (one-on-one appointment: 1)."
+
+msgid "Vous n'enseignez pas cette formation."
+msgstr "You don't teach this course."
+
+msgid "Donnez un titre à la séance."
+msgstr "Give the session a title."
+
+msgid "La date doit être dans le futur."
+msgstr "The date must be in the future."
+
+msgid "La durée doit être entre 15 et 240 minutes."
+msgstr "The duration must be between 15 and 240 minutes."
+
+msgid "La capacité doit être d'au moins 1."
+msgstr "The capacity must be at least 1."
+
+msgid "Cette séance n'est plus disponible."
+msgstr "This session is no longer available."
+
+msgid "Cette séance est réservée aux étudiants de ce professeur."
+msgstr "This session is reserved for this teacher's students."
+
+msgid "Vous êtes déjà inscrit."
+msgstr "You're already registered."
+
+msgid "Cette séance est complète."
+msgstr "This session is full."
+
+msgid "Date, durée ou capacité invalide."
+msgstr "Invalid date, duration or capacity."
+
+msgid "Séance planifiée. Vos étudiants sont prévenus."
+msgstr "Session scheduled. Your students have been notified."
+
+msgid "Inscription confirmée."
+msgstr "Registration confirmed."
+
+msgid "Inscription annulée."
+msgstr "Registration canceled."
+
+msgid "Séance annulée ; les inscrits sont prévenus."
+msgstr "Session canceled; registrants have been notified."
+
+msgid "Pays non pris en charge."
+msgstr "Country not supported."
+
+msgid "Confirmez votre courriel avant d'acheter : un lien vous a été envoyé à l'inscription."
+msgstr "Confirm your email before buying: a link was sent to you when you signed up."
+
+msgid "Ce courriel n'est pas valide."
+msgstr "This email isn't valid."
+
+msgid "Cadeau activé. Bon apprentissage!"
+msgstr "Gift activated. Happy learning!"
+
+msgid "Place activée. Bon apprentissage!"
+msgstr "Seat activated. Happy learning!"
+
+msgid "Courriel invité"
+msgstr "Guest email"
+
+msgid "Terminé"
+msgstr "Completed"
+
+msgid "Dernière activité"
+msgstr "Last activity"
+
+#, python-format
+msgid "Invitation envoyée à %(email)s."
+msgstr "Invitation sent to %(email)s."
+
+msgid "Vous avez déjà accès à cette formation."
+msgstr "You already have access to this course."
+
+msgid "Cette formation ne peut pas être offerte ou vendue en licence."
+msgstr "This course can't be gifted or sold as a license."
+
+#, python-format
+msgid "Une licence compte entre 2 et %(license_max_seats)s places."
+msgstr "A license has between 2 and %(license_max_seats)s seats."
+
+#, python-format
+msgid ""
+"%(giver)s vous offre la formation « %(title)s » sur Batch Code IA.\n"
+"\n"
+"%(message)s\n"
+"\n"
+msgstr ""
+"%(giver)s is giving you the course “%(title)s” on Batch Code IA.\n"
+"\n"
+"%(message)s\n"
+"\n"
+
+#, python-format
+msgid ""
+"%(giver)s vous offre la formation « %(title)s » sur Batch Code IA.\n"
+"\n"
+msgstr ""
+"%(giver)s is giving you the course “%(title)s” on Batch Code IA.\n"
+"\n"
+
+msgid "Ce cadeau ou cette place n'est plus valide (paiement non confirmé ou commande remboursée)."
+msgstr "This gift or seat is no longer valid (payment not confirmed or order refunded)."
+
+msgid "Ce code cadeau n'existe pas."
+msgstr "This gift code doesn't exist."
+
+msgid "Ce cadeau a déjà été activé."
+msgstr "This gift has already been activated."
+
+msgid "Cette invitation n'existe pas."
+msgstr "This invitation doesn't exist."
+
+msgid "Cette place est déjà utilisée."
+msgstr "This seat is already in use."
+
+#, python-format
+msgid "%(title)s (mensualité)"
+msgstr "%(title)s (monthly installment)"
+
+msgid "Ajustement du premier paiement"
+msgstr "First payment adjustment"
+
+msgid "Abonnement Notions de base"
+msgstr "Basics subscription"
+
+msgid "Cette session n'est pas la vôtre."
+msgstr "This session isn't yours."
+
+msgid "Licence d'équipe"
+msgstr "Team license"
+
+msgid "Payée"
+msgstr "Paid"
+
+msgid "Échouée"
+msgstr "Failed"
+
+msgid "Remboursée"
+msgstr "Refunded"
+
+msgid "Détail des taxes"
+msgstr "Tax breakdown"
+
+msgid "Sera converti en majuscules."
+msgstr "Will be converted to uppercase."
+
+msgid "Vide = valable pour tous les cours."
+msgstr "Empty = valid for all courses."
+
+msgid "Indiquez soit un pourcentage, soit un montant."
+msgstr "Enter either a percentage or an amount."
+
+msgid "Le pourcentage doit être entre 1 et 100."
+msgstr "The percentage must be between 1 and 100."
+
+msgid "Ce code n'est plus actif."
+msgstr "This code is no longer active."
+
+msgid "Ce code n'est pas encore valide."
+msgstr "This code isn't valid yet."
+
+msgid "Ce code est expiré."
+msgstr "This code has expired."
+
+msgid "Ce code a atteint son nombre maximal d'utilisations."
+msgstr "This code has reached its maximum number of uses."
+
+msgid "Ce code ne s'applique pas à cette formation."
+msgstr "This code doesn't apply to this course."
+
+msgid "Acceptée"
+msgstr "Accepted"
+
+msgid "Refusée"
+msgstr "Rejected"
+
+msgid "Référence"
+msgstr "Reference"
+
+msgid "Nombre de leçons données par ce professeur au moment de l'achat."
+msgstr "Number of lessons given by this teacher at the time of purchase."
+
+msgid "Déjà viré (Stripe)"
+msgstr "Already paid out (Stripe)"
+
+msgid "En attente du premier paiement"
+msgstr "Waiting for first payment"
+
+msgid "En cours"
+msgstr "In progress"
+
+msgid "Interrompu (impayé)"
+msgstr "Interrupted (unpaid)"
+
+msgid "Annulé (remboursement)"
+msgstr "Canceled (refund)"
+
+#, python-format
+msgid "Aucun professeur n'est disponible pour « %(title)s » pour le moment."
+msgstr "No teacher is available for “%(title)s” right now."
+
+#, python-format
+msgid "Choisissez votre professeur pour « %(title)s »."
+msgstr "Choose your teacher for “%(title)s”."
+
+#, python-format
+msgid "Ce professeur n'est pas disponible pour « %(title)s »."
+msgstr "This teacher isn't available for “%(title)s”."
+
+msgid "Le paiement en mensualités n'est pas disponible pour cet achat."
+msgstr "Monthly installment payment isn't available for this purchase."
+
+msgid "Le paiement n'est pas configuré (STRIPE_SECRET_KEY manquante)."
+msgstr "Payment isn't configured (STRIPE_SECRET_KEY missing)."
+
+msgid "Commande non payée."
+msgstr "Order not paid."
+
+#, python-format
+msgid "Le délai de %(refund_window_days)s jours est dépassé."
+msgstr "The %(refund_window_days)s-day window has passed."
+
+msgid "Des places ont déjà été activées."
+msgstr "Seats have already been activated."
+
+msgid "Aucune place n'a été utilisée."
+msgstr "No seat has been used."
+
+#, python-format
+msgid "Plus de %(refund_max_progress)s %% du cours a été suivi."
+msgstr "More than %(refund_max_progress)s %% of the course has been completed."
+
+msgid "Conditions de remboursement automatique remplies."
+msgstr "Automatic refund conditions met."
+
+msgid "Cette commande ne peut pas être remboursée."
+msgstr "This order can't be refunded."
+
+msgid "Une demande est déjà en cours pour cette commande."
+msgstr "A request is already in progress for this order."
+
+msgid "Connectez-vous ou créez un compte pour acheter cette formation."
+msgstr "Log in or create an account to buy this course."
+
+msgid "Vous ne pouvez pas acheter votre propre cours."
+msgstr "You can't buy your own course."
+
+msgid "Vous êtes déjà inscrit à cette formation."
+msgstr "You're already enrolled in this course."
+
+msgid "Ce code promo n'existe pas."
+msgstr "This promo code doesn't exist."
+
+msgid "Connectez-vous ou créez un compte pour acheter ce parcours."
+msgstr "Log in or create an account to buy this learning path."
+
+msgid "Vous avez déjà accès à tous les cours de ce parcours."
+msgstr "You already have access to all the courses in this learning path."
+
+msgid "Inscription confirmée. Bon apprentissage!"
+msgstr "Enrollment confirmed. Happy learning!"
+
+msgid "Le service de paiement est indisponible. Réessayez dans un instant."
+msgstr "The payment service is unavailable. Try again in a moment."
+
+msgid "Paiement reçu. Voici votre cadeau à transmettre."
+msgstr "Payment received. Here's your gift to pass on."
+
+msgid "Paiement reçu. Distribuez vos places."
+msgstr "Payment received. Assign your seats."
+
+msgid "Paiement reçu. Bon apprentissage!"
+msgstr "Payment received. Happy learning!"
+
+msgid "Votre paiement est en cours de confirmation. Vos cours apparaîtront sous peu."
+msgstr "Your payment is being confirmed. Your courses will appear shortly."
+
+msgid "Le remboursement n'a pas pu être effectué pour l'instant. Réessayez plus tard ou contactez-nous."
+msgstr "We couldn't process the refund right now. Try again later or contact us."
+
+msgid "Remboursement accepté. L'accès aux cours est retiré."
+msgstr "Refund approved. Course access has been removed."
+
+msgid "Demande envoyée : un administrateur l'examinera."
+msgstr "Request sent: an administrator will review it."
+
+msgid "Impossible de lire l'état de votre compte Stripe pour le moment."
+msgstr "Can't read your Stripe account status right now."
+
+msgid "Stripe a refusé la création du compte. Vérifiez le pays choisi."
+msgstr "Stripe declined creating the account. Check the country you selected."
+
+msgid "Compte Stripe configuré : vos prochaines ventes vous seront virées."
+msgstr "Stripe account set up: your future sales will be paid out to you."
+
+msgid "Inscription Stripe pas encore terminée. Reprenez-la quand vous voulez."
+msgstr "Stripe sign-up isn't finished yet. Pick it back up whenever you like."
+
+msgid "Impossible de vérifier votre compte Stripe pour le moment."
+msgstr "Can't verify your Stripe account right now."
+
+msgid "Le lien a expiré. Recommencez depuis cette page."
+msgstr "The link has expired. Start over from this page."
+
+msgid "Impossible d'ouvrir votre tableau Stripe pour le moment."
+msgstr "Can't open your Stripe dashboard right now."
+
+msgid "Confirmez votre courriel avant de vous abonner."
+msgstr "Confirm your email before subscribing."
+
+msgid "Abonnement activé. Bon apprentissage!"
+msgstr "Subscription activated. Happy learning!"
+
+msgid "Votre paiement est en cours de confirmation."
+msgstr "Your payment is being confirmed."
+
+msgid "Action impossible pour le moment. Réessayez dans un instant."
+msgstr "Action unavailable right now. Try again in a moment."
+
+msgid "L'abonnement s'arrêtera à la fin de la période payée."
+msgstr "The subscription will end at the close of the paid period."
+
+msgid "Abonnez-vous pour suivre ce cours."
+msgstr "Subscribe to take this course."
+
+msgid "Envoi refusé."
+msgstr "Submission rejected."
+
+msgid "Traité"
+msgstr "Processed"
+
+msgid "Abonné"
+msgstr "Subscribed"
+
+msgid "Message envoyé. Nous vous répondons dès que possible."
+msgstr "Message sent. We'll reply as soon as possible."
+
+msgid "Merci ! Vous êtes inscrit à l'infolettre. Vous pouvez vous désabonner à tout moment."
+msgstr "Thanks! You're subscribed to the newsletter. You can unsubscribe at any time."
+
+msgid "Lien de désabonnement invalide."
+msgstr "Invalid unsubscribe link."
+
+msgid "Vous êtes désabonné de l'infolettre."
+msgstr "You're unsubscribed from the newsletter."
+
+msgid "Formations en programmation et en intelligence artificielle."
+msgstr "Programming and artificial intelligence courses."
+
+#, python-format
+msgid "%(provider)s est lié à votre compte."
+msgstr "%(provider)s is linked to your account."
+
+#, python-format
+msgid "Un compte existe déjà avec ce courriel. Connectez-vous avec votre mot de passe, puis liez %(provider)s dans « Sécurité »."
+msgstr "An account already exists with this email. Log in with your password, then link %(provider)s under “Security”."
+
+msgid "Supprimer mon compte"
+msgstr "Delete my account"
+
+msgid "Votre nom, votre courriel et votre présentation sont effacés et l'accès est fermé. Vos cours achetés et vos certificats disparaissent. Les factures sont conservées sans lien avec votre identité, comme la loi comptable l'exige. Cette action est définitive."
+msgstr "Your name, email, and bio are erased and access is closed. Your purchased courses and certificates disappear. Invoices are kept with no link to your identity, as accounting law requires. This action is permanent."
+
+msgid "Télécharger d'abord mes données"
+msgstr "Download my data first"
+
+msgid "Supprimer définitivement mon compte"
+msgstr "Permanently delete my account"
+
+msgid "Professeur"
+msgstr "Teacher"
+
+#, python-format
+msgid "%(courses)s formation%(courses2)s"
+msgstr "%(courses)s course%(courses2)s"
+
+#, python-format
+msgid "%(students)s étudiant%(students2)s"
+msgstr "%(students)s student%(students2)s"
+
+msgid "Ses formations"
+msgstr "Their courses"
+
+msgid "Mon profil"
+msgstr "My profile"
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Sécurité et données"
+msgstr "Security and data"
+
+msgid "Double authentification"
+msgstr "Two-factor authentication"
+
+msgid "courriel non confirmé"
+msgstr "email not confirmed"
+
+msgid "Télécharger mes données (JSON)"
+msgstr "Download my data (JSON)"
+
+msgid "Sécurité du compte"
+msgstr "Account security"
+
+msgid "Activée."
+msgstr "Enabled."
+
+msgid "Pour la désactiver, entrez votre mot de passe et un code actuel."
+msgstr "To turn it off, enter your password and a current code."
+
+msgid "Désactiver"
+msgstr "Turn off"
+
+msgid "Ajoutez une deuxième étape à la connexion avec une application d'authentification (Google Authenticator, Authy, 1Password…)."
+msgstr "Add a second step to logging in with an authenticator app (Google Authenticator, Authy, 1Password…)."
+
+msgid "Activer"
+msgstr "Turn on"
+
+msgid "Connexion avec Google ou GitHub"
+msgstr "Log in with Google or GitHub"
+
+msgid "lié"
+msgstr "linked"
+
+msgid "Délier"
+msgstr "Unlink"
+
+msgid "Lier"
+msgstr "Link"
+
+msgid "Courriel"
+msgstr "Email"
+
+#, python-format
+msgid "%(email)s est confirmé."
+msgstr "%(email)s is confirmed."
+
+#, python-format
+msgid "%(email)s n'est pas encore confirmé."
+msgstr "%(email)s isn't confirmed yet."
+
+msgid "Renvoyer le lien"
+msgstr "Resend link"
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+#, python-format
+msgid "Bonjour %(first_name)s"
+msgstr "Hello %(first_name)s"
+
+msgid "cours suivis"
+msgstr "courses in progress"
+
+msgid "leçons terminées"
+msgstr "lessons completed"
+
+msgid "quiz réussis"
+msgstr "quizzes passed"
+
+#, python-format
+msgid "certificat%(certificates)s"
+msgstr "certificate%(certificates)s"
+
+msgid "Mes badges"
+msgstr "My badges"
+
+#, python-format
+msgid "Série en cours : %(streak)s jour%(streak2)s · %(points)s points ·"
+msgstr "Current streak: %(streak)s day%(streak2)s · %(points)s points ·"
+
+msgid "Classement"
+msgstr "Leaderboard"
+
+msgid "Obtenu"
+msgstr "Earned"
+
+msgid "À débloquer"
+msgstr "To unlock"
+
+msgid "Mes cours en cours"
+msgstr "My courses in progress"
+
+msgid "Tous mes cours"
+msgstr "All my courses"
+
+#, python-format
+msgid "%(percent)s %% terminé"
+msgstr "%(percent)s %% complete"
+
+msgid "Voir le certificat"
+msgstr "View certificate"
+
+#, python-format
+msgid "Continuer : %(title)s"
+msgstr "Continue: %(title)s"
+
+msgid "Vous n'avez encore aucun cours."
+msgstr "You don't have any courses yet."
+
+msgid "Parcourez le catalogue"
+msgstr "Browse the catalog"
+
+msgid "Derniers quiz"
+msgstr "Latest quizzes"
+
+msgid "Quiz"
+msgstr "Quiz"
+
+msgid "Cours"
+msgstr "Course"
+
+msgid "Score"
+msgstr "Score"
+
+msgid "Résultat"
+msgstr "Result"
+
+msgid "Réussi"
+msgstr "Passed"
+
+msgid "À reprendre"
+msgstr "To retake"
+
+msgid "Suggestions pour vous"
+msgstr "Suggestions for you"
+
+msgid "Recommandations par l'IA"
+msgstr "AI recommendations"
+
+msgid "Gratuit"
+msgstr "Free"
+
+msgid "Aucune suggestion pour le moment."
+msgstr "No suggestions for now."
+
+msgid "Activer la double authentification"
+msgstr "Turn on two-factor authentication"
+
+msgid "Dans votre application d'authentification, ajoutez un compte et choisissez « entrer une clé »."
+msgstr "In your authenticator app, add an account and choose “enter a key”."
+
+msgid "Saisissez cette clé (type : basé sur le temps) :"
+msgstr "Enter this key (type: time-based):"
+
+msgid "Sur téléphone, vous pouvez aussi"
+msgstr "On your phone, you can also"
+
+msgid "ouvrir directement le lien d'ajout"
+msgstr "open the setup link directly"
+
+msgid "Entrez le code à 6 chiffres affiché pour confirmer."
+msgstr "Enter the 6-digit code shown to confirm."
+
+msgid "Confirmer et activer"
+msgstr "Confirm and turn on"
+
+msgid "Recommandations"
+msgstr "Recommendations"
+
+msgid "Cours recommandés"
+msgstr "Recommended courses"
+
+#, python-format
+msgid "%(error)s Voici des suggestions de base en attendant."
+msgstr "%(error)s Here are some basic suggestions in the meantime."
+
+msgid "Sélection personnalisée par l'IA d'après vos cours et vos résultats."
+msgstr "Personalized AI selection based on your courses and results."
+
+msgid "Suggestions selon les sujets que vous suivez."
+msgstr "Suggestions based on the topics you follow."
+
+msgid "Aucune recommandation pour le moment."
+msgstr "No recommendations for now."
+
+msgid "Obtenir des recommandations par l'IA"
+msgstr "Get AI recommendations"
+
+msgid "Généré par l'IA : à vérifier, il peut contenir des erreurs."
+msgstr "AI-generated: please verify, it may contain errors."
+
+msgid "Statistiques"
+msgstr "Statistics"
+
+msgid "Statistiques de la plateforme"
+msgstr "Platform statistics"
+
+msgid "Administration Django"
+msgstr "Django administration"
+
+#, python-format
+msgid "utilisateurs (%(student)s étudiants, %(instructor)s professeurs)"
+msgstr "users (%(student)s students, %(instructor)s teachers)"
+
+#, python-format
+msgid "cours publiés · %(courses_draft)s brouillon%(courses_draft2)s"
+msgstr "published courses · %(courses_draft)s draft%(courses_draft2)s"
+
+#, python-format
+msgid "inscriptions · %(completions)s terminée%(completions2)s"
+msgstr "enrollments · %(completions)s completed%(completions2)s"
+
+msgid "ventes brutes"
+msgstr "gross sales"
+
+msgid "commission plateforme"
+msgstr "platform commission"
+
+msgid "dû aux professeurs"
+msgstr "owed to teachers"
+
+#, python-format
+msgid "%(orders_pending)s commande%(orders_pending2)s en attente de paiement."
+msgstr "%(orders_pending)s order%(orders_pending2)s awaiting payment."
+
+msgid "Activité des 14 derniers jours"
+msgstr "Activity in the last 14 days"
+
+msgid "Nombre d'actions par jour"
+msgstr "Number of actions per day"
+
+msgid "Cours les plus suivis"
+msgstr "Most popular courses"
+
+msgid "Étudiants"
+msgstr "Students"
+
+msgid "Ventes"
+msgstr "Sales"
+
+msgid "Aucune inscription."
+msgstr "No enrollments."
+
+msgid "Activité récente"
+msgstr "Recent activity"
+
+msgid "Rien pour le moment."
+msgstr "Nothing for now."
+
+msgid "· Batch Code IA"
+msgstr "· Batch Code IA"
+
+msgid "Batch Code IA, accueil"
+msgstr "Batch Code IA, home"
+
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+msgid "Accueil"
+msgstr "Home"
+
+msgid "Formations"
+msgstr "Courses"
+
+msgid "Parcours"
+msgstr "Learning paths"
+
+msgid "Atelier"
+msgstr "Workshop"
+
+msgid "Projets"
+msgstr "Projects"
+
+msgid "Ressources"
+msgstr "Resources"
+
+msgid "À propos"
+msgstr "About"
+
+msgid "Mes cours"
+msgstr "My courses"
+
+msgid "Espace professeur"
+msgstr "Teacher area"
+
+msgid "Administration"
+msgstr "Administration"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Séances en direct"
+msgstr "Live sessions"
+
+msgid "Mes favoris"
+msgstr "My favorites"
+
+msgid "Mes achats"
+msgstr "My purchases"
+
+msgid "Mes licences"
+msgstr "My licenses"
+
+msgid "Déconnexion"
+msgstr "Log out"
+
+msgid "Créer un compte"
+msgstr "Create an account"
+
+msgid "Se connecter"
+msgstr "Log in"
+
+msgid "Confirmez votre courriel pour pouvoir acheter et publier."
+msgstr "Confirm your email so you can buy and publish."
+
+msgid "Des formations en programmation et en intelligence artificielle, avec des cours pratiques, des quiz corrigés et un assistant IA."
+msgstr "Programming and artificial intelligence courses, with hands-on lessons, graded quizzes, and an AI assistant."
+
+msgid "Courriel pour l'infolettre"
+msgstr "Email for the newsletter"
+
+msgid "Votre courriel"
+msgstr "Your email"
+
+msgid "S'abonner"
+msgstr "Subscribe"
+
+msgid "Nouveautés et conseils, sans spam. Désabonnement en un clic."
+msgstr "News and tips, no spam. Unsubscribe in one click."
+
+msgid "Plateforme"
+msgstr "Platform"
+
+msgid "Abonnement"
+msgstr "Subscription"
+
+msgid "Atelier de code"
+msgstr "Code workshop"
+
+msgid "Compte"
+msgstr "Account"
+
+msgid "Chaîne YouTube"
+msgstr "YouTube channel"
+
+msgid "Aide"
+msgstr "Help"
+
+msgid "Questions fréquentes"
+msgstr "FAQ"
+
+msgid "Nous joindre"
+msgstr "Contact us"
+
+msgid "Conditions d'utilisation"
+msgstr "Terms of use"
+
+msgid "Confidentialité"
+msgstr "Privacy"
+
+msgid "Remboursement"
+msgstr "Refund"
+
+msgid "Apprendre. Coder. Innover."
+msgstr "Learn. Code. Innovate."
+
+msgid "Témoins"
+msgstr "Cookies"
+
+msgid "Nous utilisons uniquement des témoins nécessaires (connexion et sécurité). Aucun suivi publicitaire."
+msgstr "We only use necessary cookies (login and security). No advertising tracking."
+
+msgid "En savoir plus"
+msgstr "Learn more"
+
+msgid "J'ai compris"
+msgstr "Got it"
+
+msgid "Avec"
+msgstr "With"
+
+msgid "Formation"
+msgstr "Course"
+
+msgid "Dernier message"
+msgstr "Last message"
+
+msgid "Ouvrir"
+msgstr "Open"
+
+msgid "Aucune conversation. Depuis une formation que vous suivez, utilisez « Écrire à mon professeur »."
+msgstr "No conversations. From a course you're taking, use “Message my teacher”."
+
+#, python-format
+msgid "Conversation avec %(username)s"
+msgstr "Conversation with %(username)s"
+
+msgid "Écrivez le premier message."
+msgstr "Write the first message."
+
+msgid "Envoyer"
+msgstr "Send"
+
+#, python-format
+msgid "%(n_students)s étudiant%(n_students2)s"
+msgstr "%(n_students)s student%(n_students2)s"
+
+msgid "Brouillon : ce cours n'est visible que par vous."
+msgstr "Draft: only you can see this course."
+
+msgid "Professeurs"
+msgstr "Teachers"
+
+msgid "aucun pour le moment"
+msgstr "none yet"
+
+#, python-format
+msgid "%(average_rating)s (%(rating_count)s avis)"
+msgstr "%(average_rating)s (%(rating_count)s reviews)"
+
+#, python-format
+msgid "%(student_count)s étudiant%(student_count2)s"
+msgstr "%(student_count)s student%(student_count2)s"
+
+msgid "À propos de ce cours"
+msgstr "About this course"
+
+#, python-format
+msgid "Programme · %(lesson_count)s leçon%(lesson_count2)s"
+msgstr "Syllabus · %(lesson_count)s lesson%(lesson_count2)s"
+
+msgid "facultatif"
+msgstr "optional"
+
+msgid "aperçu gratuit"
+msgstr "free preview"
+
+msgid "Le programme sera bientôt disponible."
+msgstr "The syllabus will be available soon."
+
+msgid "Avis des étudiants"
+msgstr "Student reviews"
+
+msgid "Aucun avis pour le moment."
+msgstr "No reviews yet."
+
+msgid "Laisser un avis"
+msgstr "Leave a review"
+
+msgid "Publier mon avis"
+msgstr "Post my review"
+
+msgid "Accéder au cours"
+msgstr "Go to course"
+
+msgid "Modifier mon cours"
+msgstr "Edit my course"
+
+msgid "Suivre avec mon abonnement"
+msgstr "Take with my subscription"
+
+msgid "Inclus dans l'abonnement"
+msgstr "Included in the subscription"
+
+msgid "Postuler pour enseigner cette formation"
+msgstr "Apply to teach this course"
+
+msgid "Choisissez votre professeur"
+msgstr "Choose your teacher"
+
+msgid "Votre professeur :"
+msgstr "Your teacher:"
+
+msgid "Façon de payer"
+msgstr "Payment option"
+
+#, python-format
+msgid "En une fois : %(price)s $"
+msgstr "Pay once: %(price)s $"
+
+#, python-format
+msgid "%(n)s mensualités d'environ %(each)s $"
+msgstr "%(n)s monthly installments of about %(each)s $"
+
+msgid "Accès dès le premier paiement. Paiement par carte, prélevé chaque mois."
+msgstr "Access from the first payment. Paid by card, charged monthly."
+
+msgid "J'ai un code promo"
+msgstr "I have a promo code"
+
+msgid "CODE"
+msgstr "CODE"
+
+msgid "Code promo"
+msgstr "Promo code"
+
+msgid "S'inscrire gratuitement"
+msgstr "Enroll for free"
+
+msgid "Acheter cette formation"
+msgstr "Buy this course"
+
+msgid "Offrir cette formation"
+msgstr "Gift this course"
+
+msgid "♥ Dans mes favoris"
+msgstr "♥ In my favorites"
+
+msgid "♡ Ajouter aux favoris"
+msgstr "♡ Add to favorites"
+
+msgid "Paiement sécurisé par carte"
+msgstr "Secure card payment"
+
+msgid "Accès immédiat après paiement"
+msgstr "Instant access after payment"
+
+msgid "Quiz avec correction automatique"
+msgstr "Quizzes with automatic grading"
+
+msgid "Certificat à la fin du parcours"
+msgstr "Certificate at the end of the learning path"
+
+msgid "Catalogue"
+msgstr "Catalog"
+
+msgid "Apprenez à votre rythme"
+msgstr "Learn at your own pace"
+
+msgid "Des formations créées par des professeurs, avec quiz, suivi de progression et accompagnement par l'IA."
+msgstr "Courses created by teachers, with quizzes, progress tracking, and AI support."
+
+msgid "Rechercher"
+msgstr "Search"
+
+msgid "Python, design, comptabilité…"
+msgstr "Python, design, accounting…"
+
+msgid "Toutes"
+msgstr "All"
+
+msgid "Niveau"
+msgstr "Level"
+
+msgid "Tous"
+msgstr "All"
+
+msgid "Trier par"
+msgstr "Sort by"
+
+msgid "Plus récents"
+msgstr "Newest"
+
+msgid "Plus suivis"
+msgstr "Most popular"
+
+msgid "Mieux notés"
+msgstr "Top rated"
+
+msgid "Prix croissant"
+msgstr "Price: low to high"
+
+msgid "Prix décroissant"
+msgstr "Price: high to low"
+
+msgid "Gratuits"
+msgstr "Free"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Précédent"
+msgstr "Previous"
+
+#, python-format
+msgid "Page %(number)s / %(num_pages)s"
+msgstr "Page %(number)s / %(num_pages)s"
+
+msgid "Suivant"
+msgstr "Next"
+
+msgid "Aucun cours ne correspond à votre recherche."
+msgstr "No courses match your search."
+
+msgid "Corriger un devoir"
+msgstr "Grade an assignment"
+
+msgid "← Devoirs"
+msgstr "← Assignments"
+
+#, python-format
+msgid "%(username)s · rendu le %(submitted_at)s"
+msgstr "%(username)s · submitted on %(submitted_at)s"
+
+msgid "Note (0 à 100)"
+msgstr "Grade (0 to 100)"
+
+msgid "Commentaire pour l'étudiant"
+msgstr "Comment for the student"
+
+msgid "Enregistrer la note"
+msgstr "Save grade"
+
+#, python-format
+msgid "Devoirs · %(title)s"
+msgstr "Assignments · %(title)s"
+
+msgid "Devoirs à corriger"
+msgstr "Assignments to grade"
+
+msgid "Retour au cours"
+msgstr "Back to course"
+
+msgid "Étudiant"
+msgstr "Student"
+
+msgid "Leçon"
+msgstr "Lesson"
+
+msgid "Rendu le"
+msgstr "Submitted on"
+
+msgid "Note"
+msgstr "Grade"
+
+msgid "à corriger"
+msgstr "to grade"
+
+msgid "Revoir"
+msgstr "Review"
+
+msgid "Corriger"
+msgstr "Grade"
+
+msgid "Aucun devoir rendu pour le moment."
+msgstr "No assignments submitted yet."
+
+msgid "Modifier le cours"
+msgstr "Edit course"
+
+msgid "Nouveau cours"
+msgstr "New course"
+
+msgid "Retour"
+msgstr "Back"
+
+msgid "Dépublier"
+msgstr "Unpublish"
+
+msgid "Publier le cours"
+msgstr "Publish course"
+
+msgid "Voir la page publique"
+msgstr "View public page"
+
+msgid "Étudiants et résultats"
+msgstr "Students and results"
+
+msgid "Programme"
+msgstr "Syllabus"
+
+msgid "Ajouter une leçon"
+msgstr "Add a lesson"
+
+msgid "Supprimer le module"
+msgstr "Delete module"
+
+msgid "aperçu"
+msgstr "preview"
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Aucune leçon dans ce module."
+msgstr "No lessons in this module."
+
+msgid "Ajouter un module"
+msgstr "Add a module"
+
+msgid "Ajouter le module"
+msgstr "Add module"
+
+msgid "Revenus"
+msgstr "Earnings"
+
+msgid "Versements"
+msgstr "Payouts"
+
+msgid "cours créés"
+msgstr "courses created"
+
+msgid "étudiants"
+msgstr "students"
+
+msgid "ventes"
+msgstr "sales"
+
+msgid "revenus nets"
+msgstr "net earnings"
+
+msgid "Statut"
+msgstr "Status"
+
+msgid "Prix"
+msgstr "Price"
+
+msgid "Brouillon"
+msgstr "Draft"
+
+msgid "Vous n'avez pas encore de cours."
+msgstr "You don't have any courses yet."
+
+msgid "Créez le premier"
+msgstr "Create your first one"
+
+msgid "ou"
+msgstr "or"
+
+msgid "postulez pour enseigner dans une formation existante"
+msgstr "apply to teach in an existing course"
+
+msgid "(bouton sur la page de la formation)."
+msgstr "(button on the course page)."
+
+msgid "Formations où j'enseigne"
+msgstr "Courses I teach"
+
+msgid "Mes étudiants et devoirs"
+msgstr "My students and assignments"
+
+msgid "Mes candidatures"
+msgstr "My applications"
+
+msgid "Ventes récentes"
+msgstr "Recent sales"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Vous recevez"
+msgstr "You receive"
+
+msgid "Versements reçus"
+msgstr "Payouts received"
+
+msgid "Montant"
+msgstr "Amount"
+
+msgid "revenus (ma part)"
+msgstr "earnings (my share)"
+
+msgid "déjà versé"
+msgstr "already paid out"
+
+msgid "solde à recevoir"
+msgstr "balance due"
+
+msgid "Configurer mes versements automatiques (Stripe)"
+msgstr "Set up my automatic payouts (Stripe)"
+
+msgid ". Sinon, les versements sont faits par l'équipe et consignés ici. Les ventes remboursées sont retirées de vos revenus."
+msgstr ". Otherwise, payouts are made by the team and recorded here. Refunded sales are removed from your earnings."
+
+msgid "Par cours"
+msgstr "By course"
+
+#, python-format
+msgid "Sur chaque vente, 80 % du prix est partagé entre les professeurs de la formation selon le nombre de leçons que chacun donne ; 20 % reviennent à la plateforme."
+msgstr "On each sale, 80% of the price is shared among the course's teachers based on the number of lessons each one teaches; 20% goes to the platform."
+
+msgid "Mes leçons"
+msgstr "My lessons"
+
+msgid "Ma part"
+msgstr "My share"
+
+msgid "Aucune vente pour le moment."
+msgstr "No sales yet."
+
+msgid "Dernières ventes"
+msgstr "Latest sales"
+
+msgid "Modifier la leçon"
+msgstr "Edit lesson"
+
+msgid "Nouvelle leçon"
+msgstr "New lesson"
+
+msgid "Envoyer la vidéo à Mux"
+msgstr "Upload video to Mux"
+
+msgid "Pour les longues vidéos : lecture fluide quelle que soit la connexion, liens de lecture signés. Statut :"
+msgstr "For long videos: smooth playback on any connection, signed playback links. Status:"
+
+msgid "Brouillon avec l'IA"
+msgstr "Draft with AI"
+
+msgid "Claude rédige un premier jet à partir du titre de la leçon. Relisez-le toujours avant de publier."
+msgstr "Claude writes a first draft from the lesson title. Always review it before publishing."
+
+msgid "Notes ou plan (facultatif)"
+msgstr "Notes or outline (optional)"
+
+msgid "Remplacer le contenu existant"
+msgstr "Replace existing content"
+
+msgid "Générer le contenu"
+msgstr "Generate content"
+
+msgid "Ressources téléchargeables"
+msgstr "Downloadable resources"
+
+msgid "Retirer"
+msgstr "Remove"
+
+msgid "Aucune ressource."
+msgstr "No resources."
+
+msgid "Ajouter la ressource"
+msgstr "Add resource"
+
+#, python-format
+msgid "Quiz · %(title)s"
+msgstr "Quiz · %(title)s"
+
+#, python-format
+msgid "Quiz : %(title)s"
+msgstr "Quiz: %(title)s"
+
+msgid "Aucune question pour le moment. Ajoutez-en à la main ou laissez l'IA vous proposer un premier jet."
+msgstr "No questions yet. Add some by hand or let AI suggest a first draft."
+
+msgid "Ajouter une question"
+msgstr "Add a question"
+
+msgid "Ajouter la question"
+msgstr "Add question"
+
+msgid "Générer avec l'IA"
+msgstr "Generate with AI"
+
+msgid "Les questions s'appuient sur les leçons texte du même module. Relisez-les avant de publier."
+msgstr "Questions are based on the text lessons in the same module. Review them before publishing."
+
+msgid "Nombre de questions"
+msgstr "Number of questions"
+
+msgid "Générer"
+msgstr "Generate"
+
+#, python-format
+msgid "Étudiants · %(title)s"
+msgstr "Students · %(title)s"
+
+msgid "Inscription"
+msgstr "Enrollment"
+
+msgid "Progression"
+msgstr "Progress"
+
+msgid "Temps"
+msgstr "Time"
+
+msgid "Moy. quiz"
+msgstr "Quiz avg."
+
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s min"
+
+msgid "Écrire"
+msgstr "Write"
+
+msgid "Aucun étudiant inscrit pour le moment."
+msgstr "No students enrolled yet."
+
+msgid "Questions les plus ratées"
+msgstr "Most-missed questions"
+
+msgid "Question"
+msgstr "Question"
+
+msgid "Échec"
+msgstr "Fail rate"
+
+msgid "Tentatives"
+msgstr "Attempts"
+
+msgid "Analyser avec l'IA"
+msgstr "Analyze with AI"
+
+msgid "Les statistiques de quiz apparaîtront dès les premières tentatives."
+msgstr "Quiz statistics will appear after the first attempts."
+
+#, python-format
+msgid "Enseigner · %(title)s"
+msgstr "Teach · %(title)s"
+
+#, python-format
+msgid "Vous êtes professeur de cette formation. Les étudiants qui vous ont choisi (%(student_count)s) sont les vôtres : vous suivez leur progression, corrigez leurs devoirs et répondez à leurs questions. Vous touchez 80 %% du prix de chacune de leurs inscriptions."
+msgstr "You are a teacher of this course. The students who chose you (%(student_count)s) are yours: you track their progress, grade their assignments, and answer their questions. You earn 80%% of the price of each of their enrollments."
+
+msgid "Mes étudiants et leurs résultats"
+msgstr "My students and their results"
+
+msgid "Questions et réponses"
+msgstr "Q&A"
+
+msgid "Langage"
+msgstr "Language"
+
+msgid "SQL (SQLite)"
+msgstr "SQL (SQLite)"
+
+msgid "Exécuter"
+msgstr "Run"
+
+msgid "Arrêter"
+msgstr "Stop"
+
+msgid "Réinitialiser"
+msgstr "Reset"
+
+msgid "Aperçu de la page"
+msgstr "Page preview"
+
+msgid "Astuce : Ctrl + Entrée (ou Cmd + Entrée) exécute le code. Votre code s'exécute dans votre navigateur, il n'est pas envoyé au serveur."
+msgstr "Tip: Ctrl + Enter (or Cmd + Enter) runs the code. Your code runs in your browser and is not sent to the server."
+
+msgid "Certificat"
+msgstr "Certificate"
+
+msgid "Batch Code IA · certificat de réussite"
+msgstr "Batch Code IA · certificate of completion"
+
+msgid "Attestation de formation"
+msgstr "Course certificate"
+
+msgid "Décerné à"
+msgstr "Awarded to"
+
+msgid "pour avoir terminé avec succès le cours"
+msgstr "for successfully completing the course"
+
+#, python-format
+msgid "Délivré le %(completed_at)s · Professeur : %(instructor)s"
+msgstr "Issued on %(completed_at)s · Teacher: %(instructor)s"
+
+#, python-format
+msgid "Code de vérification : %(certificate_code)s"
+msgstr "Verification code: %(certificate_code)s"
+
+msgid "Télécharger le PDF"
+msgstr "Download PDF"
+
+msgid "Imprimer"
+msgstr "Print"
+
+msgid "Page de vérification"
+msgstr "Verification page"
+
+msgid "Vérification de certificat"
+msgstr "Certificate verification"
+
+msgid "Certificat authentique"
+msgstr "Authentic certificate"
+
+msgid "a terminé le cours"
+msgstr "completed the course"
+
+#, python-format
+msgid "le %(completed_at)s."
+msgstr "on %(completed_at)s."
+
+#, python-format
+msgid "Code : %(certificate_code)s"
+msgstr "Code: %(certificate_code)s"
+
+#, python-format
+msgid "Votre professeur : %(teacher)s"
+msgstr "Your teacher: %(teacher)s"
+
+msgid "Mon certificat"
+msgstr "My certificate"
+
+msgid "Écrire à mon professeur"
+msgstr "Message my teacher"
+
+msgid "Analyser mes difficultés (IA)"
+msgstr "Analyze my difficulties (AI)"
+
+msgid "Disponible après un premier quiz."
+msgstr "Available after your first quiz."
+
+msgid "Ce cours ne contient pas encore de leçons."
+msgstr "This course doesn't have any lessons yet."
+
+msgid "← Toutes les questions"
+msgstr "← All questions"
+
+msgid "Répondre"
+msgstr "Reply"
+
+#, python-format
+msgid "Questions · %(title)s"
+msgstr "Questions · %(title)s"
+
+#, python-format
+msgid "· %(all)s réponse%(all2)s"
+msgstr "· %(all)s answer%(all2)s"
+
+msgid "Aucune question pour le moment. Posez la première."
+msgstr "No questions yet. Ask the first one."
+
+msgid "Poser une question"
+msgstr "Ask a question"
+
+msgid "Publier"
+msgstr "Post"
+
+msgid "Les apprenants les plus actifs de Batch Code IA."
+msgstr "The most active learners on Batch Code IA."
+
+msgid "10 points par leçon terminée, 100 points par cours terminé. Seuls les apprenants qui l'ont choisi apparaissent ici."
+msgstr "10 points per completed lesson, 100 points per completed course. Only learners who opted in appear here."
+
+msgid "Changer mon choix dans mon profil"
+msgstr "Change my choice in my profile"
+
+msgid "Apprenant"
+msgstr "Learner"
+
+msgid "Leçons"
+msgstr "Lessons"
+
+msgid "Série"
+msgstr "Streak"
+
+msgid "Points"
+msgstr "Points"
+
+msgid "Personne n'est encore au classement."
+msgstr "Nobody is on the leaderboard yet."
+
+msgid "Vous consultez un aperçu gratuit."
+msgstr "You're viewing a free preview."
+
+msgid "Sous-titres"
+msgstr "Subtitles"
+
+msgid "Votre navigateur ne peut pas lire cette vidéo."
+msgstr "Your browser can't play this video."
+
+msgid "Ouvrir la vidéo"
+msgstr "Open video"
+
+msgid "La vidéo est en cours de traitement. Revenez dans quelques minutes."
+msgstr "The video is being processed. Check back in a few minutes."
+
+msgid "La vidéo n'est pas disponible pour le moment."
+msgstr "The video isn't available right now."
+
+msgid "Ouvrir le PDF"
+msgstr "Open PDF"
+
+msgid "Ce quiz n'a pas encore de questions."
+msgstr "This quiz doesn't have any questions yet."
+
+msgid "Dernière tentative :"
+msgstr "Last attempt:"
+
+msgid "réussi"
+msgstr "passed"
+
+msgid "à reprendre"
+msgstr "to retake"
+
+#, python-format
+msgid "(seuil : %(pass_mark)s %%)"
+msgstr "(pass mark: %(pass_mark)s %%)"
+
+msgid "voir le détail"
+msgstr "view details"
+
+msgid "Valider mes réponses"
+msgstr "Submit my answers"
+
+msgid "Inscrivez-vous au cours pour rendre ce devoir."
+msgstr "Enroll in the course to submit this assignment."
+
+#, python-format
+msgid "Votre note : %(score)s / 100"
+msgstr "Your score: %(score)s / 100"
+
+msgid "Voir mon devoir"
+msgstr "View my assignment"
+
+#, python-format
+msgid "Devoir envoyé le %(submitted_at)s, en attente de correction. Vous pouvez le modifier jusqu'à sa correction."
+msgstr "Assignment submitted on %(submitted_at)s, awaiting grading. You can edit it until it is graded."
+
+msgid "Mettre à jour mon devoir"
+msgstr "Update my assignment"
+
+msgid "Envoyer mon devoir"
+msgstr "Submit my assignment"
+
+msgid "✓ Leçon terminée"
+msgstr "✓ Lesson completed"
+
+msgid "Marquer comme terminée"
+msgstr "Mark as completed"
+
+msgid "Poser une question au professeur et aux autres étudiants"
+msgstr "Ask the teacher and other students a question"
+
+msgid "Une question sur cette leçon ?"
+msgstr "A question about this lesson?"
+
+msgid "Posez-la à l'assistant IA"
+msgstr "Ask the AI assistant"
+
+msgid "Demander"
+msgstr "Ask"
+
+msgid "Historique des achats"
+msgstr "Purchase history"
+
+msgid "· certificat disponible"
+msgstr "· certificate available"
+
+msgid "Reprendre"
+msgstr "Resume"
+
+msgid "Commencer"
+msgstr "Start"
+
+#, python-format
+msgid "%(done)s formation%(done2)s terminée%(done2)s sur %(rows)s"
+msgstr "%(done)s course%(done2)s completed of %(rows)s"
+
+msgid "Les formations, dans l'ordre"
+msgstr "The courses, in order"
+
+msgid "· vous économisez"
+msgstr "· you save"
+
+msgid "Vous avez accès à toutes les formations de ce parcours."
+msgstr "You have access to all the courses in this learning path."
+
+#, python-format
+msgid "Professeur pour « %(title)s »"
+msgstr "Teacher for “%(title)s”"
+
+msgid "Acheter le parcours"
+msgstr "Buy the learning path"
+
+msgid "Les formations que vous possédez déjà sont déduites du prix."
+msgstr "Courses you already own are deducted from the price."
+
+msgid "Des parcours complets pour progresser pas à pas, à prix réduit."
+msgstr "Complete learning paths to progress step by step, at a reduced price."
+
+msgid "Parcours d'apprentissage"
+msgstr "Learning paths"
+
+msgid "Plusieurs formations dans le bon ordre, avec un prix réduit pour le parcours complet."
+msgstr "Several courses in the right order, with a reduced price for the full learning path."
+
+#, python-format
+msgid "%(ordered_courses)s formation%(ordered_courses2)s"
+msgstr "%(ordered_courses)s course%(ordered_courses2)s"
+
+msgid "Aucun parcours pour le moment."
+msgstr "No learning paths yet."
+
+msgid "Voir les formations"
+msgstr "View courses"
+
+msgid "Résultat du quiz"
+msgstr "Quiz result"
+
+#, python-format
+msgid "seuil de réussite : %(pass_mark)s %%"
+msgstr "pass mark: %(pass_mark)s %%"
+
+msgid "Réussi — la leçon est terminée."
+msgstr "Passed — the lesson is complete."
+
+msgid "Pas encore — relisez la leçon et réessayez."
+msgstr "Not yet — review the lesson and try again."
+
+#, python-format
+msgid "✗ Votre réponse : %(text)s"
+msgstr "✗ Your answer: %(text)s"
+
+#, python-format
+msgid "Bonne réponse : %(text)s"
+msgstr "Correct answer: %(text)s"
+
+msgid "Retour à la leçon"
+msgstr "Back to lesson"
+
+msgid "Réessayer"
+msgstr "Try again"
+
+msgid "Comprendre mes erreurs (IA)"
+msgstr "Understand my mistakes (AI)"
+
+msgid "Séances"
+msgstr "Sessions"
+
+#, python-format
+msgid "%(title)s · %(teacher)s · %(starts_at)s · %(duration_minutes)s min"
+msgstr "%(title)s · %(teacher)s · %(starts_at)s · %(duration_minutes)s min"
+
+msgid "Cette séance a été annulée."
+msgstr "This session has been canceled."
+
+msgid "Si la salle ne s'affiche pas,"
+msgstr "If the room doesn't appear,"
+
+msgid "ouvrez-la dans un nouvel onglet"
+msgstr "open it in a new tab"
+
+msgid ". Ne partagez pas ce lien : il donne accès à la salle."
+msgstr ". Don't share this link: it gives access to the room."
+
+msgid "La salle ouvre 15 minutes avant le début."
+msgstr "The room opens 15 minutes before the start."
+
+#, python-format
+msgid "Inscrits (%(bookings)s)"
+msgstr "Registered (%(bookings)s)"
+
+msgid "Personne pour le moment."
+msgstr "Nobody yet."
+
+msgid "Mes inscriptions"
+msgstr "My registrations"
+
+msgid "Séance"
+msgstr "Session"
+
+msgid "Quand"
+msgstr "When"
+
+#, python-format
+msgid "%(starts_at)s · %(duration_minutes)s min"
+msgstr "%(starts_at)s · %(duration_minutes)s min"
+
+msgid "Salle"
+msgstr "Room"
+
+msgid "Annuler"
+msgstr "Cancel"
+
+msgid "Séances proposées par mes professeurs"
+msgstr "Sessions offered by my teachers"
+
+#, python-format
+msgid "%(left)s place%(left2)s"
+msgstr "%(left)s seat%(left2)s"
+
+msgid "Complet"
+msgstr "Full"
+
+msgid "Je m'inscris"
+msgstr "Register"
+
+msgid "Aucune séance prévue pour le moment. Votre professeur peut en planifier ; vous serez prévenu."
+msgstr "No sessions scheduled yet. Your teacher can schedule one; you'll be notified."
+
+msgid "Séances que je donne"
+msgstr "Sessions I teach"
+
+msgid "Inscrits"
+msgstr "Registered"
+
+msgid "Aucune séance planifiée."
+msgstr "No sessions scheduled."
+
+msgid "Planifier une séance"
+msgstr "Schedule a session"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Classe en direct (tous vos étudiants de cette formation)"
+msgstr "Live class (all your students in this course)"
+
+msgid "Rendez-vous individuel (1 place)"
+msgstr "One-on-one appointment (1 seat)"
+
+msgid "Titre"
+msgstr "Title"
+
+msgid "Description (facultatif)"
+msgstr "Description (optional)"
+
+msgid "Début"
+msgstr "Start"
+
+msgid "Durée (minutes)"
+msgstr "Duration (minutes)"
+
+msgid "Capacité (classe ; vide = illimitée)"
+msgstr "Capacity (class; empty = unlimited)"
+
+msgid "Planifier"
+msgstr "Schedule"
+
+msgid "Votre cadeau"
+msgstr "Your gift"
+
+msgid "Votre cadeau est prêt"
+msgstr "Your gift is ready"
+
+msgid "Formation offerte :"
+msgstr "Gifted course:"
+
+#, python-format
+msgid "pour %(recipient_name)s"
+msgstr "for %(recipient_name)s"
+
+#, python-format
+msgid "Ce cadeau a été activé le %(redeemed_at)s."
+msgstr "This gift was redeemed on %(redeemed_at)s."
+
+msgid "Transmettez ce lien à la personne : elle se connecte (ou crée un compte) puis active le cadeau."
+msgstr "Send this link to the recipient: they sign in (or create an account), then redeem the gift."
+
+msgid "Lien du cadeau"
+msgstr "Gift link"
+
+#, python-format
+msgid "Un courriel a déjà été envoyé à %(recipient_email)s."
+msgstr "An email has already been sent to %(recipient_email)s."
+
+msgid "Retour à mes achats"
+msgstr "Back to my purchases"
+
+msgid "Offrir"
+msgstr "Give as a gift"
+
+#, python-format
+msgid "%(title)s · %(price)s $ par personne"
+msgstr "%(title)s · $%(price)s per person"
+
+msgid "Professeur qui accompagnera"
+msgstr "Teacher who will guide"
+
+msgid "la personne"
+msgstr "the recipient"
+
+msgid "votre équipe"
+msgstr "your team"
+
+msgid "Professeur :"
+msgstr "Teacher:"
+
+msgid "Aucun professeur n'est disponible pour cette formation pour le moment."
+msgstr "No teacher is available for this course right now."
+
+msgid "Prénom de la personne (facultatif)"
+msgstr "Recipient's first name (optional)"
+
+msgid "Courriel de la personne (facultatif)"
+msgstr "Recipient's email (optional)"
+
+msgid "Avec un courriel, nous envoyons le cadeau dès le paiement. Sans courriel, vous recevez un lien à transmettre vous-même."
+msgstr "With an email, we send the gift as soon as payment is complete. Without one, you get a link to pass along yourself."
+
+msgid "Message (facultatif)"
+msgstr "Message (optional)"
+
+msgid "Nom de l'équipe ou de l'entreprise"
+msgstr "Team or company name"
+
+msgid "Nombre de places"
+msgstr "Number of seats"
+
+msgid "Rabais de volume :"
+msgstr "Volume discount:"
+
+#, python-format
+msgid "%(n)s places et plus, %(p)s %%"
+msgstr "%(n)s seats or more, %(p)s %%"
+
+msgid "Continuer vers le paiement"
+msgstr "Continue to payment"
+
+msgid "Le montant exact (rabais et taxes compris) s'affiche sur la page de paiement sécurisée."
+msgstr "The exact amount (including discounts and taxes) is shown on the secure payment page."
+
+#, python-format
+msgid "Facture %(number)s"
+msgstr "Invoice %(number)s"
+
+msgid "Date :"
+msgstr "Date:"
+
+#, python-format
+msgid "Client : %(get_full_name)s (%(email)s)"
+msgstr "Customer: %(get_full_name)s (%(email)s)"
+
+#, python-format
+msgid "Statut : %(get_status_display)s"
+msgstr "Status: %(get_status_display)s"
+
+msgid "Rabais"
+msgstr "Discount"
+
+#, python-format
+msgid "(code %(code)s)"
+msgstr "(code %(code)s)"
+
+#, python-format
+msgid "(parcours %(title)s)"
+msgstr "(learning path %(title)s)"
+
+#, python-format
+msgid "Total (%(currency)s)"
+msgstr "Total (%(currency)s)"
+
+msgid "Paiement traité par Stripe. Conservez cette facture pour vos dossiers."
+msgstr "Payment processed by Stripe. Keep this invoice for your records."
+
+#, python-format
+msgid "Licence · %(title)s"
+msgstr "License · %(title)s"
+
+#, python-format
+msgid "Professeur : %(teacher)s · %(used)s place%(used2)s utilisée%(used2)s sur %(seats)s"
+msgstr "Teacher: %(teacher)s · %(used)s of %(seats)s seat%(used2)s used"
+
+msgid "Cette licence n'est pas active (paiement non confirmé ou commande remboursée)."
+msgstr "This license is not active (payment not confirmed or order refunded)."
+
+msgid "places activées"
+msgstr "seats activated"
+
+msgid "progression moyenne"
+msgstr "average progress"
+
+#, python-format
+msgid "formation%(finished)s terminée%(finished)s"
+msgstr "course%(finished)s completed"
+
+msgid "Exporter en CSV"
+msgstr "Export as CSV"
+
+msgid "Place"
+msgstr "Seat"
+
+msgid "Personne"
+msgstr "Person"
+
+msgid "Invitation"
+msgstr "Invitation"
+
+#, python-format
+msgid "Activée le %(redeemed_at)s"
+msgstr "Activated on %(redeemed_at)s"
+
+msgid "Invitée"
+msgstr "Invited"
+
+msgid "Libre"
+msgstr "Available"
+
+msgid "courriel"
+msgstr "email"
+
+msgid "Lien à copier"
+msgstr "Link to copy"
+
+msgid "Mes licences d'équipe"
+msgstr "My team licenses"
+
+msgid "Équipe"
+msgstr "Team"
+
+msgid "Places"
+msgstr "Seats"
+
+msgid "Gérer"
+msgstr "Manage"
+
+msgid "Aucune licence pour le moment. Sur la page d'une formation, choisissez « Licence d'équipe »."
+msgstr "No licenses yet. On a course page, choose “Team license”."
+
+msgid "Un abonnement mensuel pour découvrir les notions de base de la programmation."
+msgstr "A monthly subscription to discover the basics of programming."
+
+msgid "Notions de base"
+msgstr "Basics"
+
+msgid "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité, avec le professeur de votre choix."
+msgstr "A small catalog to discover programming at your own pace. Full courses (Python, Django…) are bought individually, with the teacher of your choice."
+
+msgid "Cours inclus"
+msgstr "Included courses"
+
+msgid "Suivre"
+msgstr "Follow"
+
+msgid "Le catalogue de notions de base arrive bientôt."
+msgstr "The basics catalog is coming soon."
+
+msgid "/ mois"
+msgstr "/ month"
+
+msgid "+ taxes applicables"
+msgstr "+ applicable taxes"
+
+msgid "Abonnement actif"
+msgstr "Subscription active"
+
+#, python-format
+msgid "jusqu'au %(current_period_end)s"
+msgstr "until %(current_period_end)s"
+
+msgid "Reconduire l'abonnement"
+msgstr "Renew subscription"
+
+msgid "Arrêter l'abonnement"
+msgstr "Stop subscription"
+
+msgid "Se connecter pour s'abonner"
+msgstr "Sign in to subscribe"
+
+msgid "Sans engagement : arrêt à tout moment"
+msgstr "No commitment: cancel anytime"
+
+msgid "Progression conservée"
+msgstr "Progress saved"
+
+msgid "Commande"
+msgstr "Order"
+
+msgid "Total"
+msgstr "Total"
+
+#, python-format
+msgid "Mensualités : %(paid_count)s / %(total_count)s"
+msgstr "Monthly installments: %(paid_count)s / %(total_count)s"
+
+msgid "· interrompu"
+msgstr "· canceled"
+
+msgid "Facture"
+msgstr "Invoice"
+
+msgid "Voir le cadeau"
+msgstr "View gift"
+
+msgid "Gérer les places"
+msgstr "Manage seats"
+
+msgid "Remboursement en examen"
+msgstr "Refund under review"
+
+msgid "Demander un remboursement"
+msgstr "Request a refund"
+
+msgid "Vous remplissez les conditions : le remboursement est immédiat."
+msgstr "You meet the requirements: the refund is immediate."
+
+#, python-format
+msgid "Hors conditions automatiques (%(window)s jours, peu de progression) : un administrateur examinera la demande."
+msgstr "Outside the automatic criteria (%(window)s days, little progress): an administrator will review the request."
+
+msgid "Aucun achat pour le moment."
+msgstr "No purchases yet."
+
+msgid "Mes versements"
+msgstr "My payouts"
+
+msgid "Mes revenus"
+msgstr "My earnings"
+
+#, python-format
+msgid "Vos revenus sont virés automatiquement sur votre compte bancaire par Stripe, %(hold_days)s jours après chaque vente (le temps du délai de remboursement). Le compte Stripe est gratuit et c'est Stripe, pas nous, qui vérifie votre identité et vos coordonnées bancaires."
+msgstr "Your earnings are transferred automatically to your bank account by Stripe, %(hold_days)s days after each sale (the refund period). A Stripe account is free, and Stripe, not us, verifies your identity and bank details."
+
+msgid "Compte Stripe actif : vos ventes vous sont virées."
+msgstr "Stripe account active: your sales are paid out to you."
+
+msgid "Ouvrir mon tableau Stripe"
+msgstr "Open my Stripe dashboard"
+
+msgid "Inscription Stripe commencée mais pas terminée."
+msgstr "Stripe sign-up started but not finished."
+
+msgid "Terminer l'inscription"
+msgstr "Finish sign-up"
+
+msgid "Les versements automatiques ne sont pas encore activés sur la plateforme. L'équipe vous paiera par virement manuel."
+msgstr "Automatic payouts are not yet enabled on the platform. The team will pay you by manual transfer."
+
+msgid "Pays de votre compte bancaire"
+msgstr "Country of your bank account"
+
+msgid "Le pays ne peut plus être changé ensuite."
+msgstr "The country can't be changed afterward."
+
+msgid "Configurer mes versements avec Stripe"
+msgstr "Set up my payouts with Stripe"
+
+msgid "Sans compte Stripe, vos revenus s'accumulent et l'équipe peut vous les verser à la main."
+msgstr "Without a Stripe account, your earnings accumulate and the team can pay them out to you manually."
+
+msgid "un cadeau"
+msgstr "a gift"
+
+msgid "une place"
+msgstr "a seat"
+
+msgid "Lien introuvable"
+msgstr "Link not found"
+
+msgid "Un cadeau vous attend"
+msgstr "A gift is waiting for you"
+
+msgid "Votre place est réservée"
+msgstr "Your seat is reserved"
+
+msgid "vous offre la formation"
+msgstr "is giving you the course"
+
+#, python-format
+msgid ", avec %(teacher)s comme professeur."
+msgstr ", with %(teacher)s as teacher."
+
+msgid "En activant cette place, votre progression dans cette formation (avancement, dernière activité) est visible par le responsable de l'équipe. Vos réponses, devoirs et messages restent privés."
+msgstr "When you activate this seat, your progress in this course (completion, last activity) is visible to the team lead. Your answers, assignments, and messages stay private."
+
+msgid "Activer la formation"
+msgstr "Activate course"
+
+msgid "Cette invitation a déjà été utilisée."
+msgstr "This invitation has already been used."
+
+msgid "Cette invitation n'est plus valide."
+msgstr "This invitation is no longer valid."
+
+msgid "Voir"
+msgstr "View"
+
+msgid "Aucun favori. Ajoutez des formations depuis leur page pour les retrouver ici."
+msgstr "No favorites. Add courses from their page to find them here."
+
+msgid "Tout marquer comme lu"
+msgstr "Mark all as read"
+
+msgid "Aucune notification."
+msgstr "No notifications."
+
+msgid "Modèle à faire relire."
+msgstr "Template needing review."
+
+msgid "Ce document est un modèle de départ, pas un avis juridique. Faites-le relire et adapter par un juriste (et complétez les champs entre crochets) avant d'ouvrir le site au public, puis réglez"
+msgstr "This document is a starting template, not legal advice. Have a lawyer review and adapt it (and fill in the fields in brackets) before opening the site to the public, then set"
+
+msgid "LEGAL_REVIEWED=1"
+msgstr "LEGAL_REVIEWED=1"
+
+msgid "pour retirer ce message."
+msgstr "to remove this message."
+
+msgid "À propos de Batch Code IA"
+msgstr "About Batch Code IA"
+
+msgid "Batch Code IA propose des formations complètes en programmation et en intelligence artificielle, construites autour de cours pratiques et de projets réels."
+msgstr "Batch Code IA offers complete courses in programming and artificial intelligence, built around hands-on lessons and real projects."
+
+msgid "&lt;/&gt;"
+msgstr "&lt;/&gt;"
+
+msgid "Pour apprendre"
+msgstr "To learn"
+
+msgid "Chaque cours est découpé en modules et en leçons. Certaines leçons sont ouvertes en aperçu gratuit pour vous aider à choisir."
+msgstr "Each course is split into modules and lessons. Some lessons are open as a free preview to help you choose."
+
+msgid "Accompagné par l'IA"
+msgstr "Guided by AI"
+
+msgid "Un assistant répond à vos questions sur la leçon en cours et vous aide à comprendre vos erreurs aux quiz."
+msgstr "An assistant answers your questions about the current lesson and helps you understand your quiz mistakes."
+
+msgid "Pour enseigner"
+msgstr "To teach"
+
+msgid "Les professeurs créent leurs cours, publient leurs quiz, suivent leurs étudiants et reçoivent leurs revenus sur chaque vente."
+msgstr "Teachers create their courses, publish their quizzes, follow their students, and receive their earnings on every sale."
+
+msgid "Retrouvez-nous sur YouTube"
+msgstr "Find us on YouTube"
+
+msgid "Des vidéos de Python et Django, avec des projets pratiques de science des données et de développement web."
+msgstr "Python and Django videos, with hands-on data science and web development projects."
+
+msgid "Ouvrir la chaîne BATCH CODE AI"
+msgstr "Open the BATCH CODE AI channel"
+
+msgid "Rejoignez la plateforme"
+msgstr "Join the platform"
+
+msgid "Étudiant ou professeur, votre compte se crée en une minute."
+msgstr "Student or teacher, your account takes a minute to create."
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Écrivez à l'équipe Batch Code IA."
+msgstr "Write to the Batch Code IA team."
+
+msgid "Une question, un problème, une idée ? Nous répondons par courriel. Pensez d'abord à la"
+msgstr "A question, a problem, an idea? We reply by email. Check the"
+
+msgid "FAQ"
+msgstr "FAQ"
+
+msgid "Envoyer le message"
+msgstr "Send message"
+
+msgid "Réponses aux questions fréquentes sur Batch Code IA : achats, accès, certificats, éditeur de code."
+msgstr "Answers to frequently asked questions about Batch Code IA: purchases, access, certificates, code editor."
+
+msgid "Vous ne trouvez pas votre réponse ?"
+msgstr "Can't find your answer?"
+
+msgid "Écrivez-nous"
+msgstr "Write to us"
+
+msgid "Comment acheter une formation ?"
+msgstr "How do I buy a course?"
+
+msgid "Ouvrez la page de la formation et cliquez sur « Acheter cette formation ». Vous payez par carte via Stripe et l'accès est immédiat."
+msgstr "Open the course page and click “Buy this course”. You pay by card through Stripe and get access immediately."
+
+msgid "Puis-je essayer avant d'acheter ?"
+msgstr "Can I try before buying?"
+
+msgid "Oui. Certaines leçons sont en aperçu gratuit, et l'"
+msgstr "Yes. Some lessons are free previews, and the"
+
+msgid "atelier de code"
+msgstr "code workshop"
+
+msgid "est ouvert à tous, sans compte."
+msgstr "is open to everyone, no account needed."
+
+msgid "Combien de temps ai-je accès à une formation ?"
+msgstr "How long do I have access to a course?"
+
+msgid "Tant que votre compte existe. Vous pouvez reprendre où vous vous êtes arrêté."
+msgstr "As long as your account exists. You can pick up where you left off."
+
+msgid "Puis-je me faire rembourser ?"
+msgstr "Can I get a refund?"
+
+#, python-format
+msgid "Oui, pendant %(refund_days)s jours si vous avez suivi peu de contenu. Voir la"
+msgstr "Yes, for %(refund_days)s days if you've completed little of the content. See the"
+
+msgid "politique de remboursement"
+msgstr "refund policy"
+
+msgid "Comment obtenir un certificat ?"
+msgstr "How do I get a certificate?"
+
+msgid "Terminez toutes les leçons obligatoires et réussissez les quiz. Le certificat est ensuite disponible en PDF, avec un code que n'importe qui peut vérifier."
+msgstr "Complete all required lessons and pass the quizzes. The certificate is then available as a PDF, with a code anyone can verify."
+
+msgid "Que fait l'éditeur de code ?"
+msgstr "What does the code editor do?"
+
+msgid "Il exécute du Python, du JavaScript, du HTML, du CSS et du SQL directement dans votre navigateur. Votre code n'est pas envoyé à nos serveurs."
+msgstr "It runs Python, JavaScript, HTML, CSS, and SQL right in your browser. Your code is not sent to our servers."
+
+msgid "L'assistant IA peut-il se tromper ?"
+msgstr "Can the AI assistant be wrong?"
+
+msgid "Oui. Il aide à comprendre une leçon ou une erreur, mais vérifiez toujours ses réponses."
+msgstr "Yes. It helps you understand a lesson or a mistake, but always double-check its answers."
+
+msgid "Je suis professeur : comment publier un cours ?"
+msgstr "I'm a teacher: how do I publish a course?"
+
+msgid "Créez un compte professeur, ajoutez vos modules et leçons, puis soumettez le cours pour validation. Une fois accepté, il est publié et vos ventes apparaissent dans votre espace."
+msgstr "Create a teacher account, add your modules and lessons, then submit the course for review. Once accepted, it is published and your sales appear in your teacher area."
+
+msgid "J'ai oublié mon mot de passe."
+msgstr "I forgot my password."
+
+msgid "Utilisez « Mot de passe oublié » sur la"
+msgstr "Use “Forgot password” on the"
+
+msgid "page de connexion"
+msgstr "sign-in page"
+
+msgid ": un lien vous est envoyé par courriel."
+msgstr ": a link will be sent to you by email."
+
+msgid "Apprenez. Codez. Innovez avec l'IA"
+msgstr "Learn. Code. Innovate with AI"
+
+msgid "Apprenez. Codez."
+msgstr "Learn. Code."
+
+msgid "Innovez"
+msgstr "Innovate"
+
+msgid "avec l'IA."
+msgstr "with AI."
+
+msgid "Batch Code IA est une plateforme complète pour maîtriser la programmation et l'intelligence artificielle à travers des cours pratiques et des projets réels."
+msgstr "Batch Code IA is a complete platform to master programming and artificial intelligence through hands-on courses and real projects."
+
+msgid "Découvrir les formations"
+msgstr "Discover courses"
+
+msgid "Explorer les ressources"
+msgstr "Explore resources"
+
+msgid "Un ordinateur affichant du code, un cerveau, les icônes Python, JavaScript, Django et une base de données"
+msgstr "A computer displaying code, a brain, the Python, JavaScript, and Django icons, and a database"
+
+msgid "Pourquoi Batch Code IA ?"
+msgstr "Why Batch Code IA?"
+
+msgid "Tout ce qu'il faut pour apprendre, pratiquer et prouver ce que vous savez faire, au même endroit."
+msgstr "Everything you need to learn, practice, and prove what you can do, in one place."
+
+msgid "Des cours pratiques"
+msgstr "Hands-on courses"
+
+msgid "Leçons en texte, vidéo et PDF, organisées en modules, avec des ressources à télécharger."
+msgstr "Lessons in text, video, and PDF, organized into modules, with downloadable resources."
+
+msgid "Un assistant intelligent"
+msgstr "A smart assistant"
+
+msgid "Posez vos questions sur une leçon, comprenez vos erreurs et recevez des recommandations."
+msgstr "Ask questions about a lesson, understand your mistakes, and get recommendations."
+
+msgid "Une progression claire"
+msgstr "Clear progress"
+
+msgid "Suivez votre avancement, passez des quiz corrigés tout de suite et reprenez où vous en étiez."
+msgstr "Track your progress, take quizzes graded instantly, and pick up where you left off."
+
+msgid "Un certificat vérifiable"
+msgstr "A verifiable certificate"
+
+msgid "Terminez un cours et obtenez une attestation avec un code que chacun peut vérifier."
+msgstr "Finish a course and get a certificate with a code anyone can verify."
+
+msgid "Un assistant qui connaît votre leçon"
+msgstr "An assistant that knows your lesson"
+
+msgid "Bloqué sur une boucle ? Une erreur au quiz ? L'assistant explique avec les mots de la leçon, sans donner la réponse toute faite, et vous propose les prochains cours adaptés à votre niveau."
+msgstr "Stuck on a loop? A quiz mistake? The assistant explains in the lesson's own words, without handing you the ready-made answer, and suggests the next courses suited to your level."
+
+msgid "Réponses liées à la leçon en cours"
+msgstr "Answers tied to the current lesson"
+
+msgid "Explication de chaque erreur de quiz"
+msgstr "Explanation of every quiz mistake"
+
+msgid "Recommandations de formations"
+msgstr "Course recommendations"
+
+msgid "Exemple de conversation avec l'assistant IA"
+msgstr "Example conversation with the AI assistant"
+
+msgid "Pourquoi ma boucle"
+msgstr "Why does my"
+
+msgid "for"
+msgstr "for"
+
+msgid "s'arrête avant le dernier élément ?"
+msgstr "loop stop before the last item?"
+
+msgid "Assistant IA"
+msgstr "AI assistant"
+
+msgid "range(5)"
+msgstr "range(5)"
+
+msgid ", Python compte de 0 à 4. Pour aller jusqu'à 5, écris"
+msgstr ", Python counts from 0 to 4. To go up to 5, write"
+
+msgid "range(6)"
+msgstr "range(6)"
+
+msgid ", ou parcours directement ta liste."
+msgstr ", or loop directly over your list."
+
+msgid "Merci, c'est plus clair !"
+msgstr "Thanks, that's clearer!"
+
+msgid "Comment ça marche"
+msgstr "How it works"
+
+msgid "Choisissez une formation"
+msgstr "Choose a course"
+
+msgid "Parcourez le catalogue et testez les leçons en aperçu gratuit."
+msgstr "Browse the catalog and try the free preview lessons."
+
+msgid "Apprenez en pratiquant"
+msgstr "Learn by doing"
+
+msgid "Suivez les modules, passez les quiz et demandez de l'aide à l'assistant IA."
+msgstr "Follow the modules, take the quizzes, and ask the AI assistant for help."
+
+msgid "Obtenez votre certificat"
+msgstr "Get your certificate"
+
+msgid "Terminez le cours et partagez une attestation vérifiable."
+msgstr "Finish the course and share a verifiable certificate."
+
+msgid "Formations récentes"
+msgstr "Recent courses"
+
+msgid "Voir toutes les formations"
+msgstr "View all courses"
+
+msgid "Les premières formations arrivent bientôt."
+msgstr "The first courses are coming soon."
+
+msgid "Prêt à passer au niveau supérieur ?"
+msgstr "Ready to level up?"
+
+msgid "Créez votre compte gratuitement et commencez dès aujourd'hui."
+msgstr "Create your account for free and start today."
+
+msgid "Mon tableau de bord"
+msgstr "My dashboard"
+
+msgid "Créer mon compte"
+msgstr "Create my account"
+
+msgid "Hors ligne"
+msgstr "Offline"
+
+msgid "Vous êtes hors ligne"
+msgstr "You're offline"
+
+msgid "Vérifiez votre connexion internet puis réessayez. Les pages de cours ont besoin du réseau."
+msgstr "Check your internet connection and try again. Course pages need the network."
+
+msgid "Testez du Python, du JavaScript, du HTML, du CSS ou du SQL directement dans votre navigateur, sans rien installer et sans compte."
+msgstr "Try Python, JavaScript, HTML, CSS, or SQL right in your browser, with nothing to install and no account."
+
+msgid "Comment Batch Code IA protège vos renseignements personnels."
+msgstr "How Batch Code IA protects your personal information."
+
+msgid "Politique de confidentialité"
+msgstr "Privacy policy"
+
+msgid "Dernière mise à jour : à compléter à la publication."
+msgstr "Last updated: to be completed at publication."
+
+msgid "Responsable"
+msgstr "Data controller"
+
+#, python-format
+msgid "%(legal_name)s, %(address)s. Personne responsable de la protection des renseignements personnels : %(privacy_officer)s. Contact :"
+msgstr "%(legal_name)s, %(address)s. Person responsible for protecting personal information: %(privacy_officer)s. Contact:"
+
+msgid "page de contact"
+msgstr "contact page"
+
+msgid "Ce que nous recueillons"
+msgstr "What we collect"
+
+msgid "Compte :"
+msgstr "Account:"
+
+msgid "nom d'utilisateur, prénom et nom, courriel, rôle, présentation (professeurs) et mot de passe (conservé sous forme chiffrée)."
+msgstr "username, first and last name, email, role, bio (teachers), and password (stored in encrypted form)."
+
+msgid "Apprentissage :"
+msgstr "Learning:"
+
+msgid "inscriptions, progression, temps passé, résultats de quiz, devoirs remis et questions posées."
+msgstr "enrollments, progress, time spent, quiz results, submitted assignments, and questions asked."
+
+msgid "Achats :"
+msgstr "Purchases:"
+
+msgid "commandes, montants et factures. Les données de carte sont traitées par Stripe et ne passent pas par nos serveurs."
+msgstr "orders, amounts, and invoices. Card data is processed by Stripe and does not pass through our servers."
+
+msgid "Messages :"
+msgstr "Messages:"
+
+msgid "ce que vous nous écrivez par le formulaire de contact et votre adresse courriel si vous vous abonnez à l'infolettre."
+msgstr "what you write to us through the contact form and your email address if you subscribe to the newsletter."
+
+msgid "Assistant IA :"
+msgstr "AI assistant:"
+
+msgid "la question que vous posez, le texte de la leçon concernée et, pour les exercices, votre code sont envoyés à notre fournisseur d'IA (Anthropic) pour produire la réponse."
+msgstr "the question you ask, the text of the relevant lesson and, for exercises, your code are sent to our AI provider (Anthropic) to produce the answer."
+
+msgid "Pourquoi"
+msgstr "Why"
+
+msgid "Pour fournir le service (accès aux cours, paiement, certificats), vous écrire au sujet de votre compte, assurer la sécurité du site et, si vous y consentez, vous envoyer l'infolettre. Nous ne vendons pas vos renseignements."
+msgstr "To provide the service (course access, payment, certificates), write to you about your account, keep the site secure and, if you consent, send you the newsletter. We do not sell your information."
+
+msgid "Témoins (cookies)"
+msgstr "Cookies"
+
+msgid "Nous utilisons uniquement des témoins nécessaires au fonctionnement : session de connexion et protection contre la falsification de formulaires. Nous n'utilisons pas de témoins publicitaires ni de suivi tiers. Le code que vous écrivez dans l'atelier est gardé dans votre navigateur (stockage local) et n'est pas envoyé à nos serveurs."
+msgstr "We only use cookies necessary for the site to work: the login session and protection against form forgery. We do not use advertising cookies or third-party tracking. The code you write in the workshop is kept in your browser (local storage) and is not sent to our servers."
+
+msgid "Qui y a accès"
+msgstr "Who has access"
+
+msgid "Notre équipe, nos prestataires techniques (hébergement, courriel, paiement par Stripe, IA par Anthropic) et, pour leurs cours, les professeurs qui voient la progression de leurs étudiants. Certains prestataires peuvent traiter les données hors du Québec ; nous choisissons des prestataires qui offrent des garanties de protection appropriées."
+msgstr "Our team, our technical providers (hosting, email, payment by Stripe, AI by Anthropic) and, for their own courses, teachers who see their students' progress. Some providers may process data outside Québec; we choose providers that offer appropriate protection safeguards."
+
+msgid "Durée de conservation"
+msgstr "Retention period"
+
+msgid "Nous gardons vos renseignements tant que votre compte existe. Les factures sont conservées le temps exigé par la loi. À la suppression de votre compte, vos renseignements personnels sont effacés ou rendus anonymes, sauf ce que la loi nous oblige à garder."
+msgstr "We keep your information as long as your account exists. Invoices are kept for the time required by law. When you delete your account, your personal information is erased or anonymized, except what the law requires us to keep."
+
+msgid "Vos droits"
+msgstr "Your rights"
+
+msgid "Vous pouvez accéder à vos renseignements, les faire corriger, retirer votre consentement et supprimer votre compte. Depuis"
+msgstr "You can access your information, have it corrected, withdraw your consent, and delete your account. From"
+
+msgid "votre profil"
+msgstr "your profile"
+
+msgid ", vous pouvez télécharger vos données et supprimer votre compte. Pour toute autre demande, ou pour une plainte, écrivez-nous. Vous pouvez aussi vous adresser à la Commission d'accès à l'information du Québec."
+msgstr ", you can download your data and delete your account. For any other request, or to file a complaint, write to us. You can also contact the Commission d'accès à l'information du Québec."
+
+msgid "Incidents de sécurité"
+msgstr "Security incidents"
+
+msgid "En cas d'incident présentant un risque de préjudice sérieux, nous avisons les personnes concernées et les autorités compétentes."
+msgstr "In the event of an incident presenting a risk of serious harm, we notify the people concerned and the relevant authorities."
+
+msgid "Apprendre en construisant"
+msgstr "Learn by building"
+
+msgid "Les meilleurs progrès se font en réalisant des projets concrets. Voici les formations qui s'appuient sur des projets."
+msgstr "The best progress comes from building real projects. Here are the courses built around projects."
+
+msgid "Les premières formations par projets arrivent bientôt. En attendant,"
+msgstr "The first project-based courses are coming soon. In the meantime,"
+
+msgid "parcourez toutes les formations"
+msgstr "browse all courses"
+
+msgid "Politique de remboursement des formations Batch Code IA."
+msgstr "Refund policy for Batch Code IA courses."
+
+msgid "Politique de remboursement"
+msgstr "Refund policy"
+
+msgid "Garantie"
+msgstr "Guarantee"
+
+msgid "Vous pouvez demander le remboursement d'une formation pendant"
+msgstr "You can request a refund for a course within"
+
+#, python-format
+msgid "%(refund_days)s jours"
+msgstr "%(refund_days)s days"
+
+msgid "après l'achat, tant que vous n'avez pas suivi plus de"
+msgstr "of purchase, as long as you haven't completed more than"
+
+msgid "du contenu."
+msgstr "of the content."
+
+msgid "Comment faire"
+msgstr "How to do it"
+
+msgid "Connectez-vous et ouvrez"
+msgstr "Sign in and open"
+
+msgid "Cliquez sur « Demander un remboursement » à côté de la formation."
+msgstr "Click “Request a refund” next to the course."
+
+msgid "Si la demande respecte les conditions ci-dessus, elle est acceptée automatiquement. Sinon, notre équipe l'examine et vous répond par courriel."
+msgstr "If the request meets the conditions above, it is accepted automatically. Otherwise, our team reviews it and replies by email."
+
+msgid "Ce qui se passe ensuite"
+msgstr "What happens next"
+
+msgid "Le remboursement est fait sur le moyen de paiement utilisé. Selon votre banque, il apparaît en quelques jours ouvrables. L'accès à la formation est retiré et le certificat éventuel est annulé."
+msgstr "The refund goes back to the payment method used. Depending on your bank, it appears within a few business days. Access to the course is removed and any certificate is canceled."
+
+msgid "Cas particuliers"
+msgstr "Special cases"
+
+msgid "Les formations gratuites ne sont pas remboursables. Si une formation ne correspond pas à sa description ou si vous avez un problème technique,"
+msgstr "Free courses are not refundable. If a course doesn't match its description or you have a technical problem,"
+
+msgid "écrivez-nous"
+msgstr "write to us"
+
+msgid ": nous examinerons chaque situation. Cette politique ne limite pas vos droits de consommateur."
+msgstr ": we will review each situation. This policy does not limit your consumer rights."
+
+msgid "Découvrez gratuitement des leçons en aperçu avant de vous inscrire. Les cours achetés donnent aussi accès à leurs PDF et fichiers à télécharger."
+msgstr "Try lessons for free in preview before you sign up. Purchased courses also give access to their PDFs and downloadable files."
+
+msgid "Aucune leçon en aperçu pour le moment."
+msgstr "No preview lessons yet."
+
+msgid "Parcourez les formations"
+msgstr "Browse courses"
+
+msgid "Conditions d'utilisation de la plateforme Batch Code IA."
+msgstr "Terms of use for the Batch Code IA platform."
+
+msgid "1. Qui sommes-nous"
+msgstr "1. Who we are"
+
+#, python-format
+msgid "%(company_name)s est exploitée par %(legal_name)s, %(address)s. Pour nous joindre :"
+msgstr "%(company_name)s is operated by %(legal_name)s, %(address)s. To reach us:"
+
+msgid "2. Comptes"
+msgstr "2. Accounts"
+
+msgid "Vous devez fournir des renseignements exacts et garder votre mot de passe confidentiel. Vous êtes responsable de l'activité de votre compte. Nous pouvons suspendre un compte qui enfreint ces conditions."
+msgstr "You must provide accurate information and keep your password confidential. You are responsible for your account's activity. We may suspend an account that violates these terms."
+
+msgid "3. Achat de formations"
+msgstr "3. Buying courses"
+
+msgid "Les prix sont affichés en dollars canadiens. Le paiement est traité par Stripe : nous ne conservons pas vos numéros de carte. Après le paiement, l'accès à la formation est immédiat et vous est accordé pour votre usage personnel."
+msgstr "Prices are shown in Canadian dollars. Payment is processed by Stripe: we do not store your card numbers. After payment, access to the course is immediate and is granted for your personal use."
+
+msgid "4. Licence d'utilisation du contenu"
+msgstr "4. Content license"
+
+msgid "Les formations, vidéos, textes, quiz et fichiers sont protégés par le droit d'auteur. Vous ne pouvez ni les copier, ni les revendre, ni partager votre accès. Les certificats attestent la réussite d'une formation sur la plateforme."
+msgstr "Courses, videos, texts, quizzes, and files are protected by copyright. You may not copy them, resell them, or share your access. Certificates attest to completing a course on the platform."
+
+msgid "5. Remboursements"
+msgstr "5. Refunds"
+
+msgid "Voir la"
+msgstr "See the"
+
+msgid "6. Professeurs"
+msgstr "6. Teachers"
+
+msgid "Les professeurs restent propriétaires de leurs contenus et nous accordent le droit de les diffuser sur la plateforme. Ils garantissent détenir les droits sur ce qu'ils publient. La plateforme retient une commission sur chaque vente, indiquée dans l'espace professeur. Nous pouvons refuser ou retirer un contenu qui ne respecte pas la loi ou ces conditions."
+msgstr "Teachers remain the owners of their content and grant us the right to distribute it on the platform. They guarantee they hold the rights to what they publish. The platform retains a commission on each sale, shown in the teacher area. We may refuse or remove content that does not comply with the law or these terms."
+
+msgid "7. Éditeur de code et assistant IA"
+msgstr "7. Code editor and AI assistant"
+
+msgid "Le code que vous écrivez dans l'éditeur s'exécute dans votre navigateur. L'assistant IA peut se tromper : vérifiez ses réponses. Ne lui transmettez pas de renseignements confidentiels."
+msgstr "The code you write in the editor runs in your browser. The AI assistant can be wrong: double-check its answers. Do not send it confidential information."
+
+msgid "8. Comportement interdit"
+msgstr "8. Prohibited conduct"
+
+msgid "Il est interdit de tenter d'accéder à des comptes ou à des contenus qui ne sont pas les vôtres, de perturber le service, de publier du contenu illégal ou haineux, ou d'utiliser la plateforme pour du harcèlement."
+msgstr "You may not try to access accounts or content that are not yours, disrupt the service, publish illegal or hateful content, or use the platform for harassment."
+
+msgid "9. Responsabilité"
+msgstr "9. Liability"
+
+msgid "Nous faisons de notre mieux pour offrir un service fiable, mais il est fourni tel quel et peut être interrompu. Dans les limites permises par la loi, notre responsabilité est limitée au montant que vous avez payé pour la formation concernée. Rien ici ne limite les droits que la loi vous accorde comme consommateur."
+msgstr "We do our best to provide a reliable service, but it is provided as is and may be interrupted. To the extent permitted by law, our liability is limited to the amount you paid for the course concerned. Nothing here limits the rights the law gives you as a consumer."
+
+msgid "10. Modifications et droit applicable"
+msgstr "10. Changes and governing law"
+
+msgid "Nous pouvons modifier ces conditions ; la date de mise à jour sera indiquée. Les lois du Québec et du Canada s'appliquent."
+msgstr "We may change these terms; the update date will be shown. The laws of Québec and Canada apply."
+
+msgid "Connexion"
+msgstr "Sign in"
+
+msgid "Content de vous revoir."
+msgstr "Good to see you again."
+
+msgid "Reprenez vos cours là où vous les avez laissés, passez vos quiz et demandez de l'aide à l'assistant IA."
+msgstr "Pick up your courses where you left off, take your quizzes, and ask the AI assistant for help."
+
+msgid "Progression sauvegardée"
+msgstr "Progress saved"
+
+msgid "Quiz corrigés tout de suite"
+msgstr "Quizzes graded instantly"
+
+msgid "Certificats vérifiables"
+msgstr "Verifiable certificates"
+
+#, python-format
+msgid "Continuer avec %(label)s"
+msgstr "Continue with %(label)s"
+
+msgid "Pas encore de compte ?"
+msgstr "No account yet?"
+
+msgid "Inscrivez-vous"
+msgstr "Sign up"
+
+msgid "Mot de passe oublié"
+msgstr "Forgot password"
+
+msgid "Rejoignez Batch Code IA."
+msgstr "Join Batch Code IA."
+
+msgid "Un compte gratuit pour suivre des formations en programmation et en IA, ou pour publier vos propres cours."
+msgstr "A free account to take programming and AI courses, or to publish your own."
+
+msgid "Cours en texte, vidéo et PDF"
+msgstr "Courses in text, video, and PDF"
+
+msgid "Assistant IA dans chaque leçon"
+msgstr "AI assistant in every lesson"
+
+msgid "Espace professeur pour vendre vos cours"
+msgstr "Teacher area to sell your courses"
+
+#, python-format
+msgid "S'inscrire avec %(label)s"
+msgstr "Sign up with %(label)s"
+
+msgid "Le compte créé est un compte étudiant."
+msgstr "The account created is a student account."
+
+msgid "Déjà inscrit ?"
+msgstr "Already registered?"
+
+msgid "Connectez-vous"
+msgstr "Sign in"
+
+msgid "Vérification en deux étapes"
+msgstr "Two-step verification"
+
+msgid "Ouvrez votre application d'authentification et entrez le code à 6 chiffres."
+msgstr "Open your authenticator app and enter the 6-digit code."
+
+msgid "Continuer"
+msgstr "Continue"
+
+msgid "Revenir à la connexion"
+msgstr "Back to sign in"
+
+msgid "préparation…"
+msgstr "preparing…"
+
+msgid "traitement en cours (quelques minutes)"
+msgstr "processing (a few minutes)"
+
+msgid "échec de l'envoi"
+msgstr "upload failed"
+
+msgid "Réflexion en cours…"
+msgstr "Thinking…"
+
+msgid "Réponse indisponible."
+msgstr "Answer unavailable."
+
+msgid "Connexion impossible. Réessayez."
+msgstr "Can't connect. Try again."
+
+msgid "Éditeur de code"
+msgstr "Code editor"
+
+msgid "… (affichage tronqué)"
+msgstr "… (output truncated)"
+
+msgid "Le programme s'est arrêté sur une erreur."
+msgstr "The program stopped with an error."
+
+msgid "Résultat attendu obtenu. Bravo !"
+msgstr "Expected result achieved. Well done!"
+
+msgid "Le résultat ne correspond pas encore à celui demandé."
+msgstr "The result doesn't match the requested one yet."
+
+msgid "Terminé."
+msgstr "Done."
+
+msgid "Exécution…"
+msgstr "Running…"
+
+msgid "Le programme a été arrêté : plus de 10 secondes d'exécution. Boucle infinie ?"
+msgstr "The program was stopped: more than 10 seconds of runtime. Infinite loop?"
+
+msgid "Arrêté : l'exécution était trop longue."
+msgstr "Stopped: the run took too long."
+
+msgid "Aperçu mis à jour."
+msgstr "Preview updated."
+
+msgid "Exécution du code"
+msgstr "Code execution"
+
+msgid "Préparation…"
+msgstr "Preparing…"
+
+msgid "Impossible de charger SQLite. Vérifiez votre connexion et réessayez."
+msgstr "Can't load SQLite. Check your connection and try again."
+
+msgid "Exécution arrêtée."
+msgstr "Execution stopped."
+
+msgid "Actualiser l'aperçu"
+msgstr "Refresh preview"
+
+msgid "Code de départ rétabli."
+msgstr "Starter code restored."
+
+msgid "Page HTML à mettre en forme"
+msgstr "HTML page to style"
+
+msgid "Base de données de l'exercice (instructions de création)"
+msgstr "Exercise database (creation statements)"
+
+msgid "Chargement de Python (première exécution, quelques secondes)…"
+msgstr "Loading Python (first run, a few seconds)…"
+
+msgid "Chargement de SQLite…"
+msgstr "Loading SQLite…"
+
+msgid "Requête exécutée (rien à afficher)."
+msgstr "Query executed (nothing to display)."
+
+
+msgid "Administrateur"
+msgstr "Administrator"
+
+msgid "Assidu"
+msgstr "Dedicated"
+
+msgid "Collectionneur"
+msgstr "Collector"
+
+msgid "Sans faute"
+msgstr "Flawless"
+
+msgid "3 jours de suite"
+msgstr "3 days in a row"
+
+msgid "Terminer 3 cours"
+msgstr "Complete 3 courses"
+
+msgid "Sur chaque inscription, 80 % du prix revient au professeur choisi par l'étudiant ; 20 % reviennent à la plateforme."
+msgstr "On each enrolment, 80% of the price goes to the teacher the student chose; 20% goes to the platform."
+
+msgid "Votre cadeau a été activé"
+msgstr "Your gift has been redeemed"
+
+msgid "%(user)s a activé « %(title)s »."
+msgstr "%(user)s redeemed “%(title)s”."
+
+msgid "Place activée"
+msgstr "Seat activated"
+
+msgid "%(user)s a rejoint « %(title)s »."
+msgstr "%(user)s joined “%(title)s”."
+
+msgid "Partagez le lien du cadeau avec la personne de votre choix."
+msgstr "Share the gift link with the person of your choice."
+
+msgid "Votre licence d'équipe est active"
+msgstr "Your team licence is active"
+
+msgid "%(seats)s places à distribuer pour « %(title)s »."
+msgstr "%(seats)s seats to hand out for “%(title)s”."
+
+msgid "Pour l'activer : %(link)s"
+msgstr "To redeem it: %(link)s"
+
+msgid "%(giver)s vous offre une formation"
+msgstr "%(giver)s is giving you a course"
+
+msgid "%(owner)s vous invite à suivre une formation"
+msgstr "%(owner)s invites you to take a course"
+
+msgid "%(owner)s%(team)s vous invite à suivre « %(title)s » sur Batch Code IA.\n\nPour activer votre place : %(link)s"
+msgstr "%(owner)s%(team)s invites you to take “%(title)s” on Batch Code IA.\n\nTo activate your seat: %(link)s"
+
+msgid "Commande %(number)s confirmée"
+msgstr "Order %(number)s confirmed"
+
+msgid "Vos cours sont disponibles dans « Mes cours »."
+msgstr "Your courses are available in “My courses”."
+
+msgid "Remboursement de la commande %(number)s"
+msgstr "Refund for order %(number)s"
+
+msgid "Votre remboursement est accepté ; il apparaît sur votre carte sous quelques jours."
+msgstr "Your refund has been approved; it will appear on your card within a few days."
+
+msgid "Demande de remboursement %(number)s refusée"
+msgstr "Refund request %(number)s declined"
+
+msgid "Voir nos conditions de remboursement."
+msgstr "See our refund policy."
+
+msgid "Nouvelle vente : %(title)s"
+msgstr "New sale: %(title)s"
+
+msgid "Vous gagnez %(amount)s $ sur cette vente."
+msgstr "You earn $%(amount)s on this sale."
+
+msgid "Demande de remboursement %(number)s"
+msgstr "Refund request %(number)s"
+
+msgid "Reprise de virement à faire : %(number)s"
+msgstr "Transfer reversal needed: %(number)s"
+
+msgid "Le virement au professeur n'a pas pu être annulé automatiquement : à régler dans Stripe."
+msgstr "The teacher's transfer could not be reversed automatically: handle it in Stripe."
+
+msgid "Remboursement : %(title)s"
+msgstr "Refund: %(title)s"
+
+msgid "Un étudiant a été remboursé ; la vente est retirée de vos revenus."
+msgstr "A student was refunded; the sale has been removed from your earnings."
+
+msgid "Sans motif."
+msgstr "No reason given."
+
+msgid "Versement envoyé"
+msgstr "Payout sent"
+
+msgid "%(due)s $ pour « %(title)s » (%(number)s)."
+msgstr "$%(due)s for “%(title)s” (%(number)s)."
+
+msgid "Versements activés"
+msgstr "Payouts enabled"
+
+msgid "Vos prochaines ventes seront virées sur votre compte Stripe."
+msgstr "Your next sales will be paid out to your Stripe account."
+
+msgid "Accès suspendu"
+msgstr "Access suspended"
+
+msgid "Les mensualités de %(number)s n'ont pas pu être prélevées. Contactez-nous pour régulariser."
+msgstr "The instalments for %(number)s could not be collected. Contact us to sort it out."
+
+msgid "Paiement terminé"
+msgstr "Payment complete"
+
+msgid "Dernière mensualité reçue pour %(number)s. Merci!"
+msgstr "Final instalment received for %(number)s. Thank you!"
+
+msgid "Mensualité refusée"
+msgstr "Instalment declined"
+
+msgid "Le paiement de %(number)s a échoué. Mettez à jour votre carte pour garder votre accès."
+msgstr "The payment for %(number)s failed. Update your card to keep your access."
+
+msgid "Abonnement terminé"
+msgstr "Subscription ended"
+
+msgid "Votre progression est conservée si vous vous réabonnez."
+msgstr "Your progress is kept if you subscribe again."
+
+msgid "Les cours « Notions de base » sont ouverts."
+msgstr "The “Basics” courses are now open."
+
+msgid "Nouveau message de %(user)s"
+msgstr "New message from %(user)s"
+
+msgid "Reprenez votre cours : %(title)s"
+msgstr "Pick up your course again: %(title)s"
+
+msgid "Quelques minutes aujourd'hui suffisent pour avancer."
+msgstr "A few minutes today is enough to make progress."
+
+msgid "Cours à valider : %(title)s"
+msgstr "Course to review: %(title)s"
+
+msgid "Proposé par %(user)s."
+msgstr "Submitted by %(user)s."
+
+msgid "Candidature : %(user)s → %(title)s"
+msgstr "Application: %(user)s → %(title)s"
+
+msgid "Devoir corrigé : %(title)s"
+msgstr "Assignment graded: %(title)s"
+
+msgid "Note : %(score)s / 100"
+msgstr "Score: %(score)s / 100"
+
+msgid "Cours validé : %(title)s"
+msgstr "Course approved: %(title)s"
+
+msgid "Votre cours est publié."
+msgstr "Your course is published."
+
+msgid "Cours refusé : %(title)s"
+msgstr "Course declined: %(title)s"
+
+msgid "Voir les remarques de l'équipe."
+msgstr "See the team's comments."
+
+msgid "Le responsable de la formation peut maintenant vous affecter des leçons."
+msgstr "The course lead can now assign you lessons."
+
+msgid "Nouveau professeur : %(user)s"
+msgstr "New teacher: %(user)s"
+
+msgid "Affectez-lui des leçons dans « %(title)s »."
+msgstr "Assign them lessons in “%(title)s”."
+
+msgid "Candidature acceptée : %(title)s"
+msgstr "Application accepted: %(title)s"
+
+msgid "Candidature refusée : %(title)s"
+msgstr "Application declined: %(title)s"
+
+msgid "Analyse de vos résultats : %(title)s"
+msgstr "Analysis of your results: %(title)s"
+
+msgid "Inscription : %(user)s"
+msgstr "Booking: %(user)s"
+
+msgid "Nouvelle séance : %(title)s"
+msgstr "New session: %(title)s"
+
+msgid "Séance annulée : %(title)s"
+msgstr "Session cancelled: %(title)s"
+
+msgid "Votre séance commence bientôt : %(title)s"
+msgstr "Your session starts soon: %(title)s"
+
+msgid "Séance dans moins d'une heure : %(title)s"
+msgstr "Session in less than an hour: %(title)s"
+
+msgid "Batch Code IA · confirmez votre courriel"
+msgstr "Batch Code IA · confirm your email"
+
+msgid "Bonjour %(user)s,\n\nConfirmez votre adresse courriel en ouvrant ce lien (valide 3 jours) :\n%(link)s\n"
+msgstr "Hello %(user)s,\n\nConfirm your email address by opening this link (valid for 3 days):\n%(link)s\n"
+
+msgid "Bienvenue sur Batch Code IA"
+msgstr "Welcome to Batch Code IA"
+
+msgid "Votre compte est prêt."
+msgstr "Your account is ready."
+
+msgid "Cours terminé : %(title)s"
+msgstr "Course completed: %(title)s"
+
+msgid "Bravo! Votre certificat est disponible."
+msgstr "Well done! Your certificate is available."
+
+msgid "Nouveau devoir à corriger : %(title)s"
+msgstr "New assignment to grade: %(title)s"
+
+msgid "%(user)s a rendu son devoir."
+msgstr "%(user)s submitted their assignment."
+
+msgid "Nouveau badge : %(name)s"
+msgstr "New badge: %(name)s"
+
+msgid "Réponse à votre question : %(title)s"
+msgstr "Reply to your question: %(title)s"
+
+msgid "Nouvelle question : %(title)s"
+msgstr "New question: %(title)s"
+
+msgid "Nouvelle réponse : %(title)s"
+msgstr "New reply: %(title)s"
+
+msgid "Salle : %(url)s"
+msgstr "Room: %(url)s"
+
+msgid "Ajouter au calendrier :"
+msgstr "Add to calendar:"
+
+msgid "Fichier .ics"
+msgstr ".ics file"
+
+msgid "Suivre toutes mes séances dans mon calendrier"
+msgstr "Follow all my sessions in my calendar"
+
+msgid "Dans Google Agenda, Outlook ou Apple Calendrier, ajoutez un calendrier par adresse (URL) et collez ce lien. Il se met à jour tout seul. Ne le partagez pas : il montre vos séances."
+msgstr "In Google Calendar, Outlook or Apple Calendar, add a calendar by URL and paste this link. It updates itself. Don't share it: it shows your sessions."
+
+msgid "Adresse de mon calendrier"
+msgstr "My calendar address"
+
+msgid "Enregistrement disponible : %(title)s"
+msgstr "Recording available: %(title)s"
+
+msgid "Vous pouvez revoir la séance quand vous voulez."
+msgstr "You can watch the session again whenever you like."
+
+msgid "Seul le professeur de la séance peut ajouter l'enregistrement."
+msgstr "Only the session's teacher can add the recording."
+
+msgid "La séance n'a pas encore eu lieu."
+msgstr "The session hasn't taken place yet."
+
+msgid "Choisissez un fichier vidéo ou un lien, pas les deux."
+msgstr "Choose a video file or a link, not both."
+
+msgid "Lien invalide : il doit commencer par https://."
+msgstr "Invalid link: it must start with https://."
+
+msgid "Seul le professeur de la séance peut supprimer l'enregistrement."
+msgstr "Only the session's teacher can delete the recording."
+
+msgid "Enregistrement ajouté. Les participants sont prévenus."
+msgstr "Recording added. Participants have been notified."
+
+msgid "Enregistrement supprimé."
+msgstr "Recording deleted."
+
+msgid "Cette séance sera enregistrée"
+msgstr "This session will be recorded"
+
+msgid "Cette séance sera enregistrée. L'enregistrement est réservé au professeur et aux inscrits."
+msgstr "This session will be recorded. The recording is available only to the teacher and registered attendees."
+
+msgid "Enregistrement"
+msgstr "Recording"
+
+msgid "Voir l'enregistrement"
+msgstr "Watch the recording"
+
+msgid "Supprimer l'enregistrement ?"
+msgstr "Delete the recording?"
+
+msgid "Supprimer l'enregistrement"
+msgstr "Delete recording"
+
+msgid "Remplacer l'enregistrement"
+msgstr "Replace the recording"
+
+msgid "Ajouter l'enregistrement"
+msgstr "Add the recording"
+
+msgid "Après la séance, téléversez la vidéo (MP4 ou WebM) ou collez le lien (https) de l'enregistrement. Les inscrits sont prévenus."
+msgstr "After the session, upload the video (MP4 or WebM) or paste the recording's link (https). Registered attendees are notified."
+
+msgid "Ou lien de l'enregistrement"
+msgstr "Or recording link"
+
+msgid "Cette séance sera enregistrée (les inscrits en sont informés)"
+msgstr "This session will be recorded (registered attendees are informed)"
+
+msgid "Enregistrements"
+msgstr "Recordings"
+
+msgid "Mux ne sait pas générer de sous-titres dans cette langue."
+msgstr "Mux can't generate subtitles in this language."
+
+msgid "Téléversez d'abord un fichier vidéo : la transcription ne s'applique pas aux liens ni à Mux."
+msgstr "Upload a video file first: transcription doesn't apply to links or Mux."
+
+msgid "La transcription automatique n'est pas configurée sur ce site."
+msgstr "Automatic transcription isn't configured on this site."
+
+msgid "La transcription est déjà en cours."
+msgstr "Transcription is already in progress."
+
+msgid "Sous-titres générés. Relisez-les avant de publier."
+msgstr "Subtitles generated. Review them before publishing."
+
+msgid "Transcription lancée. Revenez dans quelques minutes : relisez les sous-titres avant de publier."
+msgstr "Transcription started. Come back in a few minutes and review the subtitles before publishing."
+
+msgid "La transcription automatique n'est pas configurée."
+msgstr "Automatic transcription isn't configured."
+
+msgid "Sous-titres automatiques"
+msgstr "Automatic subtitles"
+
+msgid "Une transcription de la vidéo est créée dans la langue des sous-titres ci-dessus et devient les sous-titres de la leçon (elle remplace les sous-titres actuels). Relisez-les : une machine se trompe sur les noms et les termes techniques."
+msgstr "A transcript of the video is created in the subtitle language above and becomes the lesson's subtitles (it replaces the current ones). Review them: machines make mistakes on names and technical terms."
+
+msgid "Transcription en cours…"
+msgstr "Transcription in progress…"
+
+msgid "La dernière tentative a échoué."
+msgstr "The last attempt failed."
+
+msgid "Sous-titres générés."
+msgstr "Subtitles generated."
+
+msgid "Générer les sous-titres"
+msgstr "Generate subtitles"
+
+msgid "Générer les sous-titres automatiquement (dans la langue des sous-titres ci-dessus)"
+msgstr "Generate subtitles automatically (in the subtitle language above)"
+
+msgid "Transcription de la vidéo"
+msgstr "Video transcript"
+
+msgid "Sous-titres (fichier .vtt, facultatif)"
+msgstr "Subtitles (.vtt file, optional)"
+
+msgid "Fichier PDF"
+msgstr "PDF file"
+
+msgid "Apprenez. Codez. Innovez avec l'IA."
+msgstr "Learn. Code. Innovate with AI."
+
+msgid "Formations en programmation et en intelligence artificielle : cours pratiques, quiz corrigés, éditeur de code intégré et assistant IA."
+msgstr "Programming and artificial intelligence courses: hands-on lessons, instantly graded quizzes, a built-in code editor and an AI assistant."
+
+msgid "Sur chaque inscription, 80 %% du prix revient au professeur choisi par l'étudiant ; 20 %% reviennent à la plateforme."
+msgstr "On each enrolment, 80%% of the price goes to the teacher the student chose; 20%% goes to the platform."
+
+msgid "Seuil de réussite (%%)"
+msgstr "Pass mark (%%)"
+
+msgid "Entrez le courriel de votre compte. Si un compte existe, nous vous envoyons un lien pour choisir un nouveau mot de passe."
+msgstr "Enter your account's email. If an account exists, we'll send you a link to choose a new password."
+
+msgid "Envoyer le lien"
+msgstr "Send the link"
+
+msgid "Retour à la connexion"
+msgstr "Back to sign in"
+
+msgid "Courriel envoyé"
+msgstr "Email sent"
+
+msgid "Si un compte correspond à ce courriel, un lien de réinitialisation vient de partir. Il peut prendre quelques minutes ; pensez à vérifier vos courriels indésirables."
+msgstr "If an account matches this email, a reset link is on its way. It can take a few minutes; remember to check your spam folder."
+
+msgid "Nouveau mot de passe"
+msgstr "New password"
+
+msgid "Enregistrer le mot de passe"
+msgstr "Save password"
+
+msgid "Ce lien n'est plus valide (déjà utilisé ou expiré)."
+msgstr "This link is no longer valid (already used or expired)."
+
+msgid "Demander un nouveau lien"
+msgstr "Request a new link"
+
+msgid "Mot de passe modifié"
+msgstr "Password changed"
+
+msgid "Votre mot de passe a été changé. Vous pouvez maintenant vous connecter."
+msgstr "Your password has been changed. You can now sign in."
+
+msgid "Batch Code IA · réinitialisation du mot de passe"
+msgstr "Batch Code IA · password reset"
+
+msgid "Bonjour %(user)s,\n\nVous avez demandé à changer votre mot de passe sur Batch Code IA. Ouvrez ce lien pour en choisir un nouveau :"
+msgstr "Hello %(user)s,\n\nYou asked to change your password on Batch Code IA. Open this link to choose a new one:"
+
+msgid "Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe reste inchangé."
+msgstr "If you didn't make this request, ignore this message: your password stays unchanged."
+
+msgid "Changer de thème"
+msgstr "Switch theme"
+
+msgid "Une tablette d'où sortent des blocs d'interface colorés, un symbole IA et des cartes flottantes"
+msgstr "A tablet with colourful interface blocks, an AI symbol and floating cards rising from the screen"
+
+msgid "Quiz réussi"
+msgstr "Quiz passed"
+
+msgid "8 bonnes réponses sur 10"
+msgstr "8 correct answers out of 10"
+
+msgid "Posez votre question"
+msgstr "Ask your question"
+
+msgid "Certificat obtenu"
+msgstr "Certificate earned"
+
+msgid "Vérifiable en ligne"
+msgstr "Verifiable online"

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mon profil" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <h1>{% trans "Mon profil" %}</h1>
+  <p class="muted">{{ user.username }} · {{ user.email }} · {{ user.get_role_display }}</p>
+  <form method="post" class="card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">{% trans "Enregistrer" %}</button>
+  </form>
+  <div class="card stack">
+    <h2>{% trans "Sécurité et données" %}</h2>
+    <p style="margin:0"><a href="{% url 'accounts:security' %}">{% trans "Double authentification" %}</a>{% if not user.email_verified %} · <span class="muted">{% trans "courriel non confirmé" %}</span>{% endif %}</p>
+    <p style="margin:0"><a href="{% url 'accounts:export_data' %}">{% trans "Télécharger mes données (JSON)" %}</a></p>
+    <p style="margin:0"><a href="{% url 'accounts:delete_account' %}">{% trans "Supprimer mon compte" %}</a></p>
+  </div>
+</div>
+{% endblock %}

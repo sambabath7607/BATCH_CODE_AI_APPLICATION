@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if kind == "cadeau" %}{% trans "Offrir" %}{% else %}{% trans "Licence d'équipe" %}{% endif %} · {{ course.title }}{% endblock %}
+{% block content %}
+<div class="narrow">
+<h1>{% if kind == "cadeau" %}{% trans "Offrir cette formation" %}{% else %}{% trans "Licence d'équipe" %}{% endif %}</h1>
+<p class="muted">{% blocktrans with title=course.title price=course.price|floatformat:2 trimmed %}{{ title }} · {{ price }} $ par personne{% endblocktrans %}</p>
+<form method="post" class="stack">{% csrf_token %}
+  {% if teachers|length > 1 %}
+  <fieldset class="teacher-pick"><legend class="small">{% trans "Professeur qui accompagnera" %} {% if kind == "cadeau" %}{% trans "la personne" %}{% else %}{% trans "votre équipe" %}{% endif %}</legend>
+    {% for t in teachers %}<label class="choice"><input type="radio" name="teacher" value="{{ t.pk }}" required{% if post.teacher == t.pk|stringformat:"s" %} checked{% endif %}><span><strong>{{ t }}</strong>{% if t.bio %}<br><span class="small muted">{{ t.bio|truncatechars:90 }}</span>{% endif %}</span></label>{% endfor %}
+  </fieldset>
+  {% elif teachers|length == 1 %}
+  <p class="small muted">{% trans "Professeur :" %} <strong>{{ teachers.0 }}</strong></p>
+  {% else %}
+  <div class="notice">{% trans "Aucun professeur n'est disponible pour cette formation pour le moment." %}</div>
+  {% endif %}
+
+  {% if kind == "cadeau" %}
+    <label>{% trans "Prénom de la personne (facultatif)" %}<input type="text" name="recipient_name" maxlength="100" value="{{ post.recipient_name }}"></label>
+    <label>{% trans "Courriel de la personne (facultatif)" %}<input type="email" name="recipient_email" value="{{ post.recipient_email }}"></label>
+    <p class="small muted" style="margin:0">{% trans "Avec un courriel, nous envoyons le cadeau dès le paiement. Sans courriel, vous recevez un lien à transmettre vous-même." %}</p>
+    <label>{% trans "Message (facultatif)" %}<textarea name="message" rows="3" maxlength="500">{{ post.message }}</textarea></label>
+  {% else %}
+    <label>{% trans "Nom de l'équipe ou de l'entreprise" %}<input type="text" name="team_name" maxlength="120" value="{{ post.team_name }}"></label>
+    <label>{% trans "Nombre de places" %}<input type="number" name="seats" min="2" value="{{ post.seats|default:5 }}" required></label>
+    {% if discounts %}<p class="small muted" style="margin:0">{% trans "Rabais de volume :" %} {% for n, p in discounts %}{% blocktrans with n=n p=p trimmed %}{{ n }} places et plus, {{ p }} %{% endblocktrans %}{% if not forloop.last %} · {% endif %}{% endfor %}.</p>{% endif %}
+  {% endif %}
+  <button class="btn warm large" type="submit">{% trans "Continuer vers le paiement" %}</button>
+  <p class="small muted" style="margin:0">{% trans "Le montant exact (rabais et taxes compris) s'affiche sur la page de paiement sécurisée." %}</p>
+</form>
+</div>
+{% endblock %}

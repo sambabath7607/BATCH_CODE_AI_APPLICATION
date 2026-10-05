@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Supprimer mon compte" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <h1>{% trans "Supprimer mon compte" %}</h1>
+  <p>{% trans "Votre nom, votre courriel et votre présentation sont effacés et l'accès est fermé. Vos cours achetés et vos certificats disparaissent. Les factures sont conservées sans lien avec votre identité, comme la loi comptable l'exige. Cette action est définitive." %}</p>
+  <p><a href="{% url 'accounts:export_data' %}">{% trans "Télécharger d'abord mes données" %}</a></p>
+  {% for b in blockers %}<div class="notice">{{ b }}</div>{% endfor %}
+  {% if not blockers %}
+  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn warm" type="submit">{% trans "Supprimer définitivement mon compte" %}</button></form>
+  {% endif %}
+</div>
+{% endblock %}

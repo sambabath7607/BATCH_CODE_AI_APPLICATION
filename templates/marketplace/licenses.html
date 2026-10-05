@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes licences d'équipe" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Mes licences d'équipe" %}</h1>
+{% if licenses %}
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Formation" %}</th><th>{% trans "Équipe" %}</th><th class="num">{% trans "Places" %}</th><th></th></tr></thead>
+  <tbody>{% for l in licenses %}<tr><td>{{ l.course.title }}</td><td>{{ l.team_name|default:"—" }}</td><td class="num">{{ l.seats }}</td><td><a href="{% url 'marketplace:license_manage' l.pk %}">{% trans "Gérer" %}</a></td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="notice">{% trans "Aucune licence pour le moment. Sur la page d'une formation, choisissez « Licence d'équipe »." %}</div>
+{% endif %}
+{% endblock %}

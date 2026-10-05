@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with title=course.title trimmed %}Étudiants · {{ title }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% blocktrans with title=course.title trimmed %}Étudiants · {{ title }}{% endblocktrans %}</h1>
+  <a class="btn secondary small" href="{% url 'courses:course_edit' course.pk %}">{% trans "Retour au cours" %}</a>
+</div>
+
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Étudiant" %}</th><th>{% trans "Inscription" %}</th><th class="num">{% trans "Progression" %}</th><th class="num">{% trans "Temps" %}</th><th class="num">{% trans "Moy. quiz" %}</th><th>{% trans "Dernière activité" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.enrollment.user.get_full_name|default:row.enrollment.user.username }}</td>
+      <td>{{ row.enrollment.enrolled_at|date:"j M Y" }}</td>
+      <td class="num">{{ row.percent }} %{% if row.enrollment.is_completed %} ✓{% endif %}</td>
+      <td class="num">{% blocktrans with minutes=row.minutes trimmed %}{{ minutes }} min{% endblocktrans %}</td>
+      <td class="num">{% if row.quiz_avg is not None %}{{ row.quiz_avg }} %{% else %}—{% endif %}</td>
+      <td>{{ row.last_activity|date:"j M Y" }}</td>
+      <td>{% if row.enrollment.teacher_id == user.pk or row.enrollment.teacher_id is None %}<form method="post" action="{% url 'chat:start' course.pk %}">{% csrf_token %}<input type="hidden" name="student" value="{{ row.enrollment.user_id }}"><button class="btn secondary small" type="submit">{% trans "Écrire" %}</button></form>{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7" class="muted">{% trans "Aucun étudiant inscrit pour le moment." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+<h2 style="margin-top:32px">{% trans "Questions les plus ratées" %}</h2>
+{% if hard_questions %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Question" %}</th><th>{% trans "Quiz" %}</th><th class="num">{% trans "Échec" %}</th><th class="num">{% trans "Tentatives" %}</th></tr></thead>
+    <tbody>
+    {% for row in hard_questions %}
+      <tr><td>{{ row.question.text }}</td><td>{{ row.quiz.title }}</td><td class="num">{{ row.fail_rate }} %</td><td class="num">{{ row.attempts }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <form method="post" action="{% url 'ai:class_summary' course.pk %}" style="margin-top:14px">{% csrf_token %}
+    <button class="btn secondary" type="submit">{% trans "Analyser avec l'IA" %}</button>
+  </form>
+{% else %}
+  <div class="notice">{% trans "Les statistiques de quiz apparaîtront dès les premières tentatives." %}</div>
+{% endif %}
+{% endblock %}

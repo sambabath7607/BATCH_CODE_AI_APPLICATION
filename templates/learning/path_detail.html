@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ path.title }}{% endblock %}
+{% block content %}
+<div class="split">
+  <div class="stack">
+    <header class="course-hero">
+      <span class="tag">{% trans "Parcours" %}</span>
+      <h1>{{ path.title }}</h1>
+      <p class="lead">{{ path.description }}</p>
+      {% if user.is_authenticated and rows %}<p class="muted">{% blocktrans with done=done done2=done|pluralize rows=rows|length trimmed %}{{ done }} formation{{ done2 }} terminée{{ done2 }} sur {{ rows }}{% endblocktrans %}</p>{% endif %}
+    </header>
+    <div class="card stack">
+      <h2>{% trans "Les formations, dans l'ordre" %}</h2>
+      <ol class="path-steps">
+        {% for row in rows %}
+          <li>
+            <a href="{{ row.course.get_absolute_url }}"><strong>{{ row.course.title }}</strong></a>
+            <span class="muted small">· {{ row.course.get_level_display }} · {% if row.course.is_free %}{% trans "Gratuit" %}{% else %}{{ row.course.price|floatformat:2 }} ${% endif %}</span>
+            {% if row.enrollment %}
+              <div class="progress" aria-hidden="true"><i style="width: {{ row.percent }}%"></i></div>
+              <span class="small muted">{{ row.percent }} % · <a href="{% url 'learning:course_home' row.course.slug %}">{% if row.percent %}{% trans "Reprendre" %}{% else %}{% trans "Commencer" %}{% endif %}</a></span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <aside class="card stack buy-card">
+    <div class="price big">{{ bundle|floatformat:2 }} $</div>
+    {% if saving %}<p class="small" style="margin:0"><s class="muted">{{ list_total|floatformat:2 }} $</s> {% trans "· vous économisez" %} <strong>{{ saving|floatformat:2 }} $</strong></p>{% endif %}
+    {% if owned_all %}
+      <div class="notice">{% trans "Vous avez accès à toutes les formations de ce parcours." %}</div>
+    {% else %}
+      <form method="post" action="{% url 'marketplace:buy_path' path.slug %}" class="stack">{% csrf_token %}
+        {% for row in rows %}{% if not row.enrollment %}
+          {% if row.teachers|length > 1 %}
+          <fieldset class="teacher-pick"><legend class="small">{% blocktrans with title=row.course.title trimmed %}Professeur pour « {{ title }} »{% endblocktrans %}</legend>
+            {% for t in row.teachers %}<label class="choice"><input type="radio" name="teacher_{{ row.course.pk }}" value="{{ t.pk }}" required>{{ t }}</label>{% endfor %}
+          </fieldset>
+          {% elif row.teachers|length == 1 %}<p class="small muted" style="margin:0">{{ row.course.title }} : {{ row.teachers.0 }}</p>{% endif %}
+        {% endif %}{% endfor %}
+        <button class="btn warm block large" type="submit">{% trans "Acheter le parcours" %}</button>
+      </form>
+      <p class="small muted" style="margin:0">{% trans "Les formations que vous possédez déjà sont déduites du prix." %}</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Confidentialité" %}{% endblock %}
+{% block meta_description %}{% trans "Comment Batch Code IA protège vos renseignements personnels." %}{% endblock %}
+{% block content %}
+<article class="legal">
+  <h1>{% trans "Politique de confidentialité" %}</h1>
+  {% include "pages/_legal_note.html" %}
+  <p class="muted">{% trans "Dernière mise à jour : à compléter à la publication." %}</p>
+
+  <h2>{% trans "Responsable" %}</h2>
+  <p>{% blocktrans with legal_name=legal_name address=address privacy_officer=privacy_officer trimmed %}{{ legal_name }}, {{ address }}. Personne responsable de la protection des renseignements personnels : {{ privacy_officer }}. Contact :{% endblocktrans %} <a href="{% url 'pages:contact' %}">{% trans "page de contact" %}</a>.</p>
+
+  <h2>{% trans "Ce que nous recueillons" %}</h2>
+  <ul>
+    <li><strong>{% trans "Compte :" %}</strong> {% trans "nom d'utilisateur, prénom et nom, courriel, rôle, présentation (professeurs) et mot de passe (conservé sous forme chiffrée)." %}</li>
+    <li><strong>{% trans "Apprentissage :" %}</strong> {% trans "inscriptions, progression, temps passé, résultats de quiz, devoirs remis et questions posées." %}</li>
+    <li><strong>{% trans "Achats :" %}</strong> {% trans "commandes, montants et factures. Les données de carte sont traitées par Stripe et ne passent pas par nos serveurs." %}</li>
+    <li><strong>{% trans "Messages :" %}</strong> {% trans "ce que vous nous écrivez par le formulaire de contact et votre adresse courriel si vous vous abonnez à l'infolettre." %}</li>
+    <li><strong>{% trans "Assistant IA :" %}</strong> {% trans "la question que vous posez, le texte de la leçon concernée et, pour les exercices, votre code sont envoyés à notre fournisseur d'IA (Anthropic) pour produire la réponse." %}</li>
+  </ul>
+
+  <h2>{% trans "Pourquoi" %}</h2>
+  <p>{% trans "Pour fournir le service (accès aux cours, paiement, certificats), vous écrire au sujet de votre compte, assurer la sécurité du site et, si vous y consentez, vous envoyer l'infolettre. Nous ne vendons pas vos renseignements." %}</p>
+
+  <h2>{% trans "Témoins (cookies)" %}</h2>
+  <p>{% trans "Nous utilisons uniquement des témoins nécessaires au fonctionnement : session de connexion et protection contre la falsification de formulaires. Nous n'utilisons pas de témoins publicitaires ni de suivi tiers. Le code que vous écrivez dans l'atelier est gardé dans votre navigateur (stockage local) et n'est pas envoyé à nos serveurs." %}</p>
+
+  <h2>{% trans "Qui y a accès" %}</h2>
+  <p>{% trans "Notre équipe, nos prestataires techniques (hébergement, courriel, paiement par Stripe, IA par Anthropic) et, pour leurs cours, les professeurs qui voient la progression de leurs étudiants. Certains prestataires peuvent traiter les données hors du Québec ; nous choisissons des prestataires qui offrent des garanties de protection appropriées." %}</p>
+
+  <h2>{% trans "Durée de conservation" %}</h2>
+  <p>{% trans "Nous gardons vos renseignements tant que votre compte existe. Les factures sont conservées le temps exigé par la loi. À la suppression de votre compte, vos renseignements personnels sont effacés ou rendus anonymes, sauf ce que la loi nous oblige à garder." %}</p>
+
+  <h2>{% trans "Vos droits" %}</h2>
+  <p>{% trans "Vous pouvez accéder à vos renseignements, les faire corriger, retirer votre consentement et supprimer votre compte. Depuis" %} <a href="{% url 'accounts:profile' %}">{% trans "votre profil" %}</a>{% trans ", vous pouvez télécharger vos données et supprimer votre compte. Pour toute autre demande, ou pour une plainte, écrivez-nous. Vous pouvez aussi vous adresser à la Commission d'accès à l'information du Québec." %}</p>
+
+  <h2>{% trans "Incidents de sécurité" %}</h2>
+  <p>{% trans "En cas d'incident présentant un risque de préjudice sérieux, nous avisons les personnes concernées et les autorités compétentes." %}</p>
+</article>
+{% endblock %}

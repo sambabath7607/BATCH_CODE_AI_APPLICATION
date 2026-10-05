@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% trans "Apprenez. Codez. Innovez avec l'IA" %}{% endblock %}
+{% block body_attr %} class="is-home"{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div>
+    <h1>{% trans "Apprenez. Codez." %}<br><span class="hl">{% trans "Innovez" %}</span> {% trans "avec l'IA." %}</h1>
+    <p class="lead">{% trans "Batch Code IA est une plateforme complète pour maîtriser la programmation et l'intelligence artificielle à travers des cours pratiques et des projets réels." %}</p>
+    <div class="hero-cta">
+      <a class="btn large" href="{% url 'courses:list' %}">{% trans "Découvrir les formations" %}</a>
+      <a class="btn secondary large" href="{% url 'pages:resources' %}">{% trans "Explorer les ressources" %}</a>
+    </div>
+  </div>
+  <div class="stage" id="hero-3d">
+    <img class="fallback" src="{% static 'img/hero-poster.webp' %}" alt="{% trans "Un ordinateur affichant du code, un cerveau, les icônes Python, JavaScript, Django et une base de données" %}" width="1200" height="1071" fetchpriority="high" decoding="async">
+    <div class="clay-float" aria-hidden="true">
+      <div class="clay-card c1"><span class="puck green"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg></span><div><b>{% trans "Quiz réussi" %}</b><small>{% trans "8 bonnes réponses sur 10" %}</small></div></div>
+      <div class="clay-card c2"><span class="puck violet"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6c0 2 1 3.5 2 4.5V17h8v-3.5c1-1 2-2.5 2-4.5a6 6 0 0 0-6-6z"/><line x1="9" y1="20.5" x2="15" y2="20.5"/></svg></span><div><b>{% trans "Assistant IA" %}</b><small>{% trans "Posez votre question" %}</small></div></div>
+      <div class="clay-card c3"><span class="puck orange"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><polyline points="8.5 14 7 22 12 19 17 22 15.5 14"/></svg></span><div><b>{% trans "Certificat obtenu" %}</b><small>{% trans "Vérifiable en ligne" %}</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why">
+  <div class="why">
+    <div class="intro">
+      <h2 id="why">{% trans "Pourquoi Batch Code IA ?" %}</h2>
+      <p>{% trans "Tout ce qu'il faut pour apprendre, pratiquer et prouver ce que vous savez faire, au même endroit." %}</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg></div><h3>{% trans "Des cours pratiques" %}</h3><p>{% trans "Leçons en texte, vidéo et PDF, organisées en modules, avec des ressources à télécharger." %}</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 2 1 3.5 2 4.5V17h8v-3.5c1-1 2-2.5 2-4.5a6 6 0 0 0-6-6z"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><h3>{% trans "Un assistant intelligent" %}</h3><p>{% trans "Posez vos questions sur une leçon, comprenez vos erreurs et recevez des recommandations." %}</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg></div><h3>{% trans "Une progression claire" %}</h3><p>{% trans "Suivez votre avancement, passez des quiz corrigés tout de suite et reprenez où vous en étiez." %}</p></div>
+      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><polyline points="8.5 14 7 22 12 19 17 22 15.5 14"/></svg></div><h3>{% trans "Un certificat vérifiable" %}</h3><p>{% trans "Terminez un cours et obtenez une attestation avec un code que chacun peut vérifier." %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ia">
+  <div class="ai-showcase">
+    <div>
+      <h2 id="ia">{% trans "Un assistant qui connaît votre leçon" %}</h2>
+      <p class="muted">{% trans "Bloqué sur une boucle ? Une erreur au quiz ? L'assistant explique avec les mots de la leçon, sans donner la réponse toute faite, et vous propose les prochains cours adaptés à votre niveau." %}</p>
+      <ul class="checks"><li>{% trans "Réponses liées à la leçon en cours" %}</li><li>{% trans "Explication de chaque erreur de quiz" %}</li><li>{% trans "Recommandations de formations" %}</li></ul>
+    </div>
+    <div class="chat" role="img" aria-label="{% trans "Exemple de conversation avec l'assistant IA" %}">
+      <div class="bubble me">{% trans "Pourquoi ma boucle" %} <code>{% trans "for" %}</code> {% trans "s'arrête avant le dernier élément ?" %}</div>
+      <div class="bubble ia"><b>{% trans "Assistant IA" %}</b><span>{% trans "Avec" %} <code>{% trans "range(5)" %}</code>{% trans ", Python compte de 0 à 4. Pour aller jusqu'à 5, écris" %} <code>{% trans "range(6)" %}</code>{% trans ", ou parcours directement ta liste." %}</span></div>
+      <div class="bubble me">{% trans "Merci, c'est plus clair !" %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how">
+  <div class="section-head"><h2 id="how">{% trans "Comment ça marche" %}</h2></div>
+  <ol class="steps">
+    <li class="step"><h3>{% trans "Choisissez une formation" %}</h3><p>{% trans "Parcourez le catalogue et testez les leçons en aperçu gratuit." %}</p></li>
+    <li class="step"><h3>{% trans "Apprenez en pratiquant" %}</h3><p>{% trans "Suivez les modules, passez les quiz et demandez de l'aide à l'assistant IA." %}</p></li>
+    <li class="step"><h3>{% trans "Obtenez votre certificat" %}</h3><p>{% trans "Terminez le cours et partagez une attestation vérifiable." %}</p></li>
+  </ol>
+</section>
+
+<section class="section" aria-labelledby="recent">
+  <div class="section-head">
+    <h2 id="recent">{% trans "Formations récentes" %}</h2>
+    <a href="{% url 'courses:list' %}">{% trans "Voir toutes les formations" %}</a>
+  </div>
+  {% if courses %}
+    <div class="grid">
+      {% for course in courses %}{% include "courses/_card.html" %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="notice">{% trans "Les premières formations arrivent bientôt." %}</div>
+  {% endif %}
+</section>
+
+<section class="cta-band">
+  <div>
+    <h2>{% trans "Prêt à passer au niveau supérieur ?" %}</h2>
+    <p>{% trans "Créez votre compte gratuitement et commencez dès aujourd'hui." %}</p>
+  </div>
+  {% if user.is_authenticated %}
+    <a class="btn green large" href="{% url 'accounts:dashboard' %}">{% trans "Mon tableau de bord" %}</a>
+  {% else %}
+    <a class="btn green large" href="{% url 'accounts:signup' %}">{% trans "Créer mon compte" %}</a>
+  {% endif %}
+</section>
+<script>
+/* Scène 3D animée : chargée juste après l'affichage de la page, sans la bloquer. L'image d'attente (identique
+   à la première image de la scène) reste visible jusqu'à ce que la scène soit prête. */
+(function () {
+  var c = navigator.connection || {};
+  if (c.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function load() {
+    var s = document.createElement("script");
+    s.src = "{% static 'js/hero3d.js' %}";
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  function soon() { requestAnimationFrame(function () { setTimeout(load, 30); }); }
+  if (document.readyState === "complete") soon(); else addEventListener("load", soon);
+})();
+</script>
+{% endblock %}

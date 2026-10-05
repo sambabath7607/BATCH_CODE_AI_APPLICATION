@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<div class="split">
+  <div class="stack">
+    {% if not course.is_published %}<div class="notice">{% trans "Brouillon : ce cours n'est visible que par vous." %}</div>{% endif %}
+    <header class="course-hero">
+      {% if course.category %}<span class="tag">{{ course.category }}</span>{% endif %}
+      <h1>{{ course.title }}</h1>
+      <p class="lead">{{ course.subtitle }}</p>
+      <ul class="facts">
+        <li>{% if teachers|length > 1 %}{% trans "Professeurs" %}{% else %}{% trans "Professeur" %}{% endif %} : {% for t in teachers %}<strong><a href="{% url 'instructor_profile' t.username %}">{{ t }}</a></strong>{% if not forloop.last %}, {% endif %}{% empty %}<span class="muted">{% trans "aucun pour le moment" %}</span>{% endfor %}</li>
+        <li>{{ course.get_level_display }}</li>
+        {% if course.average_rating %}<li><span class="stars" aria-hidden="true">★</span> {% blocktrans with average_rating=course.average_rating rating_count=rating_count trimmed %}{{ average_rating }} ({{ rating_count }} avis){% endblocktrans %}</li>{% endif %}
+        <li>{% blocktrans with student_count=course.student_count student_count2=course.student_count|pluralize trimmed %}{{ student_count }} étudiant{{ student_count2 }}{% endblocktrans %}</li>
+      </ul>
+    </header>
+
+    <div class="card"><h2>{% trans "À propos de ce cours" %}</h2><div class="ai-text">{{ course.description|linebreaksbr }}</div></div>
+
+    <div class="card stack">
+      <h2>{% blocktrans with lesson_count=course.lesson_count lesson_count2=course.lesson_count|pluralize trimmed %}Programme · {{ lesson_count }} leçon{{ lesson_count2 }}{% endblocktrans %}</h2>
+      {% for module in modules %}
+        <div>
+          <h3>{{ module.title }}{% if not module.is_required %} <span class="tag">{% trans "facultatif" %}</span>{% endif %}</h3>
+          <ul class="outline">
+            {% for lesson in module.lessons.all %}
+              <li>
+                {% if lesson.is_preview or enrolled or own %}<a href="{{ lesson.get_absolute_url }}">{{ lesson.title }}</a>{% else %}{{ lesson.title }}{% endif %}
+                <span class="muted small">· {{ lesson.get_kind_display }}</span>
+                {% if lesson.is_preview %}<span class="tag">{% trans "aperçu gratuit" %}</span>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% empty %}
+        <p class="muted">{% trans "Le programme sera bientôt disponible." %}</p>
+      {% endfor %}
+    </div>
+
+    <div class="card stack">
+      <h2>{% trans "Avis des étudiants" %}</h2>
+      {% for review in reviews %}
+        <div>
+          <span class="stars" aria-label="{{ review.rating }} sur 5">{{ "★★★★★"|slice:review.rating }}</span>
+          <strong>{{ review.user.first_name|default:review.user.username }}</strong>
+          <span class="muted small">· {{ review.created_at|date:"j F Y" }}</span>
+          {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
+        </div>
+      {% empty %}
+        <p class="muted">{% trans "Aucun avis pour le moment." %}</p>
+      {% endfor %}
+      {% if review_form %}
+        <form method="post" action="{% url 'courses:review' course.slug %}">
+          {% csrf_token %}
+          <h3>{% trans "Laisser un avis" %}</h3>
+          {{ review_form.as_p }}
+          <button class="btn secondary" type="submit">{% trans "Publier mon avis" %}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="card stack buy-card">
+    <div class="cover" aria-hidden="true">{{ course.category|default:"Formation" }}</div>
+    <div class="price big{% if course.is_free %} free{% endif %}">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} ${% endif %}</div>
+    {% if enrolled %}
+      <a class="btn block" href="{% url 'learning:course_home' course.slug %}">{% trans "Accéder au cours" %}</a>
+    {% elif own %}
+      <a class="btn" href="{% url 'courses:course_edit' course.pk %}">{% trans "Modifier mon cours" %}</a>
+    {% elif course.in_subscription and has_membership %}
+      <form method="post" action="{% url 'marketplace:membership_open_course' course.slug %}">{% csrf_token %}<button class="btn warm block large" type="submit">{% trans "Suivre avec mon abonnement" %}</button></form>
+    {% elif course.in_subscription and not course.price %}
+      <a class="btn warm block large" href="{% url 'marketplace:membership' %}">{% trans "Inclus dans l'abonnement" %}</a>
+    {% elif can_apply %}
+      <form method="post" action="{% url 'courses:apply_to_teach' course.pk %}" class="stack">{% csrf_token %}
+        <textarea name="message" rows="3" maxlength="1500" placeholder="Pourquoi souhaitez-vous enseigner dans cette formation ? (facultatif)"></textarea>
+        <button class="btn secondary block" type="submit">{% trans "Postuler pour enseigner cette formation" %}</button>
+      </form>
+    {% elif course.is_published %}
+      <form method="post" action="{% url 'marketplace:buy' course.pk %}">
+        {% csrf_token %}
+        {% if teachers|length > 1 %}
+        <fieldset class="teacher-pick"><legend class="small">{% trans "Choisissez votre professeur" %}</legend>
+          {% for t in teachers %}<label class="choice"><input type="radio" name="teacher" value="{{ t.pk }}" required><span><strong>{{ t }}</strong>{% if t.bio %}<br><span class="small muted">{{ t.bio|truncatechars:90 }}</span>{% endif %}</span></label>{% endfor %}
+        </fieldset>
+        {% elif teachers|length == 1 %}
+        <p class="small muted" style="margin:0">{% trans "Votre professeur :" %} <strong>{{ teachers.0 }}</strong></p>
+        {% endif %}
+        {% if installment_choices %}
+        <fieldset class="teacher-pick"><legend class="small">{% trans "Façon de payer" %}</legend>
+          <label class="choice"><input type="radio" name="installments" value="" checked>{% blocktrans with price=course.price|floatformat:2 trimmed %}En une fois : {{ price }} ${% endblocktrans %}</label>
+          {% for n, each in installment_choices %}<label class="choice"><input type="radio" name="installments" value="{{ n }}">{% blocktrans with n=n each=each|floatformat:2 trimmed %}{{ n }} mensualités d'environ {{ each }} ${% endblocktrans %}</label>{% endfor %}
+          <p class="small muted" style="margin:6px 0 0">{% trans "Accès dès le premier paiement. Paiement par carte, prélevé chaque mois." %}</p>
+        </fieldset>
+        {% endif %}
+        {% if not course.is_free %}
+        <details class="promo"><summary class="small">{% trans "J'ai un code promo" %}</summary>
+          <input type="text" name="coupon" maxlength="30" placeholder="{% trans "CODE" %}" autocomplete="off" aria-label="{% trans "Code promo" %}">
+        </details>
+        {% endif %}
+        <button class="btn warm block large" type="submit">{% if course.is_free %}{% trans "S'inscrire gratuitement" %}{% else %}{% trans "Acheter cette formation" %}{% endif %}</button>
+      </form>
+      {% if not course.is_free %}
+      <p class="small" style="margin:0"><a href="{% url 'marketplace:group_buy' 'cadeau' course.pk %}">{% trans "Offrir cette formation" %}</a> · <a href="{% url 'marketplace:group_buy' 'equipe' course.pk %}">{% trans "Licence d'équipe" %}</a></p>
+      {% endif %}
+      {% if not course.is_free and tax_note %}<p class="small muted" style="margin:0">{{ tax_note }}</p>{% endif %}
+      {% if user.is_authenticated %}
+      <form method="post" action="{% url 'marketplace:wishlist_toggle' course.pk %}">{% csrf_token %}
+        <button class="btn secondary block" type="submit">{% if wished %}{% trans "♥ Dans mes favoris" %}{% else %}{% trans "♡ Ajouter aux favoris" %}{% endif %}</button>
+      </form>
+      {% endif %}
+    {% endif %}
+    <ul class="checks small">
+      <li>{% trans "Paiement sécurisé par carte" %}</li><li>{% trans "Accès immédiat après paiement" %}</li>
+      <li>{% trans "Quiz avec correction automatique" %}</li>
+      <li>{% trans "Certificat à la fin du parcours" %}</li>
+    </ul>
+  </aside>
+</div>
+{% endblock %}

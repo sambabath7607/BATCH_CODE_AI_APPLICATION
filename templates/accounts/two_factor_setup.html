@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Activer la double authentification" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <h1>{% trans "Activer la double authentification" %}</h1>
+  <ol class="stack">
+    <li>{% trans "Dans votre application d'authentification, ajoutez un compte et choisissez « entrer une clé »." %}</li>
+    <li>{% trans "Saisissez cette clé (type : basé sur le temps) :" %}<br><code class="totp-secret">{{ secret }}</code>
+      <br><span class="small muted">{% trans "Sur téléphone, vous pouvez aussi" %} <a href="{{ uri }}">{% trans "ouvrir directement le lien d'ajout" %}</a>.</span></li>
+    <li>{% trans "Entrez le code à 6 chiffres affiché pour confirmer." %}</li>
+  </ol>
+  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Confirmer et activer" %}</button></form>
+</div>
+{% endblock %}

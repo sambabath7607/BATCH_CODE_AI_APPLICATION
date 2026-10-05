@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes favoris" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Mes favoris" %}</h1>
+{% if items %}
+<div class="grid">
+  {% for item in items %}
+    <div class="card stack">
+      <h3><a href="{{ item.course.get_absolute_url }}">{{ item.course.title }}</a></h3>
+      <p class="small muted" style="margin:0">{{ item.course.instructor }} · {% if item.course.is_free %}{% trans "Gratuit" %}{% else %}{{ item.course.price|floatformat:2 }} ${% endif %}</p>
+      <div class="row">
+        <a class="btn small" href="{{ item.course.get_absolute_url }}">{% trans "Voir" %}</a>
+        <form method="post" action="{% url 'marketplace:wishlist_toggle' item.course.pk %}">{% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'marketplace:wishlist' %}">
+          <button class="btn secondary small" type="submit">{% trans "Retirer" %}</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="notice">{% trans "Aucun favori. Ajoutez des formations depuis leur page pour les retrouver ici." %}</div>
+{% endif %}
+{% endblock %}

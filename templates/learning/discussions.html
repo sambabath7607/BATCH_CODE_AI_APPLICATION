@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with title=course.title trimmed %}Questions · {{ title }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="row between"><h1>{% trans "Questions et réponses" %}</h1><a class="btn secondary small" href="{% url 'learning:course_home' course.slug %}">{% trans "Retour au cours" %}</a></div>
+<p class="muted">{{ course.title }}</p>
+<div class="split">
+  <div class="stack">
+    {% for d in items %}
+      <div class="card stack">
+        <h3 style="margin:0"><a href="{% url 'learning:discussion' course.slug d.pk %}">{{ d.title }}</a></h3>
+        <p class="small muted" style="margin:0">{{ d.user.username }} · {{ d.created_at|date:"j M Y" }}{% if d.lesson %} · {{ d.lesson.title }}{% endif %} {% blocktrans with all=d.replies.all|length all2=d.replies.all|length|pluralize trimmed %}· {{ all }} réponse{{ all2 }}{% endblocktrans %}</p>
+      </div>
+    {% empty %}
+      <div class="notice">{% trans "Aucune question pour le moment. Posez la première." %}</div>
+    {% endfor %}
+  </div>
+  <aside class="card">
+    <h2>{% trans "Poser une question" %}</h2>
+    <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Publier" %}</button></form>
+  </aside>
+</div>
+{% endblock %}

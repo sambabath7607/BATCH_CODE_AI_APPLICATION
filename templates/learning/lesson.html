@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<div class="lesson-layout">
+  <aside class="card">
+    <h3><a href="{% if enrollment %}{% url 'learning:course_home' course.slug %}{% else %}{{ course.get_absolute_url }}{% endif %}">{{ course.title }}</a></h3>
+    {% if outline %}
+      <div class="progress" aria-hidden="true"><i style="width: {{ outline.percent }}%"></i></div>
+      <p class="small muted">{% blocktrans with percent=outline.percent trimmed %}{{ percent }} % terminé{% endblocktrans %}</p>
+      {% for block in outline.modules %}
+        <h3 class="small" style="margin-top:14px">{{ block.module.title }}</h3>
+        <ul class="outline">
+          {% for row in block.lessons %}
+            <li class="{% if row.done %}done{% endif %}{% if row.locked_reason %} locked{% endif %}{% if row.lesson.pk == lesson.pk %} current{% endif %}">
+              {% if row.locked_reason %}{{ row.lesson.title }}{% else %}<a href="{{ row.lesson.get_absolute_url }}">{{ row.lesson.title }}</a>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
+    {% else %}
+      <p class="small muted">{% trans "Vous consultez un aperçu gratuit." %}</p>
+    {% endif %}
+  </aside>
+
+  <article class="lesson-body">
+    <h1>{{ lesson.title }}</h1>
+
+    {% if lesson.kind == "video" %}
+      {% if video.type == "mux" %}
+        <script src="https://cdn.jsdelivr.net/npm/@mux/mux-player" async></script>
+        <mux-player playback-id="{{ video.playback_id }}" playback-token="{{ video.token }}" metadata-video-title="{{ lesson.title }}" accent-color="#3b82f6" style="width:100%;aspect-ratio:16/9"></mux-player>
+      {% elif video.type == "file" %}
+        <video class="hosted-video" controls controlsList="nodownload" preload="metadata" playsinline style="width:100%;max-height:70vh;background:#000;border-radius:10px">
+          <source src="{% url 'learning:lesson_video' lesson.pk %}">
+          {% if lesson.captions_file %}<track kind="subtitles" src="{% url 'learning:lesson_captions' lesson.pk %}" srclang="{{ lesson.captions_lang|default:'fr' }}" label="{% trans "Sous-titres" %}" default>{% endif %}
+          {% trans "Votre navigateur ne peut pas lire cette vidéo." %}
+        </video>
+        {% with text=lesson.transcript %}{% if text %}
+        <details class="transcript" style="margin-top:12px"><summary>{% trans "Transcription de la vidéo" %}</summary>
+          <div style="white-space:pre-line;max-width:70ch;margin-top:8px">{{ text }}</div>
+        </details>
+        {% endif %}{% endwith %}
+      {% elif embed_url %}
+        <div class="video"><iframe src="{{ embed_url }}" title="{{ lesson.title }}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      {% elif lesson.video_url %}
+        <p><a class="btn secondary" href="{{ lesson.video_url }}" target="_blank" rel="noopener noreferrer">{% trans "Ouvrir la vidéo" %}</a></p>
+      {% elif lesson.mux_status == "processing" %}
+        <div class="notice">{% trans "La vidéo est en cours de traitement. Revenez dans quelques minutes." %}</div>
+      {% else %}
+        <div class="notice">{% trans "La vidéo n'est pas disponible pour le moment." %}</div>
+      {% endif %}
+      {% if lesson.content %}<div class="text">{{ lesson.content|linebreaks }}</div>{% endif %}
+    {% elif lesson.kind == "pdf" %}
+      <p><a class="btn" href="{% url 'learning:lesson_pdf' lesson.pk %}" target="_blank" rel="noopener">{% trans "Ouvrir le PDF" %}</a></p>
+      {% if lesson.content %}<div class="text">{{ lesson.content|linebreaks }}</div>{% endif %}
+    {% elif lesson.kind == "quiz" %}
+      {% if not enrollment %}
+        <div class="notice">{% trans "Inscrivez-vous au cours pour passer ce quiz." %}</div>
+      {% elif not questions %}
+        <div class="notice">{% trans "Ce quiz n'a pas encore de questions." %}</div>
+      {% else %}
+        {% if last_attempt %}
+          <div class="notice">{% trans "Dernière tentative :" %} <strong>{{ last_attempt.score }} %</strong> — {% if last_attempt.passed %}<span class="ok">{% trans "réussi" %}</span>{% else %}<span class="ko">{% trans "à reprendre" %}</span> {% blocktrans with pass_mark=quiz.pass_mark trimmed %}(seuil : {{ pass_mark }} %){% endblocktrans %}{% endif %}
+            · <a href="{% url 'learning:quiz_result' course.slug last_attempt.pk %}">{% trans "voir le détail" %}</a></div>
+        {% endif %}
+        <form method="post" action="{% url 'learning:quiz_submit' course.slug lesson.pk %}" class="stack">
+          {% csrf_token %}
+          {% for question in questions %}
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend><strong>{{ forloop.counter }}. {{ question.text }}</strong></legend>
+              {% for choice in question.choices.all %}
+                <label class="choice"><input type="radio" name="q{{ question.pk }}" value="{{ choice.pk }}" required>{{ choice.text }}</label>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+          <button class="btn" type="submit">{% trans "Valider mes réponses" %}</button>
+        </form>
+      {% endif %}
+    {% elif lesson.kind == "devoir" %}
+      <div class="text">{{ lesson.content|linebreaks }}</div>
+      {% if not enrollment %}
+        <div class="notice">{% trans "Inscrivez-vous au cours pour rendre ce devoir." %}</div>
+      {% elif submission and submission.is_graded %}
+        <div class="card stack">
+          <h3>{% blocktrans with score=submission.score trimmed %}Votre note : {{ score }} / 100{% endblocktrans %}</h3>
+          {% if submission.feedback %}<div class="text">{{ submission.feedback|linebreaks }}</div>{% endif %}
+          <details><summary class="small muted">{% trans "Voir mon devoir" %}</summary><div class="text">{{ submission.text|linebreaks }}</div></details>
+        </div>
+      {% else %}
+        {% if submission %}<div class="notice">{% blocktrans with submitted_at=submission.submitted_at|date:"j F Y à H:i" trimmed %}Devoir envoyé le {{ submitted_at }}, en attente de correction. Vous pouvez le modifier jusqu'à sa correction.{% endblocktrans %}</div>{% endif %}
+        <form method="post" action="{% url 'learning:assignment_submit' course.slug lesson.pk %}" class="stack">
+          {% csrf_token %}
+          <label for="assignment-text">{% trans "Votre réponse" %}</label>
+          <textarea id="assignment-text" name="text" rows="10" maxlength="20000" required>{{ submission.text }}</textarea>
+          <button class="btn" type="submit">{% if submission %}{% trans "Mettre à jour mon devoir" %}{% else %}{% trans "Envoyer mon devoir" %}{% endif %}</button>
+        </form>
+      {% endif %}
+    {% elif lesson.kind == "code" %}
+      <div class="text">{{ lesson.content|linebreaks }}</div>
+      {% include "learning/_codelab.html" with language=lesson.code_language language_label=lesson.get_code_language_display starter=lesson.starter_code page_context=lesson.code_context expected=lesson.expected_output storage_key=lesson.pk %}
+    {% else %}
+      <div class="text">{{ lesson.content|linebreaks }}</div>
+    {% endif %}
+
+    {% if resources %}
+      <h3 style="margin-top:22px">{% trans "Ressources" %}</h3>
+      <ul>{% for r in resources %}<li><a href="{% url 'learning:resource_download' r.pk %}">{{ r.title }}</a></li>{% endfor %}</ul>
+    {% endif %}
+
+    {% if enrollment and lesson.kind != "quiz" and lesson.kind != "devoir" %}
+      <div class="row" style="margin-top:22px">
+        {% if done %}
+          <span class="ok">{% trans "✓ Leçon terminée" %}</span>
+        {% else %}
+          <form method="post" action="{% url 'learning:lesson_complete' course.slug lesson.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="seconds" id="seconds" value="0">
+            <button class="btn warm" type="submit">{% trans "Marquer comme terminée" %}</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if enrollment %}
+      <p class="no-print"><a href="{% url 'learning:discussions' course.slug %}?lecon={{ lesson.pk }}">{% trans "Poser une question au professeur et aux autres étudiants" %}</a></p>
+    {% endif %}
+
+    {% if user.is_authenticated %}
+      <section class="assistant no-print">
+        <h3>{% trans "Une question sur cette leçon ?" %}</h3>
+        <form id="tutor-form" data-url="{% url 'ai:tutor' lesson.pk %}">
+          {% csrf_token %}
+          <label for="tutor-q" class="small muted">{% trans "Posez-la à l'assistant IA" %}</label>
+          <textarea id="tutor-q" name="question" rows="2" maxlength="600" required placeholder="Ex. : je ne comprends pas la différence entre une liste et un tuple."></textarea>
+          <p><button class="btn secondary small" type="submit">{% trans "Demander" %}</button></p>
+        </form>
+        <div class="answer" id="tutor-answer" aria-live="polite"></div>
+      </section>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Temps passé sur la page, envoyé à la fin de la leçon.
+  (function () {
+    var field = document.getElementById("seconds");
+    if (!field) return;
+    var start = Date.now();
+    var form = field.form;
+    form.addEventListener("submit", function () {
+      field.value = Math.round((Date.now() - start) / 1000);
+    });
+  })();
+
+  // Assistant : le texte renvoyé est inséré avec textContent (jamais en HTML).
+  (function () {
+    var form = document.getElementById("tutor-form");
+    if (!form) return;
+    var out = document.getElementById("tutor-answer");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      out.textContent = "{% trans "Réflexion en cours…" %}";
+      var body = new FormData(form);
+      if (window.__codelab) body.append("code", window.__codelab.getCode());
+      fetch(form.dataset.url, { method: "POST", body: body, credentials: "same-origin" })
+        .then(function (r) { return r.json(); })
+        .then(function (data) { out.textContent = data.answer || data.error || "{% trans "Réponse indisponible." %}"; })
+        .catch(function () { out.textContent = "{% trans "Connexion impossible. Réessayez." %}"; });
+    });
+  })();
+</script>
+{% endblock %}

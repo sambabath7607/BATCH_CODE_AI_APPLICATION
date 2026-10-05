@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with title=lic.course.title trimmed %}Licence · {{ title }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="row between"><h1>{{ lic.course.title }}</h1><a class="btn secondary small" href="{% url 'marketplace:licenses' %}">{% trans "Mes licences" %}</a></div>
+<p class="muted">{% if lic.team_name %}{{ lic.team_name }} · {% endif %}{% blocktrans with teacher=lic.teacher used=used used2=used|pluralize seats=lic.seats trimmed %}Professeur : {{ teacher }} · {{ used }} place{{ used2 }} utilisée{{ used2 }} sur {{ seats }}{% endblocktrans %}</p>
+{% if not usable %}<div class="notice">{% trans "Cette licence n'est pas active (paiement non confirmé ou commande remboursée)." %}</div>{% endif %}
+{% if used %}
+<div class="stats">
+  <div class="stat"><b>{{ used }} / {{ lic.seats }}</b><span>{% trans "places activées" %}</span></div>
+  <div class="stat"><b>{{ average }} %</b><span>{% trans "progression moyenne" %}</span></div>
+  <div class="stat"><b>{{ finished }}</b><span>{% blocktrans with finished=finished|pluralize trimmed %}formation{{ finished }} terminée{{ finished }}{% endblocktrans %}</span></div>
+</div>
+<p><a class="btn secondary small" href="{% url 'marketplace:license_export' lic.pk %}">{% trans "Exporter en CSV" %}</a></p>
+{% endif %}
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Place" %}</th><th>{% trans "Personne" %}</th><th>{% trans "Statut" %}</th><th class="num">{% trans "Progression" %}</th><th>{% trans "Dernière activité" %}</th><th>{% trans "Invitation" %}</th></tr></thead>
+  <tbody>
+  {% for s in seats %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{% if s.user %}{{ s.user.username }}{% else %}{{ s.email|default:"—" }}{% endif %}</td>
+      <td>{% if s.redeemed_at %}{% blocktrans with redeemed_at=s.redeemed_at|date:"j M Y" trimmed %}Activée le {{ redeemed_at }}{% endblocktrans %}{% elif s.invited_at %}{% trans "Invitée" %}{% else %}{% trans "Libre" %}{% endif %}</td>
+      <td class="num">{% if s.redeemed_at %}{{ s.percent }} %{% if s.done %} ✓{% endif %}{% else %}—{% endif %}</td>
+      <td>{% if s.last_seen %}{{ s.last_seen|date:"j M Y" }}{% else %}—{% endif %}</td>
+      <td>{% if not s.redeemed_at and usable %}
+        <form method="post" action="{% url 'marketplace:license_invite' lic.pk s.pk %}" class="row">{% csrf_token %}
+          <input type="email" name="email" value="{{ s.email }}" placeholder="{% trans "courriel" %}" aria-label="Courriel de la place {{ forloop.counter }}" required>
+          <button class="btn secondary small" type="submit">{% trans "Envoyer" %}</button>
+        </form>
+        <details class="small"><summary>{% trans "Lien à copier" %}</summary><input type="text" readonly value="{{ s.link }}" onclick="this.select()"></details>
+      {% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

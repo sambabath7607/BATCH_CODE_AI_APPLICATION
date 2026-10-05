@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Espace professeur" %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% trans "Espace professeur" %}</h1>
+  <div class="row">
+    <a class="btn secondary" href="{% url 'courses:instructor_earnings' %}">{% trans "Revenus" %}</a>
+    <a class="btn secondary" href="{% url 'marketplace:payouts' %}">{% trans "Versements" %}</a>
+    <a class="btn" href="{% url 'courses:course_create' %}">{% trans "Nouveau cours" %}</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ courses|length }}</b><span>{% trans "cours créés" %}</span></div>
+  <div class="stat"><b>{{ students }}</b><span>{% trans "étudiants" %}</span></div>
+  <div class="stat"><b>{{ sales }}</b><span>{% trans "ventes" %}</span></div>
+  <div class="stat"><b>{{ revenue|floatformat:2 }} $</b><span>{% trans "revenus nets" %}</span></div>
+</div>
+
+<h2>{% trans "Mes cours" %}</h2>
+{% if courses %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Cours" %}</th><th>{% trans "Statut" %}</th><th class="num">{% trans "Prix" %}</th><th class="num">{% trans "Étudiants" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for course in courses %}
+      <tr>
+        <td><a href="{% url 'courses:course_edit' course.pk %}">{{ course.title }}</a></td>
+        <td>{% if course.is_published %}<span class="ok">{% trans "Publié" %}</span>{% else %}<span class="muted">{% trans "Brouillon" %}</span>{% endif %}</td>
+        <td class="num">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} ${% endif %}</td>
+        <td class="num">{{ course.n_students }}</td>
+        <td><a href="{% url 'courses:course_students' course.pk %}">{% trans "Étudiants" %}</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+{% else %}
+  <div class="notice">{% trans "Vous n'avez pas encore de cours." %} <a href="{% url 'courses:course_create' %}">{% trans "Créez le premier" %}</a> {% trans "ou" %} <a href="{% url 'courses:list' %}">{% trans "postulez pour enseigner dans une formation existante" %}</a> {% trans "(bouton sur la page de la formation)." %}</div>
+{% endif %}
+
+{% if teaching %}
+  <h2 style="margin-top:32px">{% trans "Formations où j'enseigne" %}</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Formation" %}</th><th class="num">{% trans "Étudiants" %}</th><th></th></tr></thead>
+    <tbody>{% for c in teaching %}<tr><td>{{ c.title }}</td><td class="num">{{ c.n_students }}</td><td><a href="{% url 'courses:teach_course' c.pk %}">{% trans "Mes étudiants et devoirs" %}</a></td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endif %}
+{% if applications %}
+  <h2 style="margin-top:32px">{% trans "Mes candidatures" %}</h2>
+  <ul>{% for a in applications %}<li><a href="{{ a.course.get_absolute_url }}">{{ a.course.title }}</a> — {{ a.get_status_display }}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if recent %}
+  <h2 style="margin-top:32px">{% trans "Ventes récentes" %}</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Cours" %}</th><th>{% trans "Étudiant" %}</th><th class="num">{% trans "Vous recevez" %}</th></tr></thead>
+    <tbody>
+    {% for item in recent %}
+      <tr><td>{{ item.item.order.paid_at|date:"j M Y" }}</td><td>{{ item.item.course.title }}</td><td>{{ item.item.order.user.username }}</td><td class="num">{{ item.amount|floatformat:2 }} $</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+{% endif %}
+{% endblock %}

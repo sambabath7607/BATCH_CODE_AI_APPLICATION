@@ -1,0 +1,32 @@
+{% load i18n %}{% load static %}{% load codelab_i18n %}
+<div class="codelab" data-language="{{ language }}" data-expected="{{ expected }}" data-key="{{ storage_key }}" data-pyodide="{{ PYODIDE_BASE_URL }}" data-i18n="{% codelab_i18n %}" data-sqljs="{% static 'vendor/sqljs/' %}"{% if samples %} data-samples="{{ samples }}"{% endif %}{% if contexts %} data-contexts="{{ contexts }}"{% endif %}>
+  <div class="codelab-bar">
+    {% if selectable %}
+      <label class="codelab-lang"><span class="sr-only">{% trans "Langage" %}</span>
+        <select data-lang-select aria-label="{% trans "Langage" %}">
+          <option value="python"{% if language == "python" %} selected{% endif %}>Python</option>
+          <option value="javascript"{% if language == "javascript" %} selected{% endif %}>JavaScript</option>
+          <option value="html"{% if language == "html" %} selected{% endif %}>HTML</option>
+          <option value="css"{% if language == "css" %} selected{% endif %}>CSS</option>
+          <option value="sql"{% if language == "sql" %} selected{% endif %}>{% trans "SQL (SQLite)" %}</option>
+        </select>
+      </label>
+    {% else %}
+      <span class="codelab-lang" data-lang-label>{{ language_label }}</span>
+    {% endif %}
+    <div class="codelab-actions">
+      <button type="button" class="btn small" data-act="run">{% trans "Exécuter" %}</button>
+      <button type="button" class="btn small secondary" data-act="stop" hidden>{% trans "Arrêter" %}</button>
+      <button type="button" class="btn small secondary" data-act="reset">{% trans "Réinitialiser" %}</button>
+    </div>
+  </div>
+  <div class="codelab-editor" data-editor></div>
+  <textarea hidden data-starter>{{ starter }}</textarea>
+  <textarea hidden data-context>{{ page_context }}</textarea>
+  <details class="codelab-context" data-context-box hidden><summary></summary><pre></pre></details>
+  <pre class="codelab-out" data-out aria-live="polite" tabindex="0"></pre>
+  <iframe class="codelab-preview" data-preview sandbox="allow-scripts" title="{% trans "Aperçu de la page" %}"></iframe>
+  <p class="codelab-status" data-status role="status"></p>
+  <p class="codelab-hint">{% trans "Astuce : Ctrl + Entrée (ou Cmd + Entrée) exécute le code. Votre code s'exécute dans votre navigateur, il n'est pas envoyé au serveur." %}</p>
+</div>
+<script src="{% static 'js/codelab.js' %}" defer></script>

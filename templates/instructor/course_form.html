@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if course %}{% trans "Modifier le cours" %}{% else %}{% trans "Nouveau cours" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% if course %}{{ course.title }}{% else %}{% trans "Nouveau cours" %}{% endif %}</h1>
+  <a class="btn secondary small" href="{% url 'courses:instructor_dashboard' %}">{% trans "Retour" %}</a>
+</div>
+
+<div class="split">
+  <form method="post" class="card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">{% trans "Enregistrer" %}</button>
+  </form>
+
+  {% if course %}
+  <aside class="card stack">
+    <div><span class="tag">{% if course.is_published %}{% trans "Publié" %}{% else %}{{ course.get_review_status_display }}{% endif %}</span>
+      {% if course.review_note %}<p class="small muted" style="margin:6px 0 0">{{ course.review_note }}</p>{% endif %}</div>
+    <form method="post" action="{% url 'courses:course_publish' course.pk %}">{% csrf_token %}
+      <button class="btn {% if course.is_published %}secondary{% else %}warm{% endif %}" type="submit" style="width:100%">{% if course.is_published %}{% trans "Dépublier" %}{% elif course.review_status == "pending" %}{% trans "En attente de validation" %}{% else %}{% trans "Publier le cours" %}{% endif %}</button>
+    </form>
+    <a class="btn secondary" href="{{ course.get_absolute_url }}">{% trans "Voir la page publique" %}</a>
+    <a class="btn secondary" href="{% url 'courses:course_students' course.pk %}">{% trans "Étudiants et résultats" %}</a>
+    <a class="btn secondary" href="{% url 'courses:course_assignments' course.pk %}">{% trans "Devoirs à corriger" %}</a>
+  </aside>
+  {% endif %}
+</div>
+
+{% if course %}
+<section class="stack" style="margin-top:32px">
+  <div class="row between">
+    <h2>{% trans "Programme" %}</h2>
+    <a class="btn small" href="{% url 'courses:lesson_create' course.pk %}">{% trans "Ajouter une leçon" %}</a>
+  </div>
+
+  {% for module in modules %}
+    <div class="card">
+      <div class="row between">
+        <h3 style="margin:0">{{ module.order }}. {{ module.title }}{% if not module.is_required %} <span class="tag">{% trans "facultatif" %}</span>{% endif %}</h3>
+        <form method="post" action="{% url 'courses:module_delete' module.pk %}" onsubmit="return confirm('Supprimer ce module et toutes ses leçons ?')">{% csrf_token %}<button class="btn danger small" type="submit">{% trans "Supprimer le module" %}</button></form>
+      </div>
+      <ul class="outline">
+        {% for lesson in module.lessons.all %}
+          <li class="row between">
+            <span><a href="{% url 'courses:lesson_edit' lesson.pk %}">{{ lesson.title }}</a> <span class="muted small">· {{ lesson.get_kind_display }}</span>{% if lesson.is_preview %} <span class="tag">{% trans "aperçu" %}</span>{% endif %}</span>
+            <span class="row">
+              {% if lesson.kind == "quiz" %}<a class="small" href="{% url 'courses:quiz_edit' lesson.pk %}">{% trans "Questions" %}</a>{% endif %}
+              <form class="inline" method="post" action="{% url 'courses:lesson_delete' lesson.pk %}" onsubmit="return confirm('Supprimer cette leçon ?')">{% csrf_token %}<button class="btn danger small" type="submit">{% trans "Supprimer" %}</button></form>
+            </span>
+          </li>
+        {% empty %}
+          <li class="muted">{% trans "Aucune leçon dans ce module." %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endfor %}
+
+  <form method="post" action="{% url 'courses:module_add' course.pk %}" class="card">
+    {% csrf_token %}
+    <h3>{% trans "Ajouter un module" %}</h3>
+    {{ module_form.as_p }}
+    <button class="btn secondary" type="submit">{% trans "Ajouter le module" %}</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

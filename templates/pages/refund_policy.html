@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Remboursement" %}{% endblock %}
+{% block meta_description %}{% trans "Politique de remboursement des formations Batch Code IA." %}{% endblock %}
+{% block content %}
+<article class="legal">
+  <h1>{% trans "Politique de remboursement" %}</h1>
+  {% include "pages/_legal_note.html" %}
+  <h2>{% trans "Garantie" %}</h2>
+  <p>{% trans "Vous pouvez demander le remboursement d'une formation pendant" %} <strong>{% blocktrans with refund_days=refund_days trimmed %}{{ refund_days }} jours{% endblocktrans %}</strong> {% trans "après l'achat, tant que vous n'avez pas suivi plus de" %} <strong>{{ refund_progress }} %</strong> {% trans "du contenu." %}</p>
+  <h2>{% trans "Comment faire" %}</h2>
+  <ol>
+    <li>{% trans "Connectez-vous et ouvrez" %} <a href="{% url 'marketplace:orders' %}">{% trans "Mes achats" %}</a>.</li>
+    <li>{% trans "Cliquez sur « Demander un remboursement » à côté de la formation." %}</li>
+    <li>{% trans "Si la demande respecte les conditions ci-dessus, elle est acceptée automatiquement. Sinon, notre équipe l'examine et vous répond par courriel." %}</li>
+  </ol>
+  <h2>{% trans "Ce qui se passe ensuite" %}</h2>
+  <p>{% trans "Le remboursement est fait sur le moyen de paiement utilisé. Selon votre banque, il apparaît en quelques jours ouvrables. L'accès à la formation est retiré et le certificat éventuel est annulé." %}</p>
+  <h2>{% trans "Cas particuliers" %}</h2>
+  <p>{% trans "Les formations gratuites ne sont pas remboursables. Si une formation ne correspond pas à sa description ou si vous avez un problème technique," %} <a href="{% url 'pages:contact' %}">{% trans "écrivez-nous" %}</a> {% trans ": nous examinerons chaque situation. Cette politique ne limite pas vos droits de consommateur." %}</p>
+</article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Atelier de code" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% trans "Atelier de code" %}</h1>
+  <p>{% trans "Testez du Python, du JavaScript, du HTML, du CSS ou du SQL directement dans votre navigateur, sans rien installer et sans compte." %}</p>
+</div>
+{% include "learning/_codelab.html" with language="python" starter=starter samples=samples contexts=contexts selectable=True storage_key="atelier" %}
+{% endblock %}

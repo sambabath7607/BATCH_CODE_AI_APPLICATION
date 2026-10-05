@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Certificat" %}{% endblock %}
+{% block content %}
+<div class="stack" style="max-width: 760px; margin: 0 auto">
+  <div class="certificate">
+    <p class="muted">{% trans "Batch Code IA · certificat de réussite" %}</p>
+    <h1>{% trans "Attestation de formation" %}</h1>
+    <p>{% trans "Décerné à" %}</p>
+    <p class="who">{{ enrollment.user.get_full_name|default:enrollment.user.username }}</p>
+    <p>{% trans "pour avoir terminé avec succès le cours" %}</p>
+    <h2>{{ course.title }}</h2>
+    <p class="muted">{% blocktrans with completed_at=enrollment.completed_at|date:"j F Y" instructor=course.instructor trimmed %}Délivré le {{ completed_at }} · Professeur : {{ instructor }}{% endblocktrans %}</p>
+    <p class="small muted">{% blocktrans with certificate_code=enrollment.certificate_code trimmed %}Code de vérification : {{ certificate_code }}{% endblocktrans %}</p>
+  </div>
+  <div class="row no-print">
+    <a class="btn" href="{% url 'learning:certificate_pdf' course.slug %}">{% trans "Télécharger le PDF" %}</a>
+    <button class="btn secondary" onclick="window.print()">{% trans "Imprimer" %}</button>
+    <a class="btn secondary" href="{% url 'learning:certificate_verify' enrollment.certificate_code %}">{% trans "Page de vérification" %}</a>
+  </div>
+</div>
+{% endblock %}

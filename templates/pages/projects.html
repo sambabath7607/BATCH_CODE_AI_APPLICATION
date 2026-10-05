@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Projets" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% trans "Apprendre en construisant" %}</h1>
+  <p>{% trans "Les meilleurs progrès se font en réalisant des projets concrets. Voici les formations qui s'appuient sur des projets." %}</p>
+</div>
+
+{% if courses %}
+  <div class="grid" style="margin-top:20px">
+    {% for course in courses %}{% include "courses/_card.html" %}{% endfor %}
+  </div>
+{% else %}
+  <div class="notice" style="margin-top:20px">{% trans "Les premières formations par projets arrivent bientôt. En attendant," %} <a href="{% url 'courses:list' %}">{% trans "parcourez toutes les formations" %}</a>.</div>
+{% endif %}
+{% endblock %}

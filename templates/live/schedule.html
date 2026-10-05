@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Séances en direct" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Séances en direct" %}</h1>
+
+{% if booked %}
+<h2>{% trans "Mes inscriptions" %}</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Séance" %}</th><th>{% trans "Formation" %}</th><th>{% trans "Quand" %}</th><th></th></tr></thead>
+  <tbody>{% for s in booked %}<tr>
+    <td>{{ s.title }}<br><span class="small muted">{{ s.get_kind_display }} · {{ s.teacher }}</span><div class="small" style="margin-top:6px">{% trans "Ajouter au calendrier :" %} <a href="{% url 'live:session_ics' s.pk %}">{% trans "Fichier .ics" %}</a> · <a href="{{ s.cal.google }}" target="_blank" rel="noopener noreferrer">Google</a> · <a href="{{ s.cal.outlook }}" target="_blank" rel="noopener noreferrer">Outlook</a></div></td><td>{{ s.course.title }}</td>
+    <td>{% blocktrans with starts_at=s.starts_at|date:"D j M H:i" duration_minutes=s.duration_minutes trimmed %}{{ starts_at }} · {{ duration_minutes }} min{% endblocktrans %}</td>
+    <td><a class="btn small" href="{% url 'live:room' s.pk %}">{% trans "Salle" %}</a>
+      <form method="post" action="{% url 'live:unbook' s.pk %}" style="display:inline">{% csrf_token %}<button class="btn secondary small" type="submit">{% trans "Annuler" %}</button></form></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+
+<h2>{% trans "Séances proposées par mes professeurs" %}</h2>
+{% if available %}
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Séance" %}</th><th>{% trans "Formation" %}</th><th>{% trans "Quand" %}</th><th></th></tr></thead>
+  <tbody>{% for s in available %}<tr>
+    <td>{{ s.title }}<br><span class="small muted">{{ s.get_kind_display }} · {{ s.teacher }}</span>{% if s.description %}<br><span class="small">{{ s.description }}</span>{% endif %}</td>
+    <td>{{ s.course.title }}</td>
+    <td>{% blocktrans with starts_at=s.starts_at|date:"D j M H:i" duration_minutes=s.duration_minutes trimmed %}{{ starts_at }} · {{ duration_minutes }} min{% endblocktrans %}{% if s.left is not None %}<br><span class="small muted">{% blocktrans with left=s.left left2=s.left|pluralize trimmed %}{{ left }} place{{ left2 }}{% endblocktrans %}</span>{% endif %}</td>
+    <td>{% if s.left == 0 %}<span class="muted">{% trans "Complet" %}</span>{% else %}<form method="post" action="{% url 'live:book' s.pk %}">{% csrf_token %}<button class="btn small" type="submit">{% trans "Je m'inscris" %}</button></form>{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="notice">{% trans "Aucune séance prévue pour le moment. Votre professeur peut en planifier ; vous serez prévenu." %}</div>
+{% endif %}
+
+{% if recordings %}
+<h2 style="margin-top:32px">{% trans "Enregistrements" %}</h2>
+<ul>{% for s in recordings %}<li><a href="{% url 'live:room' s.pk %}">{{ s.title }}</a> <span class="small muted">· {{ s.course.title }} · {{ s.starts_at|date:"j M Y" }}</span></li>{% endfor %}</ul>
+{% endif %}
+
+{% if booked or taught %}
+<div class="card" style="margin-top:24px;max-width:640px">
+  <strong>{% trans "Suivre toutes mes séances dans mon calendrier" %}</strong>
+  <p class="small muted">{% trans "Dans Google Agenda, Outlook ou Apple Calendrier, ajoutez un calendrier par adresse (URL) et collez ce lien. Il se met à jour tout seul. Ne le partagez pas : il montre vos séances." %}</p>
+  <input type="text" readonly value="{{ feed_url }}" onclick="this.select()" aria-label="{% trans 'Adresse de mon calendrier' %}" style="width:100%">
+</div>
+{% endif %}
+
+{% if user.is_instructor %}
+<h2 style="margin-top:32px">{% trans "Séances que je donne" %}</h2>
+{% if taught %}
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Séance" %}</th><th>{% trans "Formation" %}</th><th>{% trans "Quand" %}</th><th class="num">{% trans "Inscrits" %}</th><th></th></tr></thead>
+  <tbody>{% for s in taught %}<tr>
+    <td>{{ s.title }}<br><span class="small muted">{{ s.get_kind_display }}</span><div class="small" style="margin-top:6px">{% trans "Ajouter au calendrier :" %} <a href="{% url 'live:session_ics' s.pk %}">{% trans "Fichier .ics" %}</a> · <a href="{{ s.cal.google }}" target="_blank" rel="noopener noreferrer">Google</a> · <a href="{{ s.cal.outlook }}" target="_blank" rel="noopener noreferrer">Outlook</a></div></td><td>{{ s.course.title }}</td>
+    <td>{% blocktrans with starts_at=s.starts_at|date:"D j M H:i" duration_minutes=s.duration_minutes trimmed %}{{ starts_at }} · {{ duration_minutes }} min{% endblocktrans %}</td><td class="num">{{ s.bookings.count }}</td>
+    <td><a class="btn small" href="{% url 'live:room' s.pk %}">{% trans "Salle" %}</a>
+      <form method="post" action="{% url 'live:cancel' s.pk %}" style="display:inline">{% csrf_token %}<button class="btn secondary small" type="submit">{% trans "Annuler" %}</button></form></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<div class="notice">{% trans "Aucune séance planifiée." %}</div>{% endif %}
+
+<form method="post" action="{% url 'live:create' %}" class="stack card" style="margin-top:16px;max-width:560px">{% csrf_token %}
+  <strong>{% trans "Planifier une séance" %}</strong>
+  <label>{% trans "Formation" %}<select name="course" required>{% for c in courses %}<option value="{{ c.pk }}">{{ c.title }}</option>{% endfor %}</select></label>
+  <label>{% trans "Type" %}<select name="kind"><option value="group">{% trans "Classe en direct (tous vos étudiants de cette formation)" %}</option><option value="one">{% trans "Rendez-vous individuel (1 place)" %}</option></select></label>
+  <label>{% trans "Titre" %}<input type="text" name="title" maxlength="140" required></label>
+  <label>{% trans "Description (facultatif)" %}<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+  <label>{% trans "Début" %}<input type="datetime-local" name="starts_at" required></label>
+  <label>{% trans "Durée (minutes)" %}<input type="number" name="duration" value="60" min="15" max="240"></label>
+  <label>{% trans "Capacité (classe ; vide = illimitée)" %}<input type="number" name="capacity" min="1"></label>
+  <label class="check"><input type="checkbox" name="will_record" value="1"> {% trans "Cette séance sera enregistrée (les inscrits en sont informés)" %}</label>
+  <button class="btn" type="submit">{% trans "Planifier" %}</button>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Parcours" %}{% endblock %}
+{% block meta_description %}{% trans "Des parcours complets pour progresser pas à pas, à prix réduit." %}{% endblock %}
+{% block content %}
+<h1>{% trans "Parcours d'apprentissage" %}</h1>
+<p class="lead muted">{% trans "Plusieurs formations dans le bon ordre, avec un prix réduit pour le parcours complet." %}</p>
+{% if paths %}
+<div class="grid">
+  {% for path in paths %}
+    <a class="card course-card" href="{{ path.get_absolute_url }}">
+      <div class="cover">{% trans "Parcours" %}</div>
+      <h3>{{ path.title }}</h3>
+      <p class="small muted" style="margin:0">{{ path.description|truncatewords:24 }}</p>
+      <p class="meta"><span>{% blocktrans with ordered_courses=path.ordered_courses|length ordered_courses2=path.ordered_courses|length|pluralize trimmed %}{{ ordered_courses }} formation{{ ordered_courses2 }}{% endblocktrans %}</span></p>
+      <span class="price">{{ path.bundle_price|floatformat:2 }} $</span>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+  <div class="notice">{% trans "Aucun parcours pour le moment." %} <a href="{% url 'courses:list' %}">{% trans "Voir les formations" %}</a>.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Hors ligne" %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% trans "Vous êtes hors ligne" %}</h1><p>{% trans "Vérifiez votre connexion internet puis réessayez. Les pages de cours ont besoin du réseau." %}</p></div>
+<p><a class="btn" href="/">{% trans "Réessayer" %}</a></p>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Recommandations" %}{% endblock %}
+{% block content %}
+<div class="stack">
+  <h1>{% trans "Cours recommandés" %}</h1>
+  {% if error %}<div class="notice">{% blocktrans with error=error trimmed %}{{ error }} Voici des suggestions de base en attendant.{% endblocktrans %}</div>{% endif %}
+  {% if used_ai %}<p class="muted">{% trans "Sélection personnalisée par l'IA d'après vos cours et vos résultats." %}</p>{% else %}<p class="muted">{% trans "Suggestions selon les sujets que vous suivez." %}</p>{% endif %}
+
+  {% if picks %}
+    <div class="grid">
+      {% for p in picks %}
+        <a class="card course-card" href="{{ p.course.get_absolute_url }}">
+          <div class="cover">{{ p.course.category|default:"Formation" }}</div>
+          <h3>{{ p.course.title }}</h3>
+          <p class="small muted" style="margin:0">{{ p.reason }}</p>
+          <span class="price{% if p.course.is_free %} free{% endif %}">{% if p.course.is_free %}{% trans "Gratuit" %}{% else %}{{ p.course.price|floatformat:2 }} ${% endif %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="notice">{% trans "Aucune recommandation pour le moment." %} <a href="{% url 'courses:list' %}">{% trans "Parcourez le catalogue" %}</a>.</div>
+  {% endif %}
+
+  <form method="post">{% csrf_token %}<button class="btn" type="submit">{% trans "Obtenir des recommandations par l'IA" %}</button></form>
+</div>
+{% endblock %}

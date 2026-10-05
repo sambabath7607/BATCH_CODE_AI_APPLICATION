@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Tableau de bord" %}{% endblock %}
+{% block content %}
+<h1>{% blocktrans with first_name=user.first_name|default:user.username trimmed %}Bonjour {{ first_name }}{% endblocktrans %}</h1>
+
+<div class="stats">
+  <div class="stat"><b>{{ stats.courses }}</b><span>{% trans "cours suivis" %}</span></div>
+  <div class="stat"><b>{{ stats.lessons }}</b><span>{% trans "leçons terminées" %}</span></div>
+  <div class="stat"><b>{{ stats.quizzes }}</b><span>{% trans "quiz réussis" %}</span></div>
+  <div class="stat"><b>{{ stats.certificates }}</b><span>{% blocktrans with certificates=stats.certificates|pluralize trimmed %}certificat{{ certificates }}{% endblocktrans %}</span></div>
+</div>
+
+<section class="stack">
+  <div class="row between">
+    <h2>{% trans "Mes badges" %}</h2>
+    <span class="small muted">{% blocktrans with streak=streak streak2=streak|pluralize points=points trimmed %}Série en cours : {{ streak }} jour{{ streak2 }} · {{ points }} points ·{% endblocktrans %} <a href="{% url 'learning:leaderboard' %}">{% trans "Classement" %}</a></span>
+  </div>
+  <ul class="badges">
+    {% for b in badges %}
+      <li class="badge-card{% if b.earned %} earned{% endif %}" title="{{ b.description }}">
+        <strong>{{ b.name }}</strong><span class="small muted">{{ b.description }}</span>
+        {% if b.earned %}<span class="small ok">{% trans "Obtenu" %}</span>{% else %}<span class="small muted">{% trans "À débloquer" %}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="stack">
+  <div class="row between">
+    <h2>{% trans "Mes cours en cours" %}</h2>
+    <a class="btn secondary small" href="{% url 'learning:my_courses' %}">{% trans "Tous mes cours" %}</a>
+  </div>
+  {% if cards %}
+    <div class="grid">
+      {% for c in cards %}
+        <div class="card stack">
+          <h3><a href="{% url 'learning:course_home' c.enrollment.course.slug %}">{{ c.enrollment.course.title }}</a></h3>
+          <div class="progress" aria-hidden="true"><i style="width: {{ c.percent }}%"></i></div>
+          <p class="small muted">{% blocktrans with percent=c.percent trimmed %}{{ percent }} % terminé{% endblocktrans %}</p>
+          {% if c.enrollment.is_completed %}
+            <a class="btn small secondary" href="{% url 'learning:certificate' c.enrollment.course.slug %}">{% trans "Voir le certificat" %}</a>
+          {% elif c.next %}
+            <a class="btn small" href="{{ c.next.get_absolute_url }}">{% blocktrans with title=c.next.title trimmed %}Continuer : {{ title }}{% endblocktrans %}</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="notice">{% trans "Vous n'avez encore aucun cours." %} <a href="{% url 'courses:list' %}">{% trans "Parcourez le catalogue" %}</a>.</div>
+  {% endif %}
+</section>
+
+{% if attempts %}
+<section class="stack" style="margin-top: 32px">
+  <h2>{% trans "Derniers quiz" %}</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Quiz" %}</th><th>{% trans "Cours" %}</th><th class="num">{% trans "Score" %}</th><th>{% trans "Résultat" %}</th></tr></thead>
+    <tbody>
+    {% for a in attempts %}
+      <tr>
+        <td><a href="{% url 'learning:quiz_result' a.enrollment.course.slug a.pk %}">{{ a.quiz.title }}</a></td>
+        <td>{{ a.enrollment.course.title }}</td>
+        <td class="num">{{ a.score }} %</td>
+        <td>{% if a.passed %}<span class="ok">{% trans "Réussi" %}</span>{% else %}<span class="ko">{% trans "À reprendre" %}</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% endif %}
+
+<section class="stack" style="margin-top: 32px">
+  <div class="row between">
+    <h2>{% trans "Suggestions pour vous" %}</h2>
+    <a class="btn secondary small" href="{% url 'ai:recommendations' %}">{% trans "Recommandations par l'IA" %}</a>
+  </div>
+  {% if suggestions %}
+    <div class="grid">
+      {% for course in suggestions %}
+        <a class="card course-card" href="{{ course.get_absolute_url }}">
+          <div class="cover">{{ course.category|default:"Formation" }}</div>
+          <h3>{{ course.title }}</h3>
+          <span class="price{% if course.is_free %} free{% endif %}">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} $ {% endif %}</span>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">{% trans "Aucune suggestion pour le moment." %}</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Messages" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Messages" %}</h1>
+{% if conversations %}
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Avec" %}</th><th>{% trans "Formation" %}</th><th>{% trans "Dernier message" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for c in conversations %}
+    <tr>
+      <td><a href="{% url 'chat:thread' c.pk %}">{{ c.other_user.username }}</a>{% if c.unread %} <span class="badge">{{ c.unread }}</span>{% endif %}</td>
+      <td>{{ c.course.title }}</td>
+      <td class="muted">{{ c.last.body|truncatechars:70|default:"—" }}<br><span class="small">{{ c.last_message_at|date:"j M Y H:i" }}</span></td>
+      <td><a href="{% url 'chat:thread' c.pk %}">{% trans "Ouvrir" %}</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<div class="notice">{% trans "Aucune conversation. Depuis une formation que vous suivez, utilisez « Écrire à mon professeur »." %}</div>
+{% endif %}
+{% endblock %}

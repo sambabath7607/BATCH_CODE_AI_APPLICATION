@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes versements" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <div class="row between"><h1>{% trans "Mes versements" %}</h1><a class="btn secondary small" href="{% url 'courses:instructor_earnings' %}">{% trans "Mes revenus" %}</a></div>
+  <p class="muted">{% blocktrans with hold_days=hold_days trimmed %}Vos revenus sont virés automatiquement sur votre compte bancaire par Stripe, {{ hold_days }} jours après chaque vente (le temps du délai de remboursement). Le compte Stripe est gratuit et c'est Stripe, pas nous, qui vérifie votre identité et vos coordonnées bancaires.{% endblocktrans %}</p>
+  {% if error %}<div class="notice">{{ error }}</div>{% endif %}
+  <div class="card stack">
+    {% if user.stripe_payouts_enabled %}
+      <p class="ok" style="margin:0">{% trans "Compte Stripe actif : vos ventes vous sont virées." %}</p>
+      <form method="post" action="{% url 'marketplace:connect_dashboard' %}">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Ouvrir mon tableau Stripe" %}</button></form>
+    {% elif user.stripe_account_id %}
+      <p style="margin:0">{% trans "Inscription Stripe commencée mais pas terminée." %}</p>
+      <form method="post" action="{% url 'marketplace:connect_start' %}">{% csrf_token %}<input type="hidden" name="country" value="{{ countries.0 }}"><button class="btn" type="submit">{% trans "Terminer l'inscription" %}</button></form>
+    {% elif not configured %}
+      <p style="margin:0">{% trans "Les versements automatiques ne sont pas encore activés sur la plateforme. L'équipe vous paiera par virement manuel." %}</p>
+    {% else %}
+      <form method="post" action="{% url 'marketplace:connect_start' %}" class="stack">{% csrf_token %}
+        <label for="country">{% trans "Pays de votre compte bancaire" %}</label>
+        <select id="country" name="country">{% for c in countries %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select>
+        <p class="small muted" style="margin:0">{% trans "Le pays ne peut plus être changé ensuite." %}</p>
+        <button class="btn" type="submit">{% trans "Configurer mes versements avec Stripe" %}</button>
+      </form>
+    {% endif %}
+  </div>
+  <p class="small muted">{% trans "Sans compte Stripe, vos revenus s'accumulent et l'équipe peut vous les verser à la main." %}</p>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Connexion" %}{% endblock %}
+{% block content %}
+<div class="auth">
+  <aside class="auth-side">
+    <h2>{% trans "Content de vous revoir." %}</h2>
+    <p>{% trans "Reprenez vos cours là où vous les avez laissés, passez vos quiz et demandez de l'aide à l'assistant IA." %}</p>
+    <ul class="checks"><li>{% trans "Progression sauvegardée" %}</li><li>{% trans "Quiz corrigés tout de suite" %}</li><li>{% trans "Certificats vérifiables" %}</li></ul>
+  </aside>
+  <section class="auth-card">
+    <h1>{% trans "Connexion" %}</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn large block" type="submit">{% trans "Se connecter" %}</button>
+    </form>
+    {% if SOCIAL_PROVIDERS %}
+    <div class="stack" style="margin-top:14px">
+      {% for key, label in SOCIAL_PROVIDERS %}<a class="btn secondary block" href="{% url 'accounts:social_start' key %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% blocktrans with label=label trimmed %}Continuer avec {{ label }}{% endblocktrans %}</a>{% endfor %}
+    </div>
+    {% endif %}
+    <p class="muted small">{% trans "Pas encore de compte ?" %} <a href="{% url 'accounts:signup' %}">{% trans "Inscrivez-vous" %}</a> · <a href="{% url 'password_reset' %}">{% trans "Mot de passe oublié" %}</a></p>
+  </section>
+</div>
+{% endblock %}

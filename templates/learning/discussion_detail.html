@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ d.title }}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <a class="small" href="{% url 'learning:discussions' course.slug %}">{% trans "← Toutes les questions" %}</a>
+  <div class="card stack">
+    <h1 style="margin:0">{{ d.title }}</h1>
+    <p class="small muted" style="margin:0">{{ d.user.username }} · {{ d.created_at|date:"j F Y" }}{% if d.lesson %} · {{ d.lesson.title }}{% endif %}</p>
+    <div class="text">{{ d.body|linebreaks }}</div>
+  </div>
+  {% for r in d.replies.all %}
+    <div class="card stack">
+      <p class="small muted" style="margin:0"><strong>{{ r.user.username }}</strong>{% if r.user.pk in teacher_ids %} <span class="tag">{% trans "Professeur" %}</span>{% endif %} · {{ r.created_at|date:"j F Y H:i" }}</p>
+      <div class="text">{{ r.body|linebreaks }}</div>
+    </div>
+  {% endfor %}
+  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Répondre" %}</button></form>
+</div>
+{% endblock %}

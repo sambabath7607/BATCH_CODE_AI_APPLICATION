@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<div class="stack">
+  <div class="row between">
+    <div><h1 style="margin:0">{{ course.title }}</h1><span class="muted">{% if enrollment.teacher %}{% blocktrans with teacher=enrollment.teacher trimmed %}Votre professeur : {{ teacher }}{% endblocktrans %}{% else %}{{ course.instructor }}{% endif %}</span></div>
+    <div class="row">
+      {% if outline.complete or enrollment.is_completed %}<a class="btn warm" href="{% url 'learning:certificate' course.slug %}">{% trans "Mon certificat" %}</a>{% endif %}
+      <a class="btn secondary" href="{% url 'learning:discussions' course.slug %}">{% trans "Questions et réponses" %}</a>
+      <form method="post" action="{% url 'chat:start' course.pk %}" style="display:inline">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Écrire à mon professeur" %}</button></form>
+      {% if outline.next_lesson %}<a class="btn" href="{{ outline.next_lesson.get_absolute_url }}">{% blocktrans with title=outline.next_lesson.title trimmed %}Continuer : {{ title }}{% endblocktrans %}</a>{% endif %}
+    </div>
+  </div>
+
+  <div class="card stack">
+    <div class="row between"><strong>{% trans "Progression" %}</strong><span>{{ outline.percent }} %</span></div>
+    <div class="progress" aria-hidden="true"><i style="width: {{ outline.percent }}%"></i></div>
+    <form method="post" action="{% url 'ai:analyze_progress' course.slug %}" class="row">
+      {% csrf_token %}
+      <button class="btn secondary small" type="submit">{% trans "Analyser mes difficultés (IA)" %}</button>
+      <span class="small muted">{% trans "Disponible après un premier quiz." %}</span>
+    </form>
+  </div>
+
+  {% for block in outline.modules %}
+    <div class="card">
+      <h2>{{ block.module.title }}{% if not block.module.is_required %} <span class="tag">{% trans "facultatif" %}</span>{% endif %}</h2>
+      <ul class="outline">
+        {% for row in block.lessons %}
+          <li class="{% if row.done %}done{% endif %}{% if row.locked_reason %} locked{% endif %}">
+            {% if row.locked_reason %}
+              {{ row.lesson.title }} <span class="small">· {{ row.locked_reason }}</span>
+            {% else %}
+              <a href="{{ row.lesson.get_absolute_url }}">{{ row.lesson.title }}</a>
+              <span class="muted small">· {{ row.lesson.get_kind_display }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% empty %}
+    <div class="notice">{% trans "Ce cours ne contient pas encore de leçons." %}</div>
+  {% endfor %}
+</div>
+{% endblock %}

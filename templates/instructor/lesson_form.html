@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if lesson %}{% trans "Modifier la leçon" %}{% else %}{% trans "Nouvelle leçon" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="row between">
+  <h1>{% if lesson %}{{ lesson.title }}{% else %}{% trans "Nouvelle leçon" %}{% endif %}</h1>
+  <a class="btn secondary small" href="{% url 'courses:course_edit' course.pk %}">{% trans "Retour au cours" %}</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="card" style="max-width: 760px">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">{% trans "Enregistrer" %}</button>
+</form>
+
+{% if lesson and lesson.kind == "video" and lesson.video_file and transcribe_enabled %}
+<div class="card stack" style="max-width:760px;margin-top:16px">
+  <h2>{% trans "Sous-titres automatiques" %}</h2>
+  <p class="muted small" style="margin:0">{% trans "Une transcription de la vidéo est créée dans la langue des sous-titres ci-dessus et devient les sous-titres de la leçon (elle remplace les sous-titres actuels). Relisez-les : une machine se trompe sur les noms et les termes techniques." %}
+    {% if lesson.transcript_status == "processing" %}<strong>{% trans "Transcription en cours…" %}</strong>{% elif lesson.transcript_status == "failed" %}<strong>{% trans "La dernière tentative a échoué." %}</strong>{% elif lesson.transcript_status == "ready" %}<strong>{% trans "Sous-titres générés." %}</strong>{% endif %}</p>
+  <form method="post" action="{% url 'courses:lesson_auto_captions' lesson.pk %}">{% csrf_token %}<button class="btn secondary" type="submit"{% if lesson.transcript_status == "processing" %} disabled{% endif %}>{% trans "Générer les sous-titres" %}</button></form>
+</div>
+{% endif %}
+
+{% if lesson and lesson.kind == "video" and mux_enabled %}
+<div class="card stack" style="max-width:760px;margin-top:16px">
+  <h2>{% trans "Envoyer la vidéo à Mux" %}</h2>
+  <p class="muted small" style="margin:0">{% trans "Pour les longues vidéos : lecture fluide quelle que soit la connexion, liens de lecture signés. Statut :" %}
+    <strong id="mux-status">{{ lesson.mux_status|default:"aucune vidéo envoyée" }}</strong></p>
+  <label class="check"><input type="checkbox" id="mux-auto-captions"> {% trans "Générer les sous-titres automatiquement (dans la langue des sous-titres ci-dessus)" %}</label>
+  <input type="file" id="mux-file" accept="video/*">
+  <button class="btn secondary" type="button" id="mux-send">{% trans "Envoyer" %}</button>
+  <progress id="mux-progress" max="100" value="0" hidden></progress>
+</div>
+<script>
+  (function () {
+    var send = document.getElementById("mux-send");
+    send.addEventListener("click", function () {
+      var file = document.getElementById("mux-file").files[0];
+      if (!file) return;
+      var status = document.getElementById("mux-status");
+      var bar = document.getElementById("mux-progress");
+      var csrf = document.querySelector("[name=csrfmiddlewaretoken]").value;
+      status.textContent = "{% trans "préparation…" %}";
+      fetch("{% url 'courses:lesson_mux_upload' lesson.pk %}", {method: "POST", headers: {"X-CSRFToken": csrf, "Content-Type": "application/x-www-form-urlencoded"}, body: document.getElementById("mux-auto-captions").checked ? "auto_captions=1" : ""})
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.detail); return d; }); })
+        .then(function (d) {
+          var xhr = new XMLHttpRequest();
+          xhr.open("PUT", d.url);
+          bar.hidden = false;
+          xhr.upload.onprogress = function (e) { if (e.lengthComputable) bar.value = Math.round(100 * e.loaded / e.total); };
+          xhr.onload = function () { status.textContent = xhr.status < 300 ? "{% trans "traitement en cours (quelques minutes)" %}" : "{% trans "échec de l'envoi" %}"; };
+          xhr.onerror = function () { status.textContent = "{% trans "échec de l'envoi" %}"; };
+          xhr.send(file);
+        })
+        .catch(function (e) { status.textContent = e.message; });
+    });
+  })();
+</script>
+{% endif %}
+
+<script>
+  // N'affiche que les champs utiles pour le type de leçon choisi.
+  (function () {
+    var kind = document.getElementById("id_kind");
+    if (!kind) return;
+    var fields = {
+      content: ["text", "video", "pdf", "code", "devoir"],
+      code_language: ["code"], starter_code: ["code"], expected_output: ["code"], code_context: ["code"],
+      video_url: ["video"], video_file: ["video"], captions_file: ["video"], captions_lang: ["video"], pdf_file: ["pdf"],
+    };
+    function update() {
+      Object.keys(fields).forEach(function (name) {
+        var input = document.getElementById("id_" + name);
+        if (!input) return;
+        var row = input.closest("p") || input.parentElement;
+        row.hidden = fields[name].indexOf(kind.value) === -1;
+      });
+      // le contexte ne sert qu'au CSS et au SQL, le résultat attendu pas à HTML/CSS
+      var lang = document.getElementById("id_code_language");
+      if (kind.value === "code" && lang) {
+        var ctx = document.getElementById("id_code_context");
+        var exp = document.getElementById("id_expected_output");
+        if (ctx) (ctx.closest("p") || ctx.parentElement).hidden = ["css", "sql"].indexOf(lang.value) === -1;
+        if (exp) (exp.closest("p") || exp.parentElement).hidden = ["html", "css"].indexOf(lang.value) !== -1;
+      }
+    }
+    kind.addEventListener("change", update);
+    var langField = document.getElementById("id_code_language");
+    if (langField) langField.addEventListener("change", update);
+    update();
+  })();
+</script>
+
+{% if lesson %}
+  {% if lesson.kind == "text" %}
+    <form method="post" action="{% url 'ai:generate_lesson' lesson.pk %}" class="card stack" style="max-width: 760px; margin-top: 24px">
+      {% csrf_token %}
+      <h3>{% trans "Brouillon avec l'IA" %}</h3>
+      <p class="small muted">{% trans "Claude rédige un premier jet à partir du titre de la leçon. Relisez-le toujours avant de publier." %}</p>
+      <div class="field"><label for="notes">{% trans "Notes ou plan (facultatif)" %}</label><textarea id="notes" name="notes" rows="3" maxlength="1500"></textarea></div>
+      <label style="font-weight:400"><input type="checkbox" name="replace" value="1">{% trans "Remplacer le contenu existant" %}</label>
+      <div><button class="btn secondary" type="submit">{% trans "Générer le contenu" %}</button></div>
+    </form>
+  {% endif %}
+
+  <section class="card stack" style="max-width: 760px; margin-top: 24px">
+    <h3>{% trans "Ressources téléchargeables" %}</h3>
+    <ul>
+      {% for r in lesson.resources.all %}
+        <li class="row between">
+          <span>{{ r.title }}</span>
+          <form class="inline" method="post">{% csrf_token %}<input type="hidden" name="action" value="delete_resource"><input type="hidden" name="resource_id" value="{{ r.pk }}"><button class="btn danger small" type="submit">{% trans "Retirer" %}</button></form>
+        </li>
+      {% empty %}<li class="muted">{% trans "Aucune ressource." %}</li>{% endfor %}
+    </ul>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_resource">
+      {{ resource_form.as_p }}
+      <button class="btn secondary" type="submit">{% trans "Ajouter la ressource" %}</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Revenus" %}{% if payouts %}
+<h2 style="margin-top:32px">{% trans "Versements reçus" %}</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Référence" %}</th><th class="num">{% trans "Montant" %}</th></tr></thead>
+  <tbody>{% for p in payouts %}<tr><td>{{ p.paid_at|date:"j M Y" }}</td><td>{{ p.reference|default:"—" }}</td><td class="num">{{ p.amount|floatformat:2 }} $</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}
+{% block content %}
+<div class="row between"><h1>{% trans "Revenus" %}</h1><a class="btn secondary small" href="{% url 'courses:instructor_dashboard' %}">{% trans "Retour" %}</a></div>
+<div class="stats">
+  <div class="stat"><b>{{ totals.net|floatformat:2 }} $</b><span>{% trans "revenus (ma part)" %}</span></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ paid_out|floatformat:2 }} $</b><span>{% trans "déjà versé" %}</span></div>
+  <div class="stat"><b>{{ balance|floatformat:2 }} $</b><span>{% trans "solde à recevoir" %}</span></div>
+</div>
+<p class="small muted"><a href="{% url 'marketplace:payouts' %}">{% trans "Configurer mes versements automatiques (Stripe)" %}</a>{% trans ". Sinon, les versements sont faits par l'équipe et consignés ici. Les ventes remboursées sont retirées de vos revenus." %}</p>
+
+<h2>{% trans "Par cours" %}</h2>
+<p class="small muted">{% trans "Sur chaque inscription, 80 % du prix revient au professeur choisi par l'étudiant ; 20 % reviennent à la plateforme." %}</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Cours" %}</th><th class="num">{% trans "Ventes" %}</th><th class="num">{% trans "Mes leçons" %}</th><th class="num">{% trans "Ma part" %}</th></tr></thead>
+  <tbody>
+  {% for row in per_course %}
+    <tr><td>{{ row.item__course__title }}</td><td class="num">{{ row.sales }}</td><td class="num">{{ row.lessons }}</td><td class="num">{{ row.net|floatformat:2 }} $</td></tr>
+  {% empty %}
+    <tr><td colspan="4" class="muted">{% trans "Aucune vente pour le moment." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+
+{% if history %}
+<h2 style="margin-top:32px">{% trans "Dernières ventes" %}</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Cours" %}</th><th>{% trans "Étudiant" %}</th><th class="num">{% trans "Ma part" %}</th></tr></thead>
+  <tbody>
+  {% for s in history %}
+    <tr><td>{{ s.item.order.paid_at|date:"j M Y H:i" }}</td><td>{{ s.item.course.title }}</td><td>{{ s.item.order.user.username }}</td><td class="num">{{ s.amount|floatformat:2 }} $</td></tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+
+{% if payouts %}
+<h2 style="margin-top:32px">{% trans "Versements reçus" %}</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Référence" %}</th><th class="num">{% trans "Montant" %}</th></tr></thead>
+  <tbody>{% for p in payouts %}<tr><td>{{ p.paid_at|date:"j M Y" }}</td><td>{{ p.reference|default:"—" }}</td><td class="num">{{ p.amount|floatformat:2 }} $</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

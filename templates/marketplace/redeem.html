@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Activer" %} {% if kind == "gift" %}{% trans "un cadeau" %}{% else %}{% trans "une place" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="narrow">
+{% if error %}
+  <h1>{% trans "Lien introuvable" %}</h1><div class="notice">{{ error }}</div>
+{% else %}
+  <h1>{% if kind == "gift" %}{% trans "Un cadeau vous attend" %}{% else %}{% trans "Votre place est réservée" %}{% endif %}</h1>
+  <p><strong>{{ giver.get_full_name|default:giver.username }}</strong>{% if team %} ({{ team }}){% endif %} {% trans "vous offre la formation" %} <strong>{{ course.title }}</strong>{% blocktrans with teacher=teacher trimmed %}, avec {{ teacher }} comme professeur.{% endblocktrans %}</p>
+  {% if message %}<blockquote>{{ message }}</blockquote>{% endif %}
+  {% if kind == "seat" %}<p class="small muted">{% trans "En activant cette place, votre progression dans cette formation (avancement, dernière activité) est visible par le responsable de l'équipe. Vos réponses, devoirs et messages restent privés." %}</p>{% endif %}
+  {% if state == "open" %}
+    <form method="post">{% csrf_token %}<button class="btn warm large" type="submit">{% trans "Activer la formation" %}</button></form>
+  {% elif state == "used" %}
+    <div class="notice">{% trans "Cette invitation a déjà été utilisée." %}</div>
+  {% else %}
+    <div class="notice">{% trans "Cette invitation n'est plus valide." %}</div>
+  {% endif %}
+{% endif %}
+</div>
+{% endblock %}

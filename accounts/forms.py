@@ -1,0 +1,70 @@
+from django.utils.translation import gettext, gettext_lazy
+from django import forms
+from django.contrib.auth.forms import UserCreationForm
+
+from .models import User
+
+
+class SignUpForm(UserCreationForm):
+    """Inscription publique : on ne peut devenir qu'étudiant ou professeur."""
+
+    ROLE_CHOICES = [
+        (User.Role.STUDENT, "Je veux apprendre"),
+        (User.Role.INSTRUCTOR, "Je veux enseigner"),
+    ]
+
+    role = forms.ChoiceField(choices=ROLE_CHOICES, label="Je suis")
+
+    class Meta:
+        model = User
+        fields = ("username", "first_name", "last_name", "email", "role")
+
+    def clean_email(self):
+        email = self.cleaned_data["email"].strip().lower()
+        if User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError(gettext("Un compte existe déjà avec ce courriel."))
+        return email
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.email = self.cleaned_data["email"]
+        user.role = self.cleaned_data["role"]
+        if commit:
+            user.save()
+        return user
+
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ("first_name", "last_name", "bio", "show_on_leaderboard")
+
+
+from django.contrib.auth.forms import AuthenticationForm  # noqa: E402
+
+from . import security  # noqa: E402
+
+
+class ThrottledAuthenticationForm(AuthenticationForm):
+    """Connexion avec blocage temporaire après trop d'échecs (par compte et par adresse IP)."""
+
+    def clean(self):
+        username = self.data.get("username", "")
+        ip = security.client_ip(self.request)
+        if security.is_locked(username, ip):
+            raise forms.ValidationError(
+                gettext("Trop de tentatives. Réessayez dans %(lock_minutes)s minutes.") % {"lock_minutes": security.LOCK_MINUTES}, code="locked"
+            )
+        try:
+            return super().clean()
+        except forms.ValidationError:
+            security.record_failure(username, ip)
+            raise
+
+
+class TotpCodeForm(forms.Form):
+    code = forms.CharField(label=gettext_lazy("Code à 6 chiffres"), max_length=10, widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "one-time-code"}))
+
+
+class PasswordConfirmForm(forms.Form):
+    password = forms.CharField(label=gettext_lazy("Mot de passe"), widget=forms.PasswordInput)

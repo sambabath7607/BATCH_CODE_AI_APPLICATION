@@ -1,0 +1,13 @@
+{% load i18n %}<a class="card course-card" href="{{ course.get_absolute_url }}">
+  <div class="cover">{{ course.category|default:"Formation" }}</div>
+  <h3>{{ course.title }}</h3>
+  <p class="small muted" style="margin:0">{{ course.subtitle }}</p>
+  <p class="meta"><span>{{ course.instructor }}</span><span class="tag">{{ course.get_level_display }}</span></p>
+  <div class="row between">
+    <span class="price{% if course.is_free %} free{% endif %}">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} ${% endif %}</span>
+    <span class="small">
+      {% if course.avg_rating %}<span class="stars" aria-hidden="true">★</span> {{ course.avg_rating|floatformat:1 }}{% endif %}
+      <span class="muted">{% if course.avg_rating %}— {% endif %}{% blocktrans with n_students=course.n_students n_students2=course.n_students|pluralize trimmed %}{{ n_students }} étudiant{{ n_students2 }}{% endblocktrans %}</span>
+    </span>
+  </div>
+</a>

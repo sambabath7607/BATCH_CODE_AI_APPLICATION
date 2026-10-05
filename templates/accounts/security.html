@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sécurité du compte" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <h1>{% trans "Sécurité du compte" %}</h1>
+  <div class="card stack">
+    <h2>{% trans "Double authentification" %}</h2>
+    {% if user.totp_enabled %}
+      <p class="ok" style="margin:0">{% trans "Activée." %}</p>
+      <p class="muted small" style="margin:0">{% trans "Pour la désactiver, entrez votre mot de passe et un code actuel." %}</p>
+      <form method="post" class="stack">{% csrf_token %}{{ form.as_p }}
+        <p><label for="code">{% trans "Code à 6 chiffres" %}</label><input id="code" name="code" inputmode="numeric" maxlength="10" required></p>
+        <button class="btn secondary" type="submit">{% trans "Désactiver" %}</button></form>
+    {% else %}
+      <p class="muted" style="margin:0">{% trans "Ajoutez une deuxième étape à la connexion avec une application d'authentification (Google Authenticator, Authy, 1Password…)." %}</p>
+      <a class="btn" href="{% url 'accounts:two_factor_setup' %}">{% trans "Activer" %}</a>
+    {% endif %}
+  </div>
+  {% if SOCIAL_PROVIDERS %}
+  <div class="card stack">
+    <h2>{% trans "Connexion avec Google ou GitHub" %}</h2>
+    {% for key, label in SOCIAL_PROVIDERS %}
+      <div class="row between"><span>{{ label }}{% if key in linked %} <span class="ok">{% trans "lié" %}</span>{% endif %}</span>
+      {% if key in linked %}<form method="post" action="{% url 'accounts:social_unlink' key %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% trans "Délier" %}</button></form>
+      {% else %}<a class="btn secondary small" href="{% url 'accounts:social_start' key %}">{% trans "Lier" %}</a>{% endif %}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <div class="card stack">
+    <h2>{% trans "Courriel" %}</h2>
+    {% if user.email_verified %}<p class="ok" style="margin:0">{% blocktrans with email=user.email trimmed %}{{ email }} est confirmé.{% endblocktrans %}</p>
+    {% else %}<p style="margin:0">{% blocktrans with email=user.email trimmed %}{{ email }} n'est pas encore confirmé.{% endblocktrans %}</p>
+      <form method="post" action="{% url 'accounts:resend_verification' %}">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Renvoyer le lien" %}</button></form>{% endif %}
+  </div>
+</div>
+{% endblock %}

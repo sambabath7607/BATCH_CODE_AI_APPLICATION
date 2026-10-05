@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Ressources" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>{% trans "Ressources" %}</h1>
+  <p>{% trans "Découvrez gratuitement des leçons en aperçu avant de vous inscrire. Les cours achetés donnent aussi accès à leurs PDF et fichiers à télécharger." %}</p>
+</div>
+
+<div class="stack" style="margin-top:20px">
+  {% for lesson in previews %}
+    <a class="card row between" href="{{ lesson.get_absolute_url }}" style="text-decoration:none;color:inherit">
+      <span><strong>{{ lesson.title }}</strong><br><span class="small muted">{{ lesson.module.course.title }} · {{ lesson.get_kind_display }}</span></span>
+      <span class="tag">{% trans "aperçu gratuit" %}</span>
+    </a>
+  {% empty %}
+    <div class="notice">{% trans "Aucune leçon en aperçu pour le moment." %} <a href="{% url 'courses:list' %}">{% trans "Parcourez les formations" %}</a>.</div>
+  {% endfor %}
+</div>
+{% endblock %}

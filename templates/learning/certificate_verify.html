@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Vérification de certificat" %}{% endblock %}
+{% block content %}
+<div class="card narrow stack">
+  <h1>{% trans "Certificat authentique" %}</h1>
+  <p>
+    <strong>{{ enrollment.user.get_full_name|default:enrollment.user.username }}</strong> {% trans "a terminé le cours" %}
+    <strong>{{ enrollment.course.title }}</strong> {% blocktrans with completed_at=enrollment.completed_at|date:"j F Y" trimmed %}le {{ completed_at }}.{% endblocktrans %}
+  </p>
+  <p class="small muted">{% blocktrans with certificate_code=enrollment.certificate_code trimmed %}Code : {{ certificate_code }}{% endblocktrans %}</p>
+</div>
+{% endblock %}

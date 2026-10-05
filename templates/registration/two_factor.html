@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Vérification en deux étapes" %}{% endblock %}
+{% block content %}
+<div class="narrow stack">
+  <h1>{% trans "Vérification en deux étapes" %}</h1>
+  <p class="muted">{% trans "Ouvrez votre application d'authentification et entrez le code à 6 chiffres." %}</p>
+  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn large block" type="submit">{% trans "Continuer" %}</button></form>
+  <p class="small muted"><a href="{% url 'login' %}">{% trans "Revenir à la connexion" %}</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Classement" %}{% endblock %}
+{% block meta_description %}{% trans "Les apprenants les plus actifs de Batch Code IA." %}{% endblock %}
+{% block content %}
+<h1>{% trans "Classement" %}</h1>
+<p class="muted">{% trans "10 points par leçon terminée, 100 points par cours terminé. Seuls les apprenants qui l'ont choisi apparaissent ici." %}
+  {% if user.is_authenticated %}<a href="{% url 'accounts:profile' %}">{% trans "Changer mon choix dans mon profil" %}</a>.{% endif %}</p>
+{% if rows %}
+<div class="table-wrap"><table>
+  <thead><tr><th>#</th><th>{% trans "Apprenant" %}</th><th class="num">{% trans "Leçons" %}</th><th class="num">{% trans "Cours" %}</th><th class="num">{% trans "Série" %}</th><th class="num">{% trans "Points" %}</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td>{{ forloop.counter }}</td><td>{{ r.user.username }}</td><td class="num">{{ r.lessons }}</td><td class="num">{{ r.courses }}</td><td class="num">{{ r.streak }} j</td><td class="num"><strong>{{ r.points }}</strong></td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+  <div class="notice">{% trans "Personne n'est encore au classement." %}</div>
+{% endif %}
+{% endblock %}

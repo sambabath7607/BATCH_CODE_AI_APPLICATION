@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes achats" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Historique des achats" %}</h1>
+{% if orders %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Commande" %}</th><th>{% trans "Date" %}</th><th>{% trans "Cours" %}</th><th class="num">{% trans "Total" %}</th><th>{% trans "Statut" %}</th><th></th></tr></thead>
+    <tbody>
+    {% for order in orders %}
+      <tr>
+        <td>{{ order.number }}{% if order.kind != "purchase" %}<br><span class="small muted">{{ order.get_kind_display }}</span>{% endif %}</td>
+        <td>{{ order.created_at|date:"j M Y" }}</td>
+        <td>{% for item in order.items.all %}{{ item.course.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+        <td class="num">{{ order.total|floatformat:2 }} $</td>
+        <td>{{ order.get_status_display }}{% if order.plan %}<br><span class="small muted">{% blocktrans with paid_count=order.plan.paid_count total_count=order.plan.total_count trimmed %}Mensualités : {{ paid_count }} / {{ total_count }}{% endblocktrans %}{% if order.plan.status == "defaulted" %} {% trans "· interrompu" %}{% endif %}</span>{% endif %}</td>
+        <td>
+          {% if order.status == "paid" or order.status == "refunded" %}<a href="{% url 'marketplace:invoice' order.pk %}">{% trans "Facture" %}</a>{% endif %}
+          {% if order.status == "paid" and order.kind == "gift" %}<br><a href="{% url 'marketplace:gift_detail' order.pk %}">{% trans "Voir le cadeau" %}</a>{% endif %}
+          {% if order.status == "paid" and order.kind == "license" %}<br><a href="{% url 'marketplace:license_manage' order.license.pk %}">{% trans "Gérer les places" %}</a>{% endif %}
+          {% if order.pending_refund %}<br><span class="small muted">{% trans "Remboursement en examen" %}</span>{% endif %}
+          {% if order.can_refund %}
+          <details class="small"><summary>{% trans "Demander un remboursement" %}</summary>
+            <form method="post" action="{% url 'marketplace:refund_request' order.pk %}" class="stack">{% csrf_token %}
+              <p class="muted" style="margin:4px 0">{% if order.refund_auto %}{% trans "Vous remplissez les conditions : le remboursement est immédiat." %}{% else %}{% blocktrans with window=window trimmed %}Hors conditions automatiques ({{ window }} jours, peu de progression) : un administrateur examinera la demande.{% endblocktrans %}{% endif %}</p>
+              <textarea name="reason" rows="2" maxlength="2000" placeholder="Motif (facultatif)"></textarea>
+              <button class="btn secondary small" type="submit">{% trans "Envoyer" %}</button>
+            </form>
+          </details>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+{% else %}
+  <div class="notice">{% trans "Aucun achat pour le moment." %}</div>
+{% endif %}
+{% endblock %}

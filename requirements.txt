@@ -1,0 +1,8 @@
+Django>=5.2,<6
+djangorestframework>=3.15
+stripe>=11
+anthropic>=0.40
+whitenoise>=6.6
+gunicorn>=22
+reportlab>=4
+requests>=2.31

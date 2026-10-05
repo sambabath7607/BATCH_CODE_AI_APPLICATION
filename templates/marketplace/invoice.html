@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with number=order.number trimmed %}Facture {{ number }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="card stack" style="max-width: 720px; margin: 0 auto">
+  <div class="row between">
+    <h1 style="margin:0">{% blocktrans with number=order.number trimmed %}Facture {{ number }}{% endblocktrans %}</h1>
+    <button class="btn secondary small no-print" onclick="window.print()">{% trans "Imprimer" %}</button>
+  </div>
+  <p class="muted">
+    {% trans "Date :" %} {% if order.paid_at %}{{ order.paid_at|date:"j F Y" }}{% else %}{{ order.created_at|date:"j F Y" }}{% endif %}<br>
+    {% blocktrans with get_full_name=order.user.get_full_name|default:order.user.username email=order.user.email trimmed %}Client : {{ get_full_name }} ({{ email }}){% endblocktrans %}<br>
+    {% blocktrans with get_status_display=order.get_status_display trimmed %}Statut : {{ get_status_display }}{% endblocktrans %}
+  </p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>{% trans "Cours" %}</th><th class="num">{% trans "Prix" %}</th></tr></thead>
+    <tbody>
+      {% for item in order.items.all %}<tr><td>{{ item.course.title }}</td><td class="num">{{ item.list_price|default:item.price|floatformat:2 }} $</td></tr>{% endfor %}
+      {% if order.discount %}<tr><td>{% trans "Rabais" %}{% if order.coupon %} {% blocktrans with code=order.coupon.code trimmed %}(code {{ code }}){% endblocktrans %}{% elif order.path %} {% blocktrans with title=order.path.title trimmed %}(parcours {{ title }}){% endblocktrans %}{% endif %}</td><td class="num">−{{ order.discount|floatformat:2 }} $</td></tr>{% endif %}
+      {% for label, amount in order.tax_detail.items %}<tr><td>{{ label }}</td><td class="num">{{ amount }} $</td></tr>{% endfor %}
+      <tr><th>{% blocktrans with currency=order.currency|upper trimmed %}Total ({{ currency }}){% endblocktrans %}</th><th class="num">{{ order.total|floatformat:2 }} $</th></tr>
+    </tbody>
+  </table></div>
+  {% if order.tax_detail and tax_numbers %}<p class="small muted">{{ COMPANY_NAME }} — {{ tax_numbers }}</p>{% endif %}
+  <p class="small muted">{% trans "Paiement traité par Stripe. Conservez cette facture pour vos dossiers." %}</p>
+</div>
+{% endblock %}

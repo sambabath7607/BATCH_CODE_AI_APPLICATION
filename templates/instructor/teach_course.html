@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% blocktrans with title=course.title trimmed %}Enseigner · {{ title }}{% endblocktrans %}{% endblock %}
+{% block content %}
+<div class="row between"><h1>{{ course.title }}</h1><a class="btn secondary small" href="{% url 'courses:instructor_dashboard' %}">{% trans "Retour" %}</a></div>
+<p class="muted">{% blocktrans with student_count=student_count trimmed %}Vous êtes professeur de cette formation. Les étudiants qui vous ont choisi ({{ student_count }}) sont les vôtres : vous suivez leur progression, corrigez leurs devoirs et répondez à leurs questions. Vous touchez 80 % du prix de chacune de leurs inscriptions.{% endblocktrans %}</p>
+<div class="row">
+  <a class="btn" href="{% url 'courses:course_students' course.pk %}">{% trans "Mes étudiants et leurs résultats" %}</a>
+  <a class="btn secondary" href="{% url 'courses:course_assignments' course.pk %}">{% trans "Devoirs à corriger" %}</a>
+  <a class="btn secondary" href="{% url 'learning:discussions' course.slug %}">{% trans "Questions et réponses" %}</a>
+</div>
+{% endblock %}
