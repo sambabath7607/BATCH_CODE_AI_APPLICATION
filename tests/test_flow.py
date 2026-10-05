@@ -43,12 +43,23 @@ class Base(TestCase):
 
 
 class AccountsTests(TestCase):
+    @override_settings(TEACHER_SIGNUP_ENABLED=True)
     def test_signup_cannot_grant_admin(self):
         data = {"username": "pirate", "email": "p@example.com", "password1": "Zx9-secret-pass", "password2": "Zx9-secret-pass", "role": "admin"}
         response = self.client.post(reverse("accounts:signup"), data)
         self.assertEqual(response.status_code, 200)  # formulaire invalide : rôle refusé
         self.assertFalse(User.objects.filter(username="pirate").exists())
 
+    def test_signup_is_student_only_by_default(self):
+        # inscription professeur désactivée : le choix du rôle est absent et un rôle forcé est ignoré
+        self.assertNotContains(self.client.get(reverse("accounts:signup")), "Je veux enseigner")
+        for role in ("instructor", "admin"):
+            data = {"username": f"u_{role}", "email": f"{role}@example.com", "password1": "Zx9-secret-pass", "password2": "Zx9-secret-pass", "role": role}
+            self.assertEqual(self.client.post(reverse("accounts:signup"), data).status_code, 302)
+            self.client.logout()
+            self.assertEqual(User.objects.get(username=f"u_{role}").role, "student")
+
+    @override_settings(TEACHER_SIGNUP_ENABLED=True)
     def test_signup_student_and_instructor(self):
         for role in ("student", "instructor"):
             data = {"username": f"u_{role}", "email": f"{role}@example.com", "password1": "Zx9-secret-pass", "password2": "Zx9-secret-pass", "role": role}

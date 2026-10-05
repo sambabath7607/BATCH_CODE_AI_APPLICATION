@@ -1,4 +1,5 @@
 import json
+import os
 import tempfile
 import zipfile
 from pathlib import Path
@@ -201,7 +202,7 @@ class BackupTests(TestCase):
             (Path(media) / "lessons").mkdir()
             (Path(media) / "lessons" / "a.pdf").write_bytes(b"%PDF-1")
             with override_settings(MEDIA_ROOT=media):
-                call_command("backup_site", dir=dest, stdout=open("/dev/null", "w"))
+                call_command("backup_site", dir=dest, stdout=open(os.devnull, "w"))
             zips = list(Path(dest).glob("sauvegarde-*.zip"))
             self.assertEqual(len(zips), 1)
             with zipfile.ZipFile(zips[0]) as z:

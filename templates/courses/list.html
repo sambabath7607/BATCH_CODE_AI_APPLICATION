@@ -4,7 +4,7 @@
 {% block content %}
 <section class="hero">
   <h1>{% trans "Apprenez à votre rythme" %}</h1>
-  <p>{% trans "Des formations créées par des professeurs, avec quiz, suivi de progression et accompagnement par l'IA." %}</p>
+  <p>{% if TEACHER_SIGNUP_ENABLED %}{% trans "Des formations créées par des professeurs, avec quiz, suivi de progression et accompagnement par l'IA." %}{% else %}{% trans "Des formations en programmation et en IA, avec quiz, suivi de progression et accompagnement par l'IA." %}{% endif %}</p>
 </section>
 
 <form class="filters" method="get" role="search">

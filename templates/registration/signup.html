@@ -5,8 +5,13 @@
 <div class="auth">
   <aside class="auth-side">
     <h2>{% trans "Rejoignez Batch Code IA." %}</h2>
+    {% if TEACHER_SIGNUP_ENABLED %}
     <p>{% trans "Un compte gratuit pour suivre des formations en programmation et en IA, ou pour publier vos propres cours." %}</p>
     <ul class="checks"><li>{% trans "Cours en texte, vidéo et PDF" %}</li><li>{% trans "Assistant IA dans chaque leçon" %}</li><li>{% trans "Espace professeur pour vendre vos cours" %}</li></ul>
+    {% else %}
+    <p>{% trans "Un compte gratuit pour suivre les formations en programmation et en IA." %}</p>
+    <ul class="checks"><li>{% trans "Cours en texte, vidéo et PDF" %}</li><li>{% trans "Assistant IA dans chaque leçon" %}</li><li>{% trans "Certificats vérifiables" %}</li></ul>
+    {% endif %}
   </aside>
   <section class="auth-card">
     <h1>{% trans "Créer un compte" %}</h1>

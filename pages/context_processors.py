@@ -12,4 +12,5 @@ def site(request):
         "LEGAL_REVIEWED": settings.LEGAL_REVIEWED,
         "REQUIRE_VERIFIED_EMAIL": settings.REQUIRE_VERIFIED_EMAIL,
         "SOCIAL_PROVIDERS": enabled_providers(),
+        "TEACHER_SIGNUP_ENABLED": settings.TEACHER_SIGNUP_ENABLED,
     }

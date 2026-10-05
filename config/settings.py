@@ -7,13 +7,14 @@ Les secrets et clés d'API se lisent dans les variables d'environnement
 from decimal import Decimal
 import os
 from pathlib import Path
-from dotenv import load_dotenv   # ← AJOUTER ICI
-
-load_dotenv()                    # ← AJOUTER ICI
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+# Le fichier .env est lu au démarrage, mais pas pendant les tests (DJANGO_TESTING=1) :
+# les tests n'utilisent ainsi jamais les vraies clés (Stripe, Claude…).
+if not os.environ.get("DJANGO_TESTING"):
+    load_dotenv(BASE_DIR / ".env")
 
 
 def env(name, default=""):
@@ -132,6 +133,8 @@ CURRENCY = env("CURRENCY", "cad")
 REQUIRE_VERIFIED_EMAIL = env("REQUIRE_VERIFIED_EMAIL", "0" if DEBUG else "1") == "1"
 # 1 = un professeur ne publie un nouveau cours qu'après validation par un administrateur.
 COURSE_REVIEW_REQUIRED = env("COURSE_REVIEW_REQUIRED", "0") == "1"
+# 1 = les visiteurs peuvent s'inscrire comme professeur. 0 (défaut) = inscription étudiant seulement.
+TEACHER_SIGNUP_ENABLED = env("TEACHER_SIGNUP_ENABLED", "0") == "1"
 # Taxes : "TPS:5,TVQ:9.975". Vide = aucune taxe. Les numéros d'inscription s'affichent sur la facture.
 TAX_RATES = [
     (name.strip(), Decimal(rate))

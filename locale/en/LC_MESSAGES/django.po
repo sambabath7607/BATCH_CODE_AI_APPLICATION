@@ -3741,3 +3741,93 @@ msgstr "On each enrolment, 80%% of the price goes to the teacher the student cho
 
 msgid "Seuil de réussite (%%)"
 msgstr "Pass mark (%%)"
+
+msgid "Image de la formation (affichée dans les cartes)"
+msgstr "Course image (shown on the cards)"
+
+msgid "JPG, PNG ou WebP, 5 Mo maximum. Format paysage conseillé (ex. 1200 × 675)."
+msgstr "JPG, PNG or WebP, 5 MB maximum. Landscape format recommended (e.g. 1200 × 675)."
+
+msgid "Formats acceptés : JPG, PNG ou WebP."
+msgstr "Accepted formats: JPG, PNG or WebP."
+
+msgid "L'image dépasse 5 Mo."
+msgstr "The image is larger than 5 MB."
+
+msgid "Image de la formation"
+msgstr "Course image"
+
+msgid "Image actuelle de la formation"
+msgstr "Current course image"
+
+msgid "Passer au mode clair"
+msgstr "Switch to light mode"
+
+msgid "Passer au mode sombre"
+msgstr "Switch to dark mode"
+
+msgid "Cours et professeurs"
+msgstr "Courses and teachers"
+
+msgid "cours sur la plateforme"
+msgstr "courses on the platform"
+
+msgid "professeurs inscrits"
+msgstr "registered teachers"
+
+msgid "professeurs en ligne (actifs depuis moins de %(m)s min)"
+msgstr "teachers online (active in the last %(m)s min)"
+
+msgid "Publiés"
+msgstr "Published"
+
+msgid "En ligne"
+msgstr "Online"
+
+msgid "maintenant"
+msgstr "now"
+
+msgid "il y a %(since)s"
+msgstr "%(since)s ago"
+
+msgid "connexion il y a %(since)s"
+msgstr "signed in %(since)s ago"
+
+msgid "jamais connecté"
+msgstr "never signed in"
+
+msgid "Aucun professeur inscrit."
+msgstr "No registered teachers."
+
+msgid "Tous les cours"
+msgstr "All courses"
+
+msgid "Titre ou professeur"
+msgstr "Title or teacher"
+
+msgid "Tous les statuts"
+msgstr "All statuses"
+
+msgid "Non publiés"
+msgstr "Unpublished"
+
+msgid "Créé le"
+msgstr "Created on"
+
+msgid "modifier"
+msgstr "edit"
+
+msgid "Aucun cours ne correspond."
+msgstr "No courses match."
+
+msgid "Un compte gratuit pour suivre les formations en programmation et en IA."
+msgstr "A free account to take the programming and AI courses."
+
+msgid "Créez votre compte en une minute."
+msgstr "Create your account in a minute."
+
+msgid "Des formations en programmation et en IA, avec quiz, suivi de progression et accompagnement par l'IA."
+msgstr "Programming and AI courses, with quizzes, progress tracking, and AI support."
+
+msgid "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité."
+msgstr "A small catalog to discover programming at your own pace. Full courses (Python, Django…) are bought individually."
