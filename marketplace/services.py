@@ -119,7 +119,7 @@ def create_order(user, courses, coupon=None, path=None, teachers=None, installme
     chosen = {}
     for course in buyable:
         # la formation payante exige un professeur ; une formation gratuite n'en exige pas (choix facultatif)
-        if course.is_free and course.pk not in teachers:
+        if course.is_free and not teachers.get(course.pk):  # le formulaire envoie toujours le champ, parfois vide
             chosen[course.pk] = None
         else:
             chosen[course.pk] = resolve_teacher(course, teachers.get(course.pk))
