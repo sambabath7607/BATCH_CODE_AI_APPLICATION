@@ -3804,3 +3804,15 @@ msgstr "Certificate earned"
 
 msgid "Vérifiable en ligne"
 msgstr "Verifiable online"
+
+msgid "Un compte gratuit pour suivre les formations en programmation et en IA."
+msgstr "A free account to take the programming and AI courses."
+
+msgid "Créez votre compte en une minute."
+msgstr "Create your account in a minute."
+
+msgid "Des formations en programmation et en IA, avec quiz, suivi de progression et accompagnement par l'IA."
+msgstr "Programming and AI courses, with quizzes, progress tracking, and AI support."
+
+msgid "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité."
+msgstr "A small catalog to discover programming at your own pace. Full courses (Python, Django…) are bought individually."

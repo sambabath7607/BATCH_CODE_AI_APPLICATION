@@ -10,7 +10,7 @@
 <div class="features" style="margin-top:24px">
   <div class="feature"><div class="icon" aria-hidden="true">{% trans "&lt;/&gt;" %}</div><h3>{% trans "Pour apprendre" %}</h3><p>{% trans "Chaque cours est découpé en modules et en leçons. Certaines leçons sont ouvertes en aperçu gratuit pour vous aider à choisir." %}</p></div>
   <div class="feature"><div class="icon" aria-hidden="true">IA</div><h3>{% trans "Accompagné par l'IA" %}</h3><p>{% trans "Un assistant répond à vos questions sur la leçon en cours et vous aide à comprendre vos erreurs aux quiz." %}</p></div>
-  <div class="feature"><div class="icon" aria-hidden="true">★</div><h3>{% trans "Pour enseigner" %}</h3><p>{% trans "Les professeurs créent leurs cours, publient leurs quiz, suivent leurs étudiants et reçoivent leurs revenus sur chaque vente." %}</p></div>
+  {% if TEACHER_SIGNUP_ENABLED %}<div class="feature"><div class="icon" aria-hidden="true">★</div><h3>{% trans "Pour enseigner" %}</h3><p>{% trans "Les professeurs créent leurs cours, publient leurs quiz, suivent leurs étudiants et reçoivent leurs revenus sur chaque vente." %}</p></div>{% endif %}
 </div>
 
 {% if YOUTUBE_URL %}
@@ -23,7 +23,7 @@
 {% endif %}
 
 <div class="cta-band">
-  <div><h2>{% trans "Rejoignez la plateforme" %}</h2><p>{% trans "Étudiant ou professeur, votre compte se crée en une minute." %}</p></div>
+  <div><h2>{% trans "Rejoignez la plateforme" %}</h2><p>{% if TEACHER_SIGNUP_ENABLED %}{% trans "Étudiant ou professeur, votre compte se crée en une minute." %}{% else %}{% trans "Créez votre compte en une minute." %}{% endif %}</p></div>
   <a class="btn green large" href="{% url 'accounts:signup' %}">{% trans "Créer un compte" %}</a>
 </div>
 {% endblock %}

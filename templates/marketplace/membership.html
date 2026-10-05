@@ -8,7 +8,7 @@
     <header class="course-hero">
       <span class="tag">{% trans "Abonnement" %}</span>
       <h1>{% trans "Notions de base" %}</h1>
-      <p class="lead">{% trans "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité, avec le professeur de votre choix." %}</p>
+      <p class="lead">{% if TEACHER_SIGNUP_ENABLED %}{% trans "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité, avec le professeur de votre choix." %}{% else %}{% trans "Un petit catalogue pour découvrir la programmation à votre rythme. Les formations complètes (Python, Django…) s'achètent à l'unité." %}{% endif %}</p>
     </header>
     <div class="card stack">
       <h2>{% trans "Cours inclus" %}</h2>
