@@ -1,0 +1,15 @@
+# Service systemd du site (installé par deploy/install.sh dans /etc/systemd/system/batchcodeia.service)
+[Unit]
+Description=Batch Code IA (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=batchcode
+Group=www-data
+WorkingDirectory=/srv/batchcodeia/app
+ExecStart=/srv/batchcodeia/venv/bin/gunicorn config.wsgi:application --bind unix:/run/batchcodeia/gunicorn.sock --workers 3 --timeout 300
+RuntimeDirectory=batchcodeia
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
