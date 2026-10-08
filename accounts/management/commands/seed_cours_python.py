@@ -184,13 +184,13 @@ def _quiz(lesson, title, questions):
         Choice.objects.bulk_create([Choice(question=question, text=t, is_correct=ok) for t, ok in choices])
 
 
-def _add_suite(course):
-    """Ajoute à la fin du cours les chapitres de SUITE qui manquent encore. Retourne le nombre de chapitres ajoutés."""
+def _add_suite(course, suite=SUITE):
+    """Ajoute à la fin du cours les chapitres de suite qui manquent encore. Retourne le nombre de chapitres ajoutés."""
     existing = set(course.modules.values_list("title", flat=True))
     previous = Lesson.objects.filter(module__course=course).order_by("module__order", "order").last()
     next_order = (course.modules.aggregate(m=Max("order"))["m"] or 0) + 1
     added = 0
-    for chapitre in SUITE:
+    for chapitre in suite:
         if chapitre["titre"] in existing:
             continue
         module = Module.objects.create(course=course, title=chapitre["titre"], order=next_order)

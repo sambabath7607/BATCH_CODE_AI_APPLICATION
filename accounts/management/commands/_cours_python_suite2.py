@@ -546,7 +546,7 @@ for code, produit in boutique.items():
         ("Avec b = {\"P1\": {\"prix\": 10}}, comment lire le prix ?", "On enchaîne les clés : la ligne puis l'information.",
          [("b[\"P1\"][\"prix\"]", True), ("b[\"prix\"]", False), ("b.prix", False)]),
     ],
-    "devoir": ("Devoir final : le suivi des commandes", """Vous suivez les commandes passées par différents clients. Chaque client a commandé des produits, avec une quantité et un prix unitaire.
+    "devoir": ("Devoir : le suivi des commandes", """Vous suivez les commandes passées par différents clients. Chaque client a commandé des produits, avec une quantité et un prix unitaire.
 
 1. Créez un dictionnaire imbriqué commandes : pour chaque client (la clé), un dictionnaire de produits ; pour chaque produit, la quantité et le prix unitaire.
 2. Écrivez une fonction total_client(commandes, client) qui renvoie le montant total d'un client.
