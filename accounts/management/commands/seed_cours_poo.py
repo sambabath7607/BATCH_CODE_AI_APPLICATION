@@ -15,6 +15,9 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--owner", help="Nom d'utilisateur du propriétaire (par défaut : le premier super-utilisateur)")
+        parser.add_argument("--reinitialiser", action="store_true",
+                            help="Recrée tous les chapitres avec le contenu actuel. Attention : la progression, "
+                                 "les quiz et les devoirs des élèves dans cette formation sont supprimés (les inscriptions restent).")
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -35,6 +38,10 @@ class Command(BaseCommand):
                             "Un exercice de code et un quiz par pilier, et un devoir final. "
                             "Prérequis : les bases de Python (variables, conditions, boucles, fonctions).",
             )
+        elif options["reinitialiser"]:
+            supprimes = course.modules.count()
+            course.modules.all().delete()
+            self.stdout.write(f"{supprimes} chapitre(s) supprimé(s) pour être recréés.")
         added = _add_suite(course, MODULES)
         first = Lesson.objects.filter(module__course=course).order_by("module__order", "order").first()
         if first and not first.is_preview:

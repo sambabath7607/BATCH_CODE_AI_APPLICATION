@@ -5,8 +5,8 @@ Chaque module : un titre, des leçons, puis un quiz. Une leçon est un tuple :
   ("code", titre, consigne, code_de_depart, sortie_attendue)
 Un quiz est une liste de (question, explication, [(choix, correct), ...]).
 
-Dans les contenus, chaque bloc « Exemple : » suivi de « Résultat : » est exécuté par les tests :
-le résultat écrit doit être exactement ce que Python affiche.
+Présentation imposée (comme dans le PDF) : chaque notion suit « Définition », « Syntaxe », puis « Exemple : »
+et « Résultat : ». Les tests vérifient ces trois parties et exécutent chaque exemple.
 """
 
 MODULES = []
@@ -16,14 +16,15 @@ MODULES.append({
     "titre": "Afficher et saisir : print, input et formatage",
     "lecons": [
         ("texte", "La fonction print", """Définition
-print permet d'afficher une information ou la valeur d'une expression à l'écran.
+print permet d'afficher une information ou la valeur d'une expression à l'écran. Plusieurs valeurs dans un même print sont séparées par un espace.
 
 Syntaxe
 print(texte)
 print(nombre)
 print(variable)
 print(expression)
-print(texte, nombre, variable, expression)
+print(valeur1, valeur2, valeur3)
+print(valeurs, sep="séparateur", end="fin")
 
 Exemple :
 print("Bonjour")
@@ -34,14 +35,12 @@ Bonjour
 10
 8
 
-Plusieurs valeurs dans un même print sont séparées par un espace.
 Exemple :
 age = 24
 print("Bonjour", "Samba", "tu as", age, "ans")
 Résultat :
 Bonjour Samba tu as 24 ans
 
-Le paramètre sep change le séparateur, et end change ce qui est affiché à la fin (un retour à la ligne par défaut).
 Exemple :
 print("2026", "10", "07", sep="-")
 print("A", end=" ")
@@ -51,22 +50,17 @@ Résultat :
 A B"""),
 
         ("texte", "La fonction input", """Définition
-input permet à l'utilisateur de saisir une information au clavier.
+input permet à l'utilisateur de saisir une information au clavier. Le programme s'arrête et attend que l'utilisateur tape une valeur puis appuie sur Entrée.
+Important : la valeur saisie est TOUJOURS une chaîne de caractères (str), même si l'utilisateur tape un nombre.
 
 Syntaxe
 nom_variable = input("Texte affiché")
+nom_variable = int(input("Texte affiché"))      # pour un nombre entier
+nom_variable = float(input("Texte affiché"))    # pour un nombre à virgule
 
-À chaque input, le programme s'arrête et attend que l'utilisateur tape une valeur puis appuie sur Entrée.
-
-Important : la valeur saisie est TOUJOURS une chaîne de caractères (str), même si l'utilisateur tape un nombre.
-
-Exemple de saisie
-nom = input("Votre nom : ")        # l'utilisateur tape : Samba
+Exemple de saisie (l'utilisateur tape Samba)
+nom = input("Votre nom : ")
 print("Bonjour", nom)              # affiche : Bonjour Samba
-
-Pour récupérer un nombre, on convertit la saisie :
-age = int(input("Votre âge : "))           # nombre entier
-taille = float(input("Votre taille : "))   # nombre à virgule
 
 Pourquoi convertir ? Voici ce qui se passe avec deux textes au lieu de deux nombres.
 Exemple :
@@ -79,10 +73,11 @@ Résultat :
 8"""),
 
         ("texte", "Le formatage des chaînes", """Définition
-Formater, c'est insérer des valeurs dans un texte. Il existe trois méthodes.
+Formater, c'est insérer des valeurs dans un texte. Il existe trois méthodes : les f-strings (recommandées), la méthode format() et l'opérateur % (ancienne méthode).
 
-1. Les f-strings (recommandées, modernes et lisibles)
-Syntaxe : f"texte {variable} texte {expression}"
+1. Les f-strings
+Syntaxe
+f"texte {variable} texte {expression}"
 Exemple :
 nom = "Samba"
 age = 24
@@ -92,8 +87,11 @@ Résultat :
 Je m'appelle Samba et j'ai 24 ans.
 Dans 10 ans, j'aurai 34 ans.
 
-2. La méthode str.format() (classique, encore utilisée)
-Syntaxe : "texte {} texte {}".format(valeur1, valeur2)
+2. La méthode format()
+Syntaxe
+"texte {} texte {}".format(valeur1, valeur2)
+"texte {1} texte {0}".format(valeur0, valeur1)       # avec des index
+"texte {nom}".format(nom=valeur)                      # avec des noms
 Exemple :
 print("Je m'appelle {} et j'ai {} ans.".format("Samba", 24))
 print("Prénom : {1} Nom : {0}".format("Dembele", "Samba"))
@@ -103,14 +101,21 @@ Je m'appelle Samba et j'ai 24 ans.
 Prénom : Samba Nom : Dembele
 Je m'appelle Samba
 
-3. L'opérateur % (ancienne méthode, à éviter sauf cas particulier)
+3. L'opérateur %
+Syntaxe
+"texte %s texte %d" % (texte, entier)
 Exemple :
 print("Je m'appelle %s et j'ai %d ans." % ("Samba", 24))
 Résultat :
 Je m'appelle Samba et j'ai 24 ans.
 
-Mise en forme avec les f-strings
-:<10 aligne à gauche, :>10 à droite, :^10 centre (sur 10 caractères) ; :*^10 remplit avec des * ; :.2f garde 2 chiffres après la virgule.
+4. La mise en forme avec les f-strings
+Syntaxe
+f"{valeur:<10}"     aligné à gauche sur 10 caractères
+f"{valeur:>10}"     aligné à droite
+f"{valeur:^10}"     centré
+f"{valeur:*^10}"    centré et complété par des *
+f"{nombre:.2f}"     2 chiffres après la virgule
 Exemple :
 nom = "Ali"
 print(f"[{nom:<6}]")
@@ -124,10 +129,11 @@ Résultat :
 3.14"""),
 
         ("texte", "Les types d'expressions", """Définition
-Une expression est un calcul ou une comparaison que Python évalue pour produire une valeur.
+Une expression est un calcul ou une comparaison que Python évalue pour produire une valeur. Il en existe six types.
 
 1. Expressions arithmétiques
-+ addition · - soustraction · * multiplication · / division réelle · // division entière · % reste · ** puissance
+Syntaxe
+a + b    a - b    a * b    a / b (division réelle)    a // b (division entière)    a % b (reste)    a ** b (puissance)
 Exemple :
 print(5 + 3, 5 - 3, 5 * 3)
 print(5 / 2, 5 // 2, 5 % 2)
@@ -138,26 +144,34 @@ Résultat :
 8
 
 2. Expressions de comparaison (le résultat est True ou False)
-== égal · != différent · > · < · >= · <=
+Syntaxe
+a == b    a != b    a > b    a < b    a >= b    a <= b
 Exemple :
 print(5 == 5, 5 != 3, 5 > 3, 5 < 3, 5 >= 5, 5 <= 3)
 Résultat :
 True True True False True False
 
 3. Expressions logiques
-and : vrai si les deux sont vrais · or : vrai si au moins un est vrai · not : inverse
+Syntaxe
+a and b    (vrai si les deux sont vrais)
+a or b     (vrai si au moins un est vrai)
+not a      (inverse)
 Exemple :
 print(True and False, True or False, not True)
 Résultat :
 False True False
 
 4. Expressions d'appartenance
+Syntaxe
+element in sequence    element not in sequence
 Exemple :
 print("a" in "chat", "z" not in "chat")
 Résultat :
 True True
 
 5. Expressions d'identité : is vérifie si deux noms désignent le même objet en mémoire
+Syntaxe
+a is b    a is not b
 Exemple :
 a = [1, 2]
 b = a
@@ -167,6 +181,9 @@ Résultat :
 True False True
 
 6. Expressions sur les chaînes
+Syntaxe
+chaine1 + chaine2    (concaténation)
+chaine * nombre      (répétition)
 Exemple :
 print("Py" + "thon")
 print("Hi" * 3)
@@ -202,16 +219,13 @@ MODULES.append({
     "titre": "Les conditions",
     "lecons": [
         ("texte", "La condition simple : if", """Définition
-Les structures conditionnelles permettent à un programme de prendre des décisions : si une condition est vraie, fais ceci ; sinon, fais autre chose.
-En Python, il existe : la condition simple (if), les conditions multiples (if / else, if / elif / else), les conditions imbriquées, la condition ternaire et l'instruction match.
-
-La condition simple vérifie une seule situation : si elle est vraie, le bloc s'exécute ; sinon, rien ne se passe.
+Les structures conditionnelles permettent à un programme de prendre des décisions : si une condition est vraie, fais ceci ; sinon, fais autre chose. Il en existe cinq : if, if / else, if / elif / else, les conditions imbriquées, la condition ternaire et match.
+La condition simple vérifie une seule situation : si elle est vraie, le bloc s'exécute ; sinon, rien ne se passe et le programme continue.
 
 Syntaxe
 if condition:
     instruction_1
     instruction_2
-
 N'oubliez jamais les deux-points ( : ) et le décalage (l'indentation) des instructions.
 
 Exemple :
@@ -222,16 +236,6 @@ Résultat :
 Majeur
 
 Exemple :
-temperature = 100
-if temperature >= 100:
-    print("L'eau bout")
-print("Fin du programme")
-Résultat :
-L'eau bout
-Fin du programme
-
-Si la condition est fausse, le bloc est ignoré.
-Exemple :
 age = 15
 if age >= 18:
     print("Majeur")
@@ -239,13 +243,14 @@ print("Fin")
 Résultat :
 Fin"""),
 
-        ("texte", "if / else et if / elif / else", """1. if / else : deux cas possibles
+        ("texte", "if / else et if / elif / else", """1. if / else
+Définition
+Deux cas possibles : si la condition est vraie, on exécute le premier bloc ; sinon, le second.
 Syntaxe
 if condition:
     instructions si vrai
 else:
     instructions si faux
-
 Exemple :
 temperature = 20
 if temperature >= 100:
@@ -255,8 +260,9 @@ else:
 Résultat :
 L'eau est froide
 
-2. if / elif / else : plusieurs cas testés dans l'ordre
-Python exécute le premier bloc dont la condition est vraie, puis ignore les autres.
+2. if / elif / else
+Définition
+Plusieurs cas testés dans l'ordre : Python exécute le premier bloc dont la condition est vraie, puis ignore les autres. Le else final traite tous les cas restants.
 Syntaxe
 if condition_1:
     instructions
@@ -264,7 +270,6 @@ elif condition_2:
     instructions
 else:
     instructions
-
 Exemple :
 age = 18
 if age > 18:
@@ -290,7 +295,7 @@ Résultat :
 Bien"""),
 
         ("texte", "Les conditions imbriquées", """Définition
-Une condition imbriquée est une condition placée à l'intérieur d'une autre : la deuxième n'est testée que si la première est vraie.
+Une condition imbriquée est une condition placée à l'intérieur d'une autre : la deuxième n'est testée que si la première est vraie. Attention à ne pas trop imbriquer : le code devient vite difficile à lire.
 
 Syntaxe
 if condition_1:
@@ -323,21 +328,13 @@ if nombre > 0:
 else:
     print("négatif ou nul")
 Résultat :
-négatif ou nul
-
-Attention à ne pas trop imbriquer : le code devient vite difficile à lire."""),
+négatif ou nul"""),
 
         ("texte", "La condition ternaire", """Définition
-La condition ternaire écrit un if / else simple sur une seule ligne, pour choisir entre deux valeurs.
+La condition ternaire écrit un if / else simple sur une seule ligne, pour choisir entre deux valeurs. Pratique pour un code compact, à éviter quand la condition devient compliquée.
 
 Syntaxe
 variable = valeur_si_vrai if condition else valeur_si_faux
-
-C'est l'équivalent de :
-if condition:
-    variable = valeur_si_vrai
-else:
-    variable = valeur_si_faux
 
 Exemple :
 a = 100
@@ -361,16 +358,16 @@ Résultat :
 impair"""),
 
         ("texte", "L'instruction match", """Définition
-match compare une valeur à plusieurs cas possibles, de façon plus lisible qu'une longue suite de elif.
+match compare une valeur à plusieurs cas possibles, de façon plus lisible qu'une longue suite de elif. Le cas _ (tiret bas) est utilisé quand aucun autre cas ne correspond.
 
-Syntaxe 1
+Syntaxe
 match variable:
     case motif1:
         instructions
-    case motif2:
+    case motif2 | motif3:
         instructions
     case _:
-        instructions par défaut (aucun motif ne correspond)
+        instructions par défaut
 
 Exemple :
 jour = 3
@@ -386,7 +383,6 @@ match jour:
 Résultat :
 Mercredi
 
-Syntaxe 2 : plusieurs valeurs dans un même cas, séparées par |
 Exemple :
 note = 14
 match note:
@@ -394,14 +390,11 @@ match note:
         print("Passable")
     case 13 | 14:
         print("Bien")
-    case 15 | 16 | 17 | 18 | 19 | 20:
-        print("Très bien")
     case _:
-        print("Insuffisant")
+        print("Autre")
 Résultat :
 Bien
 
-Le tiret bas _ sert pour le cas où aucune option ne correspond.
 Exemple :
 jour = 9
 match jour:
@@ -441,11 +434,13 @@ MODULES.append({
     "lecons": [
         ("texte", "for ou while ?", """Définition
 Les structures répétitives (boucles) exécutent plusieurs fois une même suite d'instructions.
-
 • Quand le nombre de répétitions est connu à l'avance : on utilise la boucle for.
-• Quand il n'est pas connu, et que la répétition dépend d'une condition : on utilise la boucle while, qui s'arrête dès que la condition devient fausse.
+• Quand il n'est pas connu et dépend d'une condition : on utilise la boucle while, qui s'arrête dès que la condition devient fausse.
 
-Exemple : afficher 3 fois « Bonjour » (nombre connu : for)
+Syntaxe
+for variable in séquence:        while condition:
+    instructions                     instructions
+
 Exemple :
 for i in range(3):
     print("Bonjour")
@@ -454,7 +449,6 @@ Bonjour
 Bonjour
 Bonjour
 
-Exemple : diviser par 2 tant que le nombre est plus grand que 1 (nombre de tours inconnu : while)
 Exemple :
 n = 20
 while n > 1:
@@ -466,13 +460,12 @@ Résultat :
 2
 1"""),
 
-        ("texte", "La boucle for et range", """Syntaxe
+        ("texte", "La boucle for et range", """1. La boucle for
+Définition
+La boucle for parcourt une séquence (chaîne, range, liste, tuple, dictionnaire…) et exécute ses instructions pour chaque élément.
+Syntaxe
 for variable in séquence:
     instructions
-
-Une séquence peut être une chaîne de caractères, un range, une liste, un tuple, un dictionnaire…
-
-1. Parcourir une chaîne
 Exemple :
 for lettre in "python":
     print(lettre)
@@ -484,10 +477,13 @@ h
 o
 n
 
-2. La fonction range(start, end, step)
-• start : valeur de départ (0 par défaut)
-• end : valeur de fin, EXCLUE
-• step : le pas (1 par défaut)
+2. La fonction range
+Définition
+range génère une suite d'entiers : start est la valeur de départ (0 par défaut), end la valeur de fin EXCLUE, step le pas (1 par défaut).
+Syntaxe
+range(end)
+range(start, end)
+range(start, end, step)
 Exemple :
 print(list(range(5)))
 print(list(range(3, 8)))
@@ -499,7 +495,6 @@ Résultat :
 [2, 4, 6, 8]
 [10, 8, 6, 4]
 
-3. for avec range : afficher les nombres de 0 à 10
 Exemple :
 for nombre in range(0, 11):
     print(nombre, end=" ")
@@ -524,7 +519,6 @@ Résultat :
 2 4 6
 3 6 9
 
-Exemple : la table de multiplication de 7
 Exemple :
 for i in range(1, 4):
     print(f"7 x {i} = {7 * i}")
@@ -534,7 +528,7 @@ Résultat :
 7 x 3 = 21"""),
 
         ("texte", "La boucle while", """Définition
-La boucle while répète ses instructions tant qu'une condition est vraie, et s'arrête dès qu'elle devient fausse.
+La boucle while répète ses instructions tant qu'une condition est vraie, et s'arrête dès qu'elle devient fausse. Attention : si la condition reste toujours vraie, on obtient une boucle infinie.
 
 Syntaxe
 initialisation
@@ -552,7 +546,6 @@ bonjour 3
 bonjour 2
 bonjour 1
 
-Exemple : compter jusqu'à ce que la somme dépasse 10
 Exemple :
 total = 0
 n = 0
@@ -561,11 +554,15 @@ while total <= 10:
     total += n
 print(n, total)
 Résultat :
-5 15
+5 15"""),
 
-Attention : si la condition reste toujours vraie, on obtient une boucle infinie (oubli de i -= 1, par exemple)."""),
-
-        ("texte", "break et continue", """1. break : interrompre la boucle immédiatement
+        ("texte", "break et continue", """1. break
+Définition
+break interrompt la boucle immédiatement, même si toutes les répétitions ne sont pas terminées.
+Syntaxe
+for variable in séquence:
+    if condition:
+        break
 Exemple :
 for i in range(1, 10):
     if i == 5:
@@ -577,7 +574,13 @@ Résultat :
 3
 4
 
-2. continue : ignorer la fin du tour en cours et passer au tour suivant
+2. continue
+Définition
+continue ignore la fin du tour en cours et passe directement au tour suivant.
+Syntaxe
+for variable in séquence:
+    if condition:
+        continue
 Exemple :
 for i in range(1, 6):
     if i == 3:
@@ -589,7 +592,6 @@ Résultat :
 4
 5
 
-Exemple : afficher seulement les nombres impairs de 1 à 9
 Exemple :
 for i in range(1, 10):
     if i % 2 == 0:
@@ -624,19 +626,15 @@ MODULES.append({
     "titre": "Les fonctions",
     "lecons": [
         ("texte", "Qu'est-ce qu'une fonction ?", """Définition
-Imaginez une boîte magique :
-• ce qu'on met dedans s'appelle l'entrée ;
-• à l'intérieur, il y a une règle, toujours la même ;
-• ce qui sort, après application de la règle, s'appelle la sortie.
+Imaginez une boîte magique : ce qu'on met dedans s'appelle l'entrée ; à l'intérieur, une règle toujours la même ; ce qui sort s'appelle la sortie.
+En mathématiques : on donne x, la formule calcule f(x). En programmation : on donne des paramètres, les instructions s'exécutent, et return renvoie le résultat.
+Une fonction est un bloc de code réutilisable qui exécute une tâche précise. Elle sert à éviter de répéter du code, organiser son programme et le rendre plus clair. On la définit d'abord, puis on l'appelle.
 
-En mathématiques : on donne x, la formule calcule f(x), et la boîte renvoie la valeur de f(x).
-En programmation : on donne des paramètres, les instructions de la fonction s'exécutent, et return renvoie le résultat.
+Syntaxe
+def nom_fonction(parametre):        # définition
+    return resultat
+nom_fonction(valeur)                # appel
 
-Une fonction est un bloc de code réutilisable qui exécute une tâche précise. Elle sert à éviter de répéter du code, organiser son programme, rendre le code plus clair et effectuer une action bien définie.
-
-Pour travailler avec les fonctions, il faut d'abord les définir, puis les appeler.
-
-Exemple : la fonction f(x) = 2x + 1 en Python
 Exemple :
 def f(x):
     return 2 * x + 1
@@ -646,12 +644,14 @@ Résultat :
 7
 21"""),
 
-        ("texte", "Définir et appeler une fonction", """Syntaxe de la définition
+        ("texte", "Définir et appeler une fonction", """Définition
+Il existe 4 types de fonctions, selon qu'elles reçoivent des arguments ou non, et qu'elles renvoient une valeur (return) ou non. return renvoie une valeur à l'endroit de l'appel et termine la fonction ; une fonction sans return renvoie None.
+
+Syntaxe
 def nom_fonction(arg1, arg2):
     instructions
     return resultat
-
-Il existe 4 types de fonctions.
+variable = nom_fonction(valeur1, valeur2)
 
 1. Sans argument, sans return
 Exemple :
@@ -665,8 +665,7 @@ Bonjour
 Exemple :
 def valeur_pi():
     return 3.14
-p = valeur_pi()
-print(p)
+print(valeur_pi())
 Résultat :
 3.14
 
@@ -689,7 +688,7 @@ Résultat :
 5
 15
 
-return renvoie une valeur à l'endroit où la fonction a été appelée et termine la fonction. Une fonction sans return renvoie None.
+Une fonction sans return renvoie None.
 Exemple :
 def rien():
     x = 1
@@ -698,9 +697,18 @@ Résultat :
 None"""),
 
         ("texte", "La portée des variables", """Définition
-La portée d'une variable indique où elle peut être utilisée. On distingue les variables globales et locales.
+La portée d'une variable indique où elle peut être utilisée.
+• Une variable globale est définie en dehors de toute fonction : elle est lisible partout.
+• Une variable locale est définie dans une fonction : elle n'existe que dans cette fonction et disparaît à la fin de son exécution.
+• Pour modifier une variable globale dans une fonction, il faut le mot-clé global.
 
-1. Variable globale : définie en dehors de toute fonction, lisible partout.
+Syntaxe
+x = 10                 # variable globale
+def fonction():
+    y = 5              # variable locale
+    global x           # pour modifier la variable globale x
+    x = 20
+
 Exemple :
 x = 10
 def afficher():
@@ -709,18 +717,6 @@ afficher()
 Résultat :
 10
 
-2. Variable locale : définie dans une fonction, utilisable seulement dans cette fonction.
-Exemple :
-def calcul():
-    y = 5
-    print(y)
-calcul()
-Résultat :
-5
-
-Ici, écrire print(y) en dehors de la fonction provoquerait une erreur NameError.
-
-3. Modifier une variable locale ne change pas la variable globale du même nom.
 Exemple :
 x = 0
 def changer():
@@ -730,7 +726,6 @@ print(x)
 Résultat :
 0
 
-4. Pour modifier une variable globale dans une fonction, il faut le mot-clé global.
 Exemple :
 x = 10
 def changer():
@@ -766,10 +761,11 @@ Résultat :
 MODULES.append({
     "titre": "Les types d'arguments",
     "lecons": [
-        ("texte", "Positionnels, nommés et par défaut", """Définition
-Python offre plusieurs manières de définir et de donner les arguments d'une fonction.
-
-1. Arguments positionnels : l'ordre compte.
+        ("texte", "Positionnels, nommés et par défaut", """1. Arguments positionnels
+Définition
+Ce sont les arguments classiques : ils sont donnés dans l'ordre des paramètres. L'ordre compte.
+Syntaxe
+nom_fonction(valeur1, valeur2)
 Exemple :
 def saluer(nom, age):
     print("Nom :", nom, "- Âge :", age)
@@ -777,7 +773,11 @@ saluer("Samba", 18)
 Résultat :
 Nom : Samba - Âge : 18
 
-2. Arguments nommés : on précise le nom du paramètre à l'appel, l'ordre n'a plus d'importance.
+2. Arguments nommés
+Définition
+On précise le nom du paramètre à l'appel : l'ordre n'a plus d'importance.
+Syntaxe
+nom_fonction(parametre2=valeur2, parametre1=valeur1)
 Exemple :
 def saluer(nom, age):
     print(f"Bonjour {nom}, tu as {age} ans")
@@ -785,7 +785,11 @@ saluer(age=30, nom="Samba")
 Résultat :
 Bonjour Samba, tu as 30 ans
 
-3. Arguments avec valeur par défaut : ils deviennent facultatifs.
+3. Arguments avec valeur par défaut
+Définition
+On donne une valeur par défaut dans la définition : l'argument devient facultatif à l'appel.
+Syntaxe
+def nom_fonction(parametre=valeur_par_defaut):
 Exemple :
 def saluer(nom, age=18):
     print(nom, age)
@@ -795,8 +799,11 @@ Résultat :
 Samba 18
 Samba 20"""),
 
-        ("texte", "*args et **kwargs", """4. Nombre illimité d'arguments positionnels : *args
-Ils arrivent sous forme de tuple.
+        ("texte", "*args et **kwargs", """1. *args : nombre illimité d'arguments positionnels
+Définition
+La fonction accepte autant d'arguments positionnels que l'on veut ; ils arrivent sous forme de tuple.
+Syntaxe
+def nom_fonction(*args):
 Exemple :
 def voir(*nombres):
     print(nombres)
@@ -811,13 +818,14 @@ def addition(*nombres):
         total += n
     return total
 print(addition(5, 10, 15))
-print(addition(1, 2))
 Résultat :
 30
-3
 
-5. Nombre illimité d'arguments nommés : **kwargs
-Ils arrivent sous forme de dictionnaire.
+2. **kwargs : nombre illimité d'arguments nommés
+Définition
+La fonction accepte autant d'arguments nommés que l'on veut ; ils arrivent sous forme de dictionnaire.
+Syntaxe
+def nom_fonction(**kwargs):
 Exemple :
 def afficher_infos(**infos):
     print(infos)
@@ -834,8 +842,11 @@ Résultat :
 nom : Samba
 ville : Laval"""),
 
-        ("texte", "Arguments uniquement nommés (*) ou uniquement positionnels (/)", """6. Arguments uniquement nommés avec * seul
-Tous les paramètres placés après * doivent être donnés avec leur nom.
+        ("texte", "Arguments uniquement nommés (*) ou uniquement positionnels (/)", """1. Arguments uniquement nommés avec * seul
+Définition
+Quand on met * seul dans la liste des paramètres, tous les paramètres qui suivent doivent être donnés avec leur nom. Ne confondez pas avec *args, qui accepte un nombre illimité d'arguments.
+Syntaxe
+def nom_fonction(a, *, b):
 Exemple :
 def ma_fonction(a, *, b):
     print(a, b)
@@ -845,12 +856,11 @@ Résultat :
 
 ma_fonction(1, 2) provoquerait une erreur TypeError.
 
-Ne confondez pas :
-• def f(*args) : accepte un nombre illimité d'arguments positionnels ;
-• def f(*, arg) : oblige à nommer les arguments qui suivent.
-
-7. Arguments uniquement positionnels avec / (depuis Python 3.8)
-Tout ce qui est avant / doit être donné sans nom.
+2. Arguments uniquement positionnels avec / (depuis Python 3.8)
+Définition
+Tout ce qui est placé avant / doit être donné sans nom, seulement par position.
+Syntaxe
+def nom_fonction(a, b, /):
 Exemple :
 def fonction(a, b, /):
     print(a, b)

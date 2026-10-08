@@ -16,8 +16,8 @@ class SeedCoursPythonTests(TestCase):
         self.assertTrue(course.is_free)
         self.assertEqual(course.modules.count(), 12)  # 2 chapitres de départ + 10 chapitres de la suite
         from accounts.management.commands.seed_cours_python import SUITE
-        # départ (11) + leçons et exercices de la suite + un quiz par chapitre + les devoirs
-        attendu = 11 + sum(len(c["lecons"]) + 1 + ("devoir" in c) for c in SUITE)
+        # leçons et exercices + un quiz par chapitre + les devoirs
+        attendu = sum(len(c["lecons"]) + 1 + ("devoir" in c) for c in SUITE)
         self.assertEqual(Lesson.objects.filter(module__course=course).count(), attendu)
         self.assertEqual(Quiz.objects.filter(lesson__module__course=course).count(), 12)
         self.assertEqual(self.client.get(course.get_absolute_url()).status_code, 200)
@@ -81,14 +81,15 @@ class SeedCoursPooTests(TestCase):
 
 
 class ReinitialiserTests(TestCase):
-    def test_reinitialiser_rebuilds_chapters_but_keeps_course_and_first_chapters(self):
+    def test_reinitialiser_rebuilds_all_chapters_but_keeps_course(self):
         User.objects.create_superuser("admin", "a@x.co", "pw-Solide-123")
         call_command("seed_cours_python", stdout=open(__import__("os").devnull, "w"))
         course = Course.objects.get()
         premiere = Lesson.objects.filter(module__course=course).order_by("module__order", "order").first()
         Lesson.objects.filter(module__course=course, module__order=3).update(content="ancien contenu")
         call_command("seed_cours_python", "--reinitialiser", stdout=open(__import__("os").devnull, "w"))
-        self.assertEqual(Course.objects.get().pk, course.pk)
-        self.assertTrue(Lesson.objects.filter(pk=premiere.pk).exists())  # chapitres 1 et 2 gardés
+        self.assertEqual(Course.objects.get().pk, course.pk)  # le cours (et ses inscriptions) est gardé
+        self.assertFalse(Lesson.objects.filter(pk=premiere.pk).exists())  # toutes les leçons sont recréées
+        self.assertTrue(Lesson.objects.filter(module__course=course).order_by("module__order", "order").first().is_preview)
         self.assertFalse(Lesson.objects.filter(module__course=course, content="ancien contenu").exists())
         self.assertEqual(course.modules.count(), 12)

@@ -1,6 +1,7 @@
 """Formation « La programmation orientée objet (POO) en Python » : un chapitre par pilier
 (même format que _cours_python_suite).
 
+Chaque notion suit « Définition », « Syntaxe », puis « Exemple : » et « Résultat : » (vérifiés par les tests).
 Les leçons « Le constructeur __init__ et self » et « Appeler une méthode » reprennent les pages POO du PDF
 (exemple Voiture, __new__ / __init__). Les autres suivent le programme annoncé dans le PDF
 (classes, héritage, encapsulation…) et sont à relire par l'auteur du cours.
@@ -9,90 +10,164 @@ Les leçons « Le constructeur __init__ et self » et « Appeler une méthode »
 MODULES = [{
     "titre": "Les 5 piliers · Pilier 1 : classes et objets",
     "lecons": [
-        ("texte", "Les 5 piliers de la POO", """La programmation orientée objet (POO) regroupe dans un même « objet » des données (les attributs) et des actions (les méthodes). Elle repose sur 5 piliers, que ce chapitre présente un par un :
-
+        ("texte", "Les 5 piliers de la POO", """Définition
+La programmation orientée objet (POO) regroupe dans un même « objet » des données (les attributs) et des actions (les méthodes). Elle repose sur 5 piliers, présentés un par un dans cette formation :
 1. Les classes et les objets : la classe est un modèle, l'objet est un exemplaire construit à partir de ce modèle.
 2. L'héritage : créer une nouvelle classe à partir d'une classe existante, pour réutiliser son code.
 3. L'encapsulation : protéger les données d'un objet et contrôler la façon dont on les lit et les modifie.
 4. Le polymorphisme : une même méthode qui se comporte différemment selon l'objet qui l'utilise.
 5. L'abstraction : ne montrer que l'essentiel, et imposer un « contrat » que les classes filles doivent respecter.
+On parle souvent des « 4 principes » de la POO (héritage, encapsulation, polymorphisme, abstraction) : les classes et les objets sont la base sur laquelle ils reposent.
 
-On parle souvent des « 4 principes » de la POO (encapsulation, héritage, polymorphisme, abstraction) : les classes et les objets sont la base sur laquelle ils reposent."""),
+Syntaxe
+class NomDeLaClasse:
+    def methode(self):
+        instructions
+objet = NomDeLaClasse()
+objet.methode()
 
-        ("texte", "Pilier 1 : classes et objets", """Rappel : une classe regroupe des données (les attributs) et des actions (les méthodes).
+Exemple :
+class Chien:
+    def aboyer(self):
+        return "Wouf"
 
+rex = Chien()
+print(rex.aboyer())
+Résultat :
+Wouf"""),
+
+        ("texte", "Pilier 1 : classes et objets", """Définition
 • Une classe est un modèle, un plan de construction. Exemple : le plan d'une voiture.
 • Un objet (ou instance) est un exemplaire construit à partir de ce plan. Exemple : votre Toyota, la Honda du voisin.
+• Les attributs sont les données de l'objet ; les méthodes sont ses actions.
+Chaque objet a ses propres valeurs : deux objets construits sur le même plan sont deux objets différents.
 
-Créer une classe :
+Syntaxe
+class NomDeLaClasse:
+    def __init__(self, parametre):
+        self.attribut = parametre
+    def methode(self):
+        instructions
+objet = NomDeLaClasse(valeur)
+objet.attribut
+objet.methode()
+
+Exemple :
 class Voiture:
     def __init__(self, marque, modele):
-        self.marque = marque      # attribut
-        self.modele = modele      # attribut
+        self.marque = marque
+        self.modele = modele
 
-    def presenter(self):          # méthode
+    def presenter(self):
         print(f"Je suis une {self.marque} {self.modele}")
 
-Créer des objets (des instances) :
 v1 = Voiture("Toyota", "Corolla")
 v2 = Voiture("Honda", "Civic")
+print(v1.marque)
+v2.presenter()
+Résultat :
+Toyota
+Je suis une Honda Civic"""),
 
-Utiliser les attributs et les méthodes :
-print(v1.marque)      # Toyota
-v2.presenter()        # Je suis une Honda Civic
+        ("texte", "Le constructeur __init__ et self", """1. Le constructeur __init__
+Définition
+Quand on écrit v1 = Voiture("Toyota", "Corolla"), Python fait automatiquement deux choses en coulisses :
+• il appelle __new__ pour créer l'objet vide en mémoire ;
+• il appelle __init__ avec self = v1 et les autres arguments, pour initialiser ses attributs.
+Syntaxe
+objet = Classe(arg1, arg2)
+# ce que Python fait réellement :
+objet = Classe.__new__(Classe)
+Classe.__init__(objet, arg1, arg2)
+Exemple :
+class Voiture:
+    def __init__(self, marque, modele):
+        self.marque = marque
+        self.modele = modele
 
-Chaque objet a ses propres valeurs : v1 et v2 sont construits sur le même plan, mais ce sont deux voitures différentes."""),
+v1 = Voiture.__new__(Voiture)
+Voiture.__init__(v1, "Toyota", "Corolla")
+print(v1.marque, v1.modele)
+Résultat :
+Toyota Corolla
 
-        ("texte", "Le constructeur __init__ et self", """Quand on écrit v1 = Voiture("Toyota", "Corolla"), Python fait automatiquement deux choses en coulisses :
-1. il appelle __new__ pour créer l'objet vide en mémoire ;
-2. il appelle __init__ avec self = v1 et les autres arguments, pour initialiser ses attributs.
+2. self
+Définition
+self représente l'instance sur laquelle on travaille. Dans __init__, self.marque = marque veut dire : « l'attribut marque de CET objet reçoit la valeur marque ». self est toujours le premier paramètre des méthodes, mais on ne le donne jamais soi-même : Python le passe automatiquement.
+Syntaxe
+def methode(self, parametre):
+    self.attribut = parametre
+Exemple :
+class Compteur:
+    def __init__(self):
+        self.valeur = 0
 
-C'est exactement comme si l'on écrivait à la main :
-v1 = Voiture.__new__(Voiture)                  # crée un objet vide
-Voiture.__init__(v1, "Toyota", "Corolla")      # initialise l'instance
-Résultat : v1.marque = "Toyota", v1.modele = "Corolla"
+    def ajouter(self):
+        self.valeur += 1
 
-• __new__ crée l'objet en mémoire : il est appelé automatiquement par Classe(...).
-• __init__ initialise les attributs de l'instance : il est appelé automatiquement juste après __new__.
+a = Compteur()
+b = Compteur()
+a.ajouter()
+a.ajouter()
+b.ajouter()
+print(a.valeur, b.valeur)
+Résultat :
+2 1"""),
 
-Et self ?
-self représente l'instance sur laquelle on travaille. Dans __init__, self.marque = marque veut dire : « l'attribut marque de CET objet reçoit la valeur marque ».
-self est toujours le premier paramètre des méthodes, mais on ne le donne jamais soi-même : Python le passe automatiquement."""),
+        ("texte", "Appeler une méthode : par l'instance ou par la classe", """Définition
+Une méthode normale, contrairement à __init__, n'est pas appelée automatiquement : il faut l'appeler soi-même. On peut l'appeler par l'instance (self est passé automatiquement) ou par la classe (on passe l'instance soi-même comme self). Dans les deux cas, self représente l'instance, et la méthode peut modifier ses attributs.
+• Méthode spéciale __init__ : appelée automatiquement à la création, par Classe(arg1, arg2).
+• Méthode normale : instance.methode(arg1, arg2) ou Classe.methode(instance, arg1, arg2).
 
-        ("texte", "Appeler une méthode : par l'instance ou par la classe", """Une méthode normale, contrairement à __init__, n'est pas appelée automatiquement : il faut l'appeler soi-même.
+Syntaxe
+instance.methode(arg1, arg2)
+Classe.methode(instance, arg1, arg2)
 
-Imaginons une méthode normale initialiser à la place de __init__ :
+Exemple :
 class Voiture:
     def initialiser(self, marque, modele):
         self.marque = marque
         self.modele = modele
 
-Deux façons équivalentes de l'appeler :
 v2 = Voiture()
-v2.initialiser("Honda", "Civic")              # par l'instance : self est passé automatiquement
-Voiture.initialiser(v2, "Honda", "Civic")     # par la classe : on passe l'instance soi-même comme self
+v2.initialiser("Honda", "Civic")
+print(v2.marque)
+v3 = Voiture()
+Voiture.initialiser(v3, "Toyota", "Yaris")
+print(v3.marque)
+Résultat :
+Honda
+Toyota"""),
 
-Comparaison
-• Méthode spéciale __init__ : instance = Classe(arg1, arg2) → appelée automatiquement à la création.
-• Méthode normale : instance.methode(arg1, arg2) ou Classe.methode(instance, arg1, arg2) → il faut l'appeler soi-même.
-Dans les deux cas, self représente l'instance, et la méthode peut modifier ses attributs."""),
+        ("texte", "Attributs d'instance et attributs de classe", """Définition
+• Un attribut d'instance appartient à un seul objet. On le crée avec self dans les méthodes.
+• Un attribut de classe est partagé par TOUS les objets de la classe. On le déclare directement dans la classe.
 
-        ("texte", "Attributs d'instance et attributs de classe", """Un attribut d'instance appartient à un seul objet. On le crée avec self dans les méthodes :
-self.marque = marque
+Syntaxe
+class Classe:
+    attribut_de_classe = valeur
+    def __init__(self, valeur):
+        self.attribut_d_instance = valeur
+Classe.attribut_de_classe
 
-Un attribut de classe est partagé par TOUS les objets de la classe. On le déclare directement dans la classe :
+Exemple :
 class Voiture:
-    roues = 4                     # attribut de classe
-    nombre = 0                    # compteur partagé
+    roues = 4
+    nombre = 0
 
     def __init__(self, marque):
-        self.marque = marque      # attribut d'instance
-        Voiture.nombre += 1       # on modifie l'attribut de classe
+        self.marque = marque
+        Voiture.nombre += 1
 
 v1 = Voiture("Toyota")
 v2 = Voiture("Honda")
-print(v1.roues, v2.roues)     # 4 4 : même valeur pour tous
-print(Voiture.nombre)         # 2 : deux voitures ont été créées"""),
+print(v1.roues, v2.roues)
+print(v1.marque, v2.marque)
+print(Voiture.nombre)
+Résultat :
+4 4
+Toyota Honda
+2"""),
 
         ("code", "Exercice : la classe Rectangle",
          "Complétez la classe Rectangle : __init__ reçoit la longueur et la largeur, et la méthode aire() renvoie longueur × largeur.\nLe programme affiche ensuite l'aire d'un rectangle de 4 sur 5.",
@@ -120,8 +195,19 @@ print(Voiture.nombre)         # 2 : deux voitures ont été créées"""),
 }, {
     "titre": "Pilier 2 : l'héritage",
     "lecons": [
-        ("texte", "Pilier 2 : l'héritage", """L'héritage permet de créer une nouvelle classe (la classe fille) à partir d'une classe existante (la classe mère). La classe fille récupère automatiquement les attributs et les méthodes de la mère, et peut en ajouter ou en modifier.
+        ("texte", "Pilier 2 : l'héritage", """Définition
+L'héritage permet de créer une nouvelle classe (la classe fille) à partir d'une classe existante (la classe mère). La classe fille récupère automatiquement les attributs et les méthodes de la mère, et peut en ajouter ou en redéfinir. super() donne accès aux méthodes de la classe mère. Un objet de la classe fille est aussi un objet de la classe mère : isinstance le confirme.
 
+Syntaxe
+class ClasseFille(ClasseMere):
+    def __init__(self, param_mere, param_fille):
+        super().__init__(param_mere)
+        self.attribut = param_fille
+    def methode_redefinie(self):
+        instructions
+isinstance(objet, ClasseMere)
+
+Exemple :
 class Animal:
     def __init__(self, nom):
         self.nom = nom
@@ -129,21 +215,33 @@ class Animal:
     def parler(self):
         return "..."
 
-class Chien(Animal):               # Chien hérite d'Animal
-    def parler(self):              # on redéfinit la méthode
+class Chien(Animal):
+    def parler(self):
         return "Wouf"
+
+rex = Chien("Rex")
+print(rex.nom)
+print(rex.parler())
+print(isinstance(rex, Animal))
+Résultat :
+Rex
+Wouf
+True
+
+Exemple :
+class Animal:
+    def __init__(self, nom):
+        self.nom = nom
 
 class Chat(Animal):
     def __init__(self, nom, couleur):
-        super().__init__(nom)      # on réutilise le __init__ de la classe mère
-        self.couleur = couleur     # et on ajoute un attribut
+        super().__init__(nom)
+        self.couleur = couleur
 
-rex = Chien("Rex")
-print(rex.nom)          # Rex : attribut hérité d'Animal
-print(rex.parler())     # Wouf : méthode redéfinie dans Chien
-
-• super() donne accès aux méthodes de la classe mère.
-• isinstance(rex, Animal) → True : un Chien EST un Animal."""),
+tom = Chat("Tom", "gris")
+print(tom.nom, tom.couleur)
+Résultat :
+Tom gris"""),
 
         ("code", "Exercice : l'héritage",
          "La classe Chien hérite d'Animal. Redéfinissez la méthode parler() dans Chien pour qu'elle renvoie « Wouf ».",
@@ -164,35 +262,59 @@ print(rex.parler())     # Wouf : méthode redéfinie dans Chien
 }, {
     "titre": "Pilier 3 : l'encapsulation",
     "lecons": [
-        ("texte", "Pilier 3 : l'encapsulation", """L'encapsulation consiste à protéger les données d'un objet : on contrôle comment elles sont lues et modifiées, au lieu de laisser tout le monde les changer librement.
-
-Python utilise des conventions de nommage :
+        ("texte", "Pilier 3 : l'encapsulation", """Définition
+L'encapsulation consiste à protéger les données d'un objet : on contrôle comment elles sont lues et modifiées, au lieu de laisser tout le monde les changer librement. Python utilise des conventions de nommage :
 • nom : attribut public, utilisable partout ;
 • _nom : attribut « protégé », une convention qui veut dire « usage interne, n'y touchez pas de l'extérieur » ;
-• __nom : attribut « privé » : Python change son nom en coulisses, et on ne peut plus y accéder directement de l'extérieur.
+• __nom : attribut « privé » : Python change son nom en coulisses, et on ne peut plus y accéder directement de l'extérieur (erreur AttributeError).
+Avec @property, on peut lire une méthode comme un attribut, sans parenthèses.
 
+Syntaxe
+class Classe:
+    def __init__(self, valeur):
+        self.__prive = valeur
+    def modifier(self, valeur):
+        if condition:
+            self.__prive = valeur
+    @property
+    def prive(self):
+        return self.__prive
+
+Exemple :
 class Compte:
     def __init__(self, titulaire, solde):
         self.titulaire = titulaire
-        self.__solde = solde            # privé
+        self.__solde = solde
 
     def deposer(self, montant):
-        if montant > 0:                 # on contrôle la modification
+        if montant > 0:
             self.__solde += montant
 
-    def solde(self):                    # on contrôle la lecture
+    def solde(self):
         return self.__solde
 
 c = Compte("Samba", 100)
 c.deposer(50)
-print(c.solde())      # 150
-print(c.__solde)      # erreur AttributeError : l'attribut est privé
+c.deposer(-20)
+print(c.solde())
+print(hasattr(c, "__solde"))
+Résultat :
+150
+False
 
-Avec @property, on peut lire une méthode comme un attribut :
+Exemple :
+class Compte:
+    def __init__(self, solde):
+        self.__solde = solde
+
     @property
     def solde(self):
         return self.__solde
-print(c.solde)        # sans parenthèses"""),
+
+c = Compte(80)
+print(c.solde)
+Résultat :
+80"""),
 
         ("code", "Exercice : un dépôt contrôlé",
          "Complétez la méthode deposer() : elle ajoute le montant au solde privé SEULEMENT s'il est positif.\nLe dépôt de -30 doit donc être refusé, et le programme doit afficher 150.",
@@ -216,8 +338,21 @@ print(c.solde)        # sans parenthèses"""),
 }, {
     "titre": "Pilier 4 : le polymorphisme",
     "lecons": [
-        ("texte", "Pilier 4 : le polymorphisme", """Le polymorphisme (« plusieurs formes ») : une même méthode, appelée de la même façon, donne un résultat différent selon l'objet qui l'utilise.
+        ("texte", "Pilier 4 : le polymorphisme", """Définition
+Le polymorphisme (« plusieurs formes ») : une même méthode, appelée de la même façon, donne un résultat différent selon l'objet qui l'utilise. Le code qui appelle la méthode n'a pas besoin de savoir de quel objet il s'agit : on peut ajouter un nouveau type d'objet sans le modifier.
+Le polymorphisme existe aussi dans Python lui-même : len() marche sur une chaîne, une liste ou un dictionnaire, et + additionne des nombres mais assemble des chaînes.
 
+Syntaxe
+class ClasseA:
+    def methode(self):
+        return comportement_A
+class ClasseB:
+    def methode(self):
+        return comportement_B
+for objet in [ClasseA(), ClasseB()]:
+    objet.methode()
+
+Exemple :
 class Animal:
     def parler(self):
         return "..."
@@ -230,13 +365,19 @@ class Chat(Animal):
     def parler(self):
         return "Miaou"
 
-animaux = [Chien(), Chat(), Animal()]
-for animal in animaux:
-    print(animal.parler())      # Wouf, puis Miaou, puis ...
+for animal in [Chien(), Chat(), Animal()]:
+    print(animal.parler())
+Résultat :
+Wouf
+Miaou
+...
 
-La boucle ne se demande pas de quel animal il s'agit : elle appelle simplement parler(), et chaque objet répond à sa façon. On peut ajouter un nouvel animal (Vache, Oiseau…) sans changer la boucle.
-
-Le polymorphisme existe aussi avec les fonctions de Python : len("abc"), len([1, 2]) et len({"a": 1}) fonctionnent sur des types différents, et + additionne des nombres mais assemble des chaînes."""),
+Exemple :
+print(len("abc"), len([1, 2]), len({"a": 1}))
+print(2 + 3, "Py" + "thon")
+Résultat :
+3 2 1
+5 Python"""),
 
         ("code", "Exercice : chaque animal parle à sa façon",
          "Ajoutez la méthode parler() à la classe Chat pour qu'elle renvoie « Miaou ».\nLa boucle doit afficher Wouf puis Miaou, sans être modifiée.",
@@ -259,21 +400,32 @@ Le polymorphisme existe aussi avec les fonctions de Python : len("abc"), len([1,
 }, {
     "titre": "Pilier 5 : l'abstraction",
     "lecons": [
-        ("texte", "Pilier 5 : l'abstraction", """L'abstraction consiste à ne garder que l'essentiel : on décrit CE QU'UN objet doit savoir faire, sans dire COMMENT. Chaque classe fille fournit ensuite sa propre façon de le faire.
+        ("texte", "Pilier 5 : l'abstraction", """Définition
+L'abstraction consiste à ne garder que l'essentiel : on décrit CE QU'UN objet doit savoir faire, sans dire COMMENT. Une classe abstraite est un « contrat » : toute classe fille DOIT définir ses méthodes abstraites. On ne peut pas créer d'objet à partir d'une classe abstraite (Forme() provoque une erreur TypeError), ni à partir d'une classe fille qui n'a pas défini toutes les méthodes abstraites.
 
-En Python, on utilise une classe abstraite, grâce au module abc :
+Syntaxe
+from abc import ABC, abstractmethod
+class ClasseAbstraite(ABC):
+    @abstractmethod
+    def methode(self):
+        pass
+class ClasseFille(ClasseAbstraite):
+    def methode(self):
+        return resultat
+
+Exemple :
 from abc import ABC, abstractmethod
 
-class Forme(ABC):                  # classe abstraite
+class Forme(ABC):
     @abstractmethod
-    def aire(self):                # méthode abstraite : pas de code ici
+    def aire(self):
         pass
 
 class Carre(Forme):
     def __init__(self, cote):
         self.cote = cote
 
-    def aire(self):                # obligatoire : sinon on ne peut pas créer de Carre
+    def aire(self):
         return self.cote ** 2
 
 class Cercle(Forme):
@@ -283,10 +435,26 @@ class Cercle(Forme):
     def aire(self):
         return 3.14 * self.rayon ** 2
 
-print(Carre(3).aire())      # 9
-f = Forme()                 # erreur TypeError : on ne peut pas créer un objet d'une classe abstraite
+for forme in [Carre(3), Cercle(1)]:
+    print(forme.aire())
+Résultat :
+9
+3.14
 
-La classe abstraite est un « contrat » : toute forme DOIT avoir une méthode aire(). Celui qui utilise une forme sait qu'il peut appeler aire(), sans connaître le calcul exact."""),
+Exemple :
+from abc import ABC, abstractmethod
+
+class Forme(ABC):
+    @abstractmethod
+    def aire(self):
+        pass
+
+try:
+    Forme()
+except TypeError:
+    print("Impossible de créer une Forme abstraite")
+Résultat :
+Impossible de créer une Forme abstraite"""),
 
         ("code", "Exercice : respecter le contrat",
          "La classe abstraite Forme impose une méthode aire(). Complétez la classe Carre pour qu'elle respecte ce contrat : aire() renvoie le côté au carré.\nLe programme affiche ensuite l'aire d'un carré de côté 3.",
