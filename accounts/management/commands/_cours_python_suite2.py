@@ -1,4 +1,8 @@
-"""Suite du cours complet de Python : listes, matrices, tuples, ensembles et dictionnaires (même format que _cours_python_suite)."""
+"""Suite du cours complet de Python : listes, matrices, tuples, ensembles et dictionnaires (même format que _cours_python_suite).
+
+Chaque structure suit l'ordre du PDF : définition, création, accès, opérations, fonctions et méthodes, parcourir.
+Chaque bloc « Exemple : » suivi de « Résultat : » est exécuté par les tests.
+"""
 
 MODULES = []
 
@@ -6,77 +10,168 @@ MODULES = []
 MODULES.append({
     "titre": "Les listes",
     "lecons": [
-        ("texte", "Qu'est-ce qu'une liste ?", """Une liste est une structure de données qui regroupe plusieurs éléments dans une seule variable.
+        ("texte", "1. Définition d'une liste", """Définition
+Une liste est une structure de données qui regroupe plusieurs éléments dans une seule variable.
 • Les éléments sont placés entre crochets [ ] et séparés par des virgules.
 • Sa taille n'est pas fixe : on peut ajouter ou supprimer des éléments à tout moment.
 • Les éléments peuvent être de types différents.
 • Une liste peut contenir des valeurs identiques.
 
+Exemple :
 fruits = ["pomme", "banane", "ananas", 1, 2, 3.14, 6.5, True]
+print(fruits)
+print(type(fruits))
+Résultat :
+['pomme', 'banane', 'ananas', 1, 2, 3.14, 6.5, True]
+<class 'list'>
 
-Trois façons de créer une liste :
-1. Avec des crochets
-liste_1 = []                       # liste vide
+Exemple : des valeurs identiques sont permises
+Exemple :
+notes = [12, 15, 12, 18, 12]
+print(notes)
+print(len(notes))
+Résultat :
+[12, 15, 12, 18, 12]
+5"""),
+
+        ("texte", "2. Création d'une liste", """Méthode 1 : avec des crochets
+Syntaxe : nom_liste = [val1, val2, val3]
+Exemple :
+liste_1 = []
 liste_2 = [1, 2, 3]
-2. Avec la fonction list()
-liste_3 = list((10, 2, 30, 17))
-list("pomme")                      # ['p', 'o', 'm', 'm', 'e'] : chaque caractère devient un élément
-3. Avec list() et range()
-L = list(range(5, 16))             # [5, 6, 7, …, 15]"""),
+liste_3 = ["pomme", "banane", 1 + 3, 5.5, True]
+print(liste_1)
+print(liste_2)
+print(liste_3)
+Résultat :
+[]
+[1, 2, 3]
+['pomme', 'banane', 4, 5.5, True]
 
-        ("texte", "Accès, index et modification", """Afficher toute la liste : print(nom_liste)
-Afficher un élément : print(nom_liste[indice])
-Modifier un élément : nom_liste[indice] = valeur
+Méthode 2 : avec la fonction list()
+Syntaxe : nom_liste = list(séquence)
+Exemple :
+print(list((10, 2, 30, 17)))
+print(list("pomme"))
+Résultat :
+[10, 2, 30, 17]
+['p', 'o', 'm', 'm', 'e']
 
-Les indices commencent à 0. On peut aussi compter à partir de la fin avec des indices négatifs :
+Avec une chaîne, chaque caractère devient un élément.
+
+Méthode 3 : avec list() et range()
+Syntaxe : nom_liste = list(range(start, end, step))
+Exemple :
+print(list(range(5, 16)))
+print(list(range(0, 20, 5)))
+Résultat :
+[5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+[0, 5, 10, 15]"""),
+
+        ("texte", "3. Accès aux éléments d'une liste", """Les indices commencent à 0. On peut aussi compter à partir de la fin avec des indices négatifs.
 
 L = ["pomme", 5, "banane", True, 3.14, 2]
 indices positifs :   0     1     2      3     4    5
 indices négatifs :  -6    -5    -4     -3    -2   -1
 
-print(L[2])     # banane
-print(L[-4])    # banane aussi
-L[1] = 10       # remplace 5 par 10"""),
+1. Afficher toute la liste, ou un élément
+Syntaxe : print(nom_liste) · print(nom_liste[indice])
+Exemple :
+L = ["pomme", 5, "banane", True, 3.14, 2]
+print(L)
+print(L[0])
+print(L[2])
+print(L[-4])
+print(L[-1])
+Résultat :
+['pomme', 5, 'banane', True, 3.14, 2]
+pomme
+banane
+banane
+2
 
-        ("texte", "Le découpage (slicing)", """Le découpage récupère une partie de la liste.
+2. Modifier un élément
+Syntaxe : nom_liste[indice] = valeur
+Exemple :
+L = ["pomme", 5, "banane"]
+L[1] = 10
+L[-1] = "kiwi"
+print(L)
+Résultat :
+['pomme', 10, 'kiwi']
 
+3. Le découpage (slicing)
 Syntaxe : nom_liste[début : fin : pas]
-• début : inclus, 0 par défaut ;
-• fin : EXCLUE, la taille de la liste par défaut ;
-• pas : 1 par défaut.
-
+• début : inclus, 0 par défaut ; fin : EXCLUE, la taille de la liste par défaut ; pas : 1 par défaut.
+Exemple :
 L = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-L[:]        # toute la liste
-L[5:]       # [5, 6, 7, 8, 9]
-L[:4]       # [0, 1, 2, 3]
-L[2:6]      # [2, 3, 4, 5]
-L[::2]      # [0, 2, 4, 6, 8]
+print(L[5:])
+print(L[:4])
+print(L[2:6])
+print(L[::2])
+Résultat :
+[5, 6, 7, 8, 9]
+[0, 1, 2, 3]
+[2, 3, 4, 5]
+[0, 2, 4, 6, 8]
 
-Avec un pas négatif, on parcourt de droite à gauche :
-L[::-1]     # [9, 8, 7, …, 0] : la liste à l'envers
-L[5::-1]    # [5, 4, 3, 2, 1, 0]"""),
+Avec un pas négatif, on parcourt de droite à gauche.
+Exemple :
+L = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+print(L[::-1])
+print(L[5::-1])
+print(L[8:3:-2])
+Résultat :
+[9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+[5, 4, 3, 2, 1, 0]
+[8, 6, 4]
 
-        ("texte", "Opérations sur les listes", """Opérations arithmétiques (elles créent une nouvelle liste)
-[1, 2] + [3, 4]   → [1, 2, 3, 4]   (concaténation)
-[1, 2] * 2        → [1, 2, 1, 2]   (répétition)
+4. Affecter les éléments à des variables
+Exemple :
+L = ["samba", 24, 1.80]
+nom = L[0]
+nom, age, taille = L
+print(nom, age, taille)
+print(L[0:2])
+Résultat :
+samba 24 1.8
+['samba', 24]"""),
+
+        ("texte", "4. Opérations sur les listes", """1. Opérations arithmétiques (elles créent une nouvelle liste)
+Exemple :
+print([1, 2] + [3, 4])
+print([1, 2] * 2)
+Résultat :
+[1, 2, 3, 4]
+[1, 2, 1, 2]
+
 Les listes ne supportent pas -, / ni %.
 
-Comparaisons
-[1, 2] == [1, 2] → True : même longueur, mêmes éléments, même ordre
-[1, 2] == [2, 1] → False
-[1, 2] < [1, 5]  → True : Python compare élément par élément ; au premier élément différent, 2 < 5
+2. Opérations de comparaison
+• == : même longueur, mêmes éléments, même ordre.
+• <, > : Python compare élément par élément ; au premier élément différent, il décide.
+Exemple :
+print([1, 2] == [1, 2])
+print([1, 2] == [2, 1])
+print([1, 2] != [2, 1])
+print([1, 2] < [1, 5])
+print([2, 0] > [1, 9])
+Résultat :
+True
+False
+True
+True
+True
 
-Appartenance
-2 in [1, 2, 3]       → True
-5 not in [1, 2, 3]   → True
+3. Opérations d'appartenance
+Exemple :
+print(2 in [1, 2, 3])
+print(5 not in [1, 2, 3])
+Résultat :
+True
+True"""),
 
-Affecter les éléments à des variables
-L = ["samba", 24, 1.80]
-nom = L[0]                     # par indice
-nom, age, taille = L           # affectation multiple : autant de variables que d'éléments
-debut = L[0:2]                 # par découpage"""),
-
-        ("texte", "Fonction ou méthode ?", """Une fonction est indépendante : elle n'appartient à aucun objet.
+        ("texte", "5. Fonctions et méthodes : la différence", """Une fonction est indépendante : elle n'appartient à aucun objet.
 Syntaxe : nom_fonction(arguments)          ex. len(L), sum(L), sorted(L)
 
 Une méthode est attachée à un objet d'un type précis (liste, chaîne, dictionnaire…).
@@ -84,63 +179,191 @@ Syntaxe : objet.nom_methode(arguments)     ex. L.append(5), L.sort()
 
 Qui modifie l'objet ?
 • Les fonctions ne modifient jamais l'objet : elles renvoient une nouvelle valeur.
-• Sur un objet modifiable (list, dict, set), certaines méthodes le modifient directement (append, sort…).
-• Sur un objet non modifiable (str, tuple, int, float), aucune méthode ne peut le modifier : elles renvoient toujours une nouvelle valeur."""),
+• Sur un objet modifiable (list, dict, set), certaines méthodes le modifient directement.
+• Sur un objet non modifiable (str, tuple, int, float), aucune méthode ne peut le modifier.
 
-        ("texte", "Ajouter et supprimer des éléments", """Ajouter
-• L.append(x) : ajoute x à la fin, toujours comme UN seul élément (même si x est une liste).
-• L.insert(i, x) : insère x à la position i sans rien remplacer.
-  nombres = [1, 2, 4, 5] ; nombres.insert(2, 3) donne [1, 2, 3, 4, 5]
-• L.extend(sequence) : ajoute un par un les éléments d'une autre séquence.
-  L = [1, 2] ; L.extend([3, 4]) donne [1, 2, 3, 4]
+Exemple :
+L = [3, 1, 2]
+triee = sorted(L)
+print(triee, L)
+L.sort()
+print(L)
+Résultat :
+[1, 2, 3] [3, 1, 2]
+[1, 2, 3]
 
-Supprimer
-• L.remove(x) : supprime la PREMIÈRE occurrence de la valeur x (erreur si x n'existe pas).
-  nombres = [1, 2, 3, 2, 4] ; nombres.remove(2) donne [1, 3, 2, 4]
-• L.pop(i) : supprime l'élément d'indice i et le renvoie ; sans indice, supprime le dernier.
-• L.clear() : vide toute la liste.
-• del L[i] ou del L[début:fin] : instruction (ni fonction, ni méthode) qui supprime un élément ou une plage."""),
+sorted() (fonction) a laissé L intacte ; sort() (méthode) a modifié L.
 
-        ("texte", "Compter, trier et chercher", """Fonctions
-len(L) : nombre d'éléments          len([100, 200, 500]) → 3
-sum(L) : somme                      sum([100, 200, 500]) → 800
-max(L) / min(L) : plus grande / plus petite valeur
-sorted(L) : renvoie une NOUVELLE liste triée, sans modifier L
+Exemple avec une chaîne (non modifiable) :
+Exemple :
+mot = "python"
+grand = mot.upper()
+print(grand, mot)
+Résultat :
+PYTHON python"""),
 
-Méthodes (elles modifient la liste)
-L.reverse() : inverse l'ordre              [1, 2, 3] devient [3, 2, 1]
-L.sort() : trie la liste elle-même
+        ("texte", "6. Méthodes pour ajouter et supprimer", """1. Ajouter
+• append(x) : ajoute x à la fin, toujours comme UN seul élément.
+Exemple :
+L = [1, 2]
+L.append(3)
+L.append([4, 5])
+print(L)
+Résultat :
+[1, 2, 3, [4, 5]]
 
-Les paramètres de sort() et sorted() :
-• key : la règle de tri. key=abs (ignore le signe), key=str.lower (ignore les majuscules), key=len (trie par longueur)
-• reverse : False par défaut (du plus petit au plus grand) ; reverse=True pour l'ordre inverse
+• insert(i, x) : insère x à la position i sans rien remplacer.
+Exemple :
+nombres = [1, 2, 4, 5]
+nombres.insert(2, 3)
+print(nombres)
+Résultat :
+[1, 2, 3, 4, 5]
 
-Rechercher
-L.index(x) : indice de la première occurrence de x
-L.count(x) : nombre d'occurrences de x     [100, 200, 100].count(100) → 2
-x in L / x not in L : vérifier la présence"""),
+• extend(séquence) : ajoute un par un les éléments d'une autre séquence.
+Exemple :
+L = [1, 2]
+L.extend([3, 4])
+L.extend("ab")
+print(L)
+Résultat :
+[1, 2, 3, 4, 'a', 'b']
 
-        ("texte", "Copier, parcourir et saisir une liste", """Copier une liste (pour obtenir une liste indépendante)
+2. Supprimer
+• remove(x) : supprime la PREMIÈRE occurrence de la valeur x (erreur si x n'existe pas).
+Exemple :
+nombres = [1, 2, 3, 2, 4]
+nombres.remove(2)
+print(nombres)
+Résultat :
+[1, 3, 2, 4]
+
+• pop(i) : supprime l'élément d'indice i et le renvoie ; sans indice, le dernier.
+Exemple :
+L = [10, 20, 30, 40]
+dernier = L.pop()
+premier = L.pop(0)
+print(dernier, premier, L)
+Résultat :
+40 10 [20, 30]
+
+• clear() : vide toute la liste · del : supprime un élément ou une plage (ce n'est ni une fonction, ni une méthode).
+Exemple :
+L = [0, 1, 2, 3, 4, 5]
+del L[0]
+print(L)
+del L[1:3]
+print(L)
+L.clear()
+print(L)
+Résultat :
+[1, 2, 3, 4, 5]
+[1, 4, 5]
+[]"""),
+
+        ("texte", "7. Fonctions et méthodes pour compter, trier, chercher et copier", """1. Compter et calculer : len(), sum(), max(), min()
+Exemple :
+L = [100, 200, 500]
+print(len(L), sum(L), max(L), min(L))
+Résultat :
+3 800 500 100
+
+2. Trier et inverser : sort(), sorted(), reverse()
+Les paramètres de sort() et sorted() : key (la règle de tri) et reverse (True pour l'ordre décroissant).
+Exemple :
+L = [5, -8, 2, -1]
+print(sorted(L))
+print(sorted(L, reverse=True))
+print(sorted(L, key=abs))
+Résultat :
+[-8, -1, 2, 5]
+[5, 2, -1, -8]
+[-1, 2, 5, -8]
+
+Exemple :
+mots = ["banane", "Ananas", "kiwi"]
+print(sorted(mots))
+print(sorted(mots, key=str.lower))
+print(sorted(mots, key=len))
+mots.reverse()
+print(mots)
+Résultat :
+['Ananas', 'banane', 'kiwi']
+['Ananas', 'banane', 'kiwi']
+['kiwi', 'banane', 'Ananas']
+['kiwi', 'Ananas', 'banane']
+
+3. Chercher : index(), count(), in, not in
+Exemple :
+L = [100, 200, 500, 100, 100]
+print(L.index(500))
+print(L.count(100))
+print(300 in L)
+Résultat :
+2
+3
+False
+
+4. Copier : copy(), list(), [:]
+Attention : copie = L ne copie pas, les deux noms désignent la MÊME liste.
+Exemple :
+L = [1, 2, 3]
+meme = L
 copie = L.copy()
-copie = list(L)
-copie = L[:]
-Attention : copie = L ne copie pas, les deux noms désignent la MÊME liste. Pour une liste imbriquée, utilisez copy.deepcopy().
+L.append(4)
+print(meme)
+print(copie)
+Résultat :
+[1, 2, 3, 4]
+[1, 2, 3]
 
-Parcourir
-for element in L:                        # les valeurs
-    print(element)
-for i in range(len(L)):                  # les indices
-    print(i, L[i])
-for i, element in enumerate(L):          # indice et valeur ensemble
-    print(i, element)
-for a, b in zip(liste1, liste2):         # deux listes en parallèle
-    print(a, b)
+Pour une liste imbriquée, utilisez copy.deepcopy()."""),
 
-Saisir les éléments au clavier
+        ("texte", "8. Parcourir et saisir une liste", """1. Parcourir avec for
+Exemple :
+fruits = ["pomme", "kiwi", "mangue"]
+for fruit in fruits:
+    print(fruit)
+Résultat :
+pomme
+kiwi
+mangue
+
+2. Parcourir avec for et range (par les indices)
+Exemple :
+fruits = ["pomme", "kiwi", "mangue"]
+for i in range(len(fruits)):
+    print("élément", i, ":", fruits[i])
+Résultat :
+élément 0 : pomme
+élément 1 : kiwi
+élément 2 : mangue
+
+3. Parcourir avec enumerate (indice et valeur ensemble)
+Exemple :
+fruits = ["pomme", "kiwi"]
+for i, fruit in enumerate(fruits):
+    print(i, fruit)
+Résultat :
+0 pomme
+1 kiwi
+
+4. Parcourir deux listes en parallèle avec zip
+Exemple :
+noms = ["Awa", "Samba"]
+ages = [20, 24]
+for nom, age in zip(noms, ages):
+    print(nom, age)
+Résultat :
+Awa 20
+Samba 24
+
+5. Saisir les éléments au clavier
 liste = []
 n = int(input("Combien d'éléments ? "))
 for i in range(n):
-    liste.append(int(input("Élément : ")))"""),
+    liste.append(int(input("Élément : ")))
+print(liste)"""),
 
         ("code", "Exercice : la moyenne des notes",
          "La liste notes contient 4 notes. Calculez la moyenne avec sum() et len(), puis affichez-la.",
@@ -163,6 +386,8 @@ for i in range(n):
          [("[1, 3, 2]", True), ("[1, 3]", False), ("[1, 2, 3]", False)]),
         ("Que donne [1, 2] * 2 ?", "* répète la liste.",
          [("[1, 2, 1, 2]", True), ("[2, 4]", False), ("une erreur", False)]),
+        ("Après copie = L puis L.append(9), que contient copie ?", "copie = L ne copie pas : c'est la même liste.",
+         [("Le 9 aussi : c'est la même liste", True), ("L'ancienne liste, sans le 9", False), ("Une liste vide", False)]),
     ],
 })
 
@@ -170,67 +395,159 @@ for i in range(n):
 MODULES.append({
     "titre": "Les listes imbriquées et les matrices",
     "lecons": [
-        ("texte", "Les listes imbriquées", """Une liste imbriquée est une liste qui contient d'autres listes : un élément de la liste principale est lui-même une liste.
+        ("texte", "1. Définition et création d'une liste imbriquée", """Définition
+Une liste imbriquée est une liste qui contient d'autres listes : un élément de la liste principale est lui-même une liste.
 
+Syntaxe : nom_liste = [val1, [val1, val2], [val1, val2], val2]
+Exemple :
 L = ["pomme", ["orange", 300, False], 5, True, [["fraise", 200], 3.14]]
+print(L)
+print(len(L))
+Résultat :
+['pomme', ['orange', 300, False], 5, True, [['fraise', 200], 3.14]]
+5
 
-Accès
-L[0]          → "pomme"
-L[1]          → ["orange", 300, False]  (une sous-liste)
-L[1][0]       → "orange"
-L[4][0][0]    → "fraise"   (trois niveaux)
+La liste principale a 5 éléments : deux d'entre eux sont des listes.
 
-Les indices négatifs et le découpage marchent à chaque niveau :
-L[-1]         → [["fraise", 200], 3.14]
-L[1][-1]      → False
-L[1][0:2]     → ["orange", 300]
-
-Modifier : L[1][1] = 400"""),
-
-        ("texte", "Les matrices (listes 2D)", """Une liste à deux dimensions est une liste principale qui contient plusieurs sous-listes de même taille. Chaque sous-liste est une ligne, et chaque position dans la ligne est une colonne.
-
-matrice = [[1, 2, 3],
-           [4, 5, 6],
-           [7, 8, 9]]
-
-matrice[0]       → [1, 2, 3]  (la ligne 0)
-matrice[1][2]    → 6          (ligne 1, colonne 2)
-matrice[2][0] = 70            (modifier un élément)
-
-Méthodes sur les lignes
-matrice.append([10, 11, 12])     ajouter une ligne
-matrice.insert(1, [0, 0, 0])     insérer une ligne
-matrice.pop(0)                   supprimer une ligne
-Méthodes dans une ligne
-matrice[0].append(5) · matrice[1].pop() · matrice[0].sort()
-
-Fonctions utiles
-len(matrice)                          nombre de lignes
-len(matrice[0])                       nombre de colonnes
-sum(sum(ligne) for ligne in matrice)  somme de tous les éléments
-max(max(ligne) for ligne in matrice)  plus grande valeur
-
-Piège : 2 in matrice donne False, car on teste les lignes. Pour chercher un élément : any(2 in ligne for ligne in matrice)."""),
-
-        ("texte", "Parcourir et saisir une matrice", """On distingue deux niveaux : les lignes (les sous-listes) et les éléments dans chaque ligne.
-
-Afficher les lignes
+Une matrice (liste 2D) est une liste principale qui contient plusieurs sous-listes de même taille. Chaque sous-liste est une ligne, et chaque position dans la ligne est une colonne.
+Exemple :
+matrice = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 for ligne in matrice:
     print(ligne)
+Résultat :
+[1, 2, 3]
+[4, 5, 6]
+[7, 8, 9]"""),
 
-Afficher chaque élément
+        ("texte", "2. Accès aux éléments d'une liste imbriquée", """Syntaxe
+nom_liste[indice]                → une ligne (une sous-liste)
+nom_liste[ligne][colonne]        → un élément (2 dimensions)
+nom_liste[a][b][c]               → un élément (3 dimensions)
+
+Exemple :
+L = ["pomme", ["orange", 300, False], 5, True, [["fraise", 200], 3.14]]
+print(L[0])
+print(L[1])
+print(L[1][0])
+print(L[4][0][0])
+print(L[-1][-1])
+Résultat :
+pomme
+['orange', 300, False]
+orange
+fraise
+3.14
+
+Exemple avec une matrice :
+Exemple :
+matrice = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(matrice[0])
+print(matrice[1][2])
+print(matrice[-1][0])
+Résultat :
+[1, 2, 3]
+6
+7
+
+Modifier une ligne ou un élément
+Exemple :
+matrice = [[1, 2, 3], [4, 5, 6]]
+matrice[0] = [10, 20, 30]
+matrice[1][2] = 60
+print(matrice)
+Résultat :
+[[10, 20, 30], [4, 5, 60]]
+
+Le découpage marche à chaque niveau.
+Exemple :
+matrice = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(matrice[0:2])
+print(matrice[2][1:])
+Résultat :
+[[1, 2, 3], [4, 5, 6]]
+[8, 9]"""),
+
+        ("texte", "3. Opérations, fonctions et méthodes sur les matrices", """1. Méthodes sur les lignes
+Exemple :
+A = [[1, 2], [3, 4]]
+A.append([5, 6])
+A.insert(0, [0, 0])
+print(A)
+A.pop(0)
+print(A)
+Résultat :
+[[0, 0], [1, 2], [3, 4], [5, 6]]
+[[1, 2], [3, 4], [5, 6]]
+
+2. Méthodes dans une ligne
+Exemple :
+A = [[3, 1, 2], [4, 5, 6]]
+A[0].sort()
+A[1].append(7)
+print(A)
+Résultat :
+[[1, 2, 3], [4, 5, 6, 7]]
+
+3. Fonctions utiles
+Exemple :
+A = [[1, 2, 3], [4, 5, 6]]
+print(len(A))
+print(len(A[0]))
+print(sum(sum(ligne) for ligne in A))
+print(max(max(ligne) for ligne in A))
+Résultat :
+2
+3
+21
+6
+
+4. Appartenance : attention au piège
+in teste les éléments de la liste principale, c'est-à-dire les lignes.
+Exemple :
+A = [[1, 2], [3, 4]]
+print([1, 2] in A)
+print(2 in A)
+print(any(2 in ligne for ligne in A))
+Résultat :
+True
+False
+True"""),
+
+        ("texte", "4. Parcourir et saisir une matrice", """On distingue deux niveaux : les lignes (les sous-listes) et les éléments dans chaque ligne.
+
+1. Afficher les lignes
+Exemple :
+matrice = [[1, 2, 3], [4, 5, 6]]
+for ligne in matrice:
+    print(ligne)
+Résultat :
+[1, 2, 3]
+[4, 5, 6]
+
+2. Afficher chaque élément avec deux boucles
+Exemple :
+matrice = [[1, 2, 3], [4, 5, 6]]
 for ligne in matrice:
     for element in ligne:
         print(element, end=" ")
     print()
+Résultat :
+1 2 3
+4 5 6
 
-Avec les indices
+3. Avec les indices
+Exemple :
+matrice = [[1, 2], [3, 4]]
 for i in range(len(matrice)):
     for j in range(len(matrice[0])):
-        print(matrice[i][j], end=" ")
-    print()
+        print(f"[{i}][{j}] = {matrice[i][j]}")
+Résultat :
+[0][0] = 1
+[0][1] = 2
+[1][0] = 3
+[1][1] = 4
 
-Saisir une matrice au clavier
+4. Saisir une matrice au clavier
 matrice = []
 for i in range(lignes):
     ligne = []
@@ -261,79 +578,178 @@ for i in range(lignes):
 MODULES.append({
     "titre": "Les tuples",
     "lecons": [
-        ("texte", "Qu'est-ce qu'un tuple ?", """Un tuple regroupe plusieurs éléments dans une seule variable, comme une liste, mais :
+        ("texte", "1. Définition d'un tuple", """Définition
+Un tuple regroupe plusieurs éléments dans une seule variable, comme une liste, mais :
 • ses éléments sont placés entre parenthèses ( ) ;
 • il est IMMUABLE : après sa création, on ne peut ni modifier, ni ajouter, ni supprimer d'éléments ;
 • il peut contenir des types différents et des valeurs identiques.
 
+Exemple :
 fruits = ("pomme", "banane", "ananas", 1, 2, 3.14, True)
+print(fruits)
+print(type(fruits))
+Résultat :
+('pomme', 'banane', 'ananas', 1, 2, 3.14, True)
+<class 'tuple'>"""),
 
-Créer un tuple
-t1 = ()                         # tuple vide
+        ("texte", "2. Création d'un tuple", """Méthode 1 : avec des parenthèses
+Exemple :
+t1 = ()
 t2 = (1, 2, 3)
-t3 = tuple([10, 2, 30])         # avec la fonction tuple()
-t4 = tuple(range(5, 16))        # (5, 6, …, 15)
-t5 = (5,)                       # un seul élément : la virgule est obligatoire, (5) n'est qu'un nombre"""),
+t3 = ("pomme", 1 + 3, 5.5)
+print(t1, t2, t3)
+Résultat :
+() (1, 2, 3) ('pomme', 4, 5.5)
 
-        ("texte", "Accès, découpage et opérations", """L'accès fonctionne comme pour les listes :
+Attention : pour un seul élément, la virgule est obligatoire.
+Exemple :
+a = (5)
+b = (5,)
+print(type(a), type(b))
+Résultat :
+<class 'int'> <class 'tuple'>
+
+Méthode 2 : avec la fonction tuple()
+Exemple :
+print(tuple([10, 2, 30]))
+print(tuple("kiwi"))
+Résultat :
+(10, 2, 30)
+('k', 'i', 'w', 'i')
+
+Méthode 3 : avec tuple() et range()
+Exemple :
+print(tuple(range(5, 11)))
+Résultat :
+(5, 6, 7, 8, 9, 10)"""),
+
+        ("texte", "3. Accès aux éléments d'un tuple", """L'accès fonctionne comme pour les listes : indices positifs, négatifs et découpage.
+Exemple :
 T = ("pomme", 5, "banane", True, 3.14, 2)
-T[2]      → "banane"
-T[-4]     → "banane"
-T[1:3]    → (5, "banane")
-T[::-1]   → le tuple à l'envers
+print(T[2])
+print(T[-4])
+print(T[1:3])
+print(T[::-1])
+Résultat :
+banane
+banane
+(5, 'banane')
+(2, 3.14, True, 'banane', 5, 'pomme')
 
-Mais on ne peut PAS modifier un élément :
-T[0] = "kiwi"    # TypeError : un tuple ne supporte pas l'affectation
-Pour « modifier », on crée un nouveau tuple, ou on passe par une liste : L = list(T), on modifie L, puis T = tuple(L).
-
-Opérations (elles créent un nouveau tuple)
-(1, 2) + (3, 4) → (1, 2, 3, 4)
-(1, 2) * 2      → (1, 2, 1, 2)
-Comparaisons ==, !=, <, > : comme pour les listes, élément par élément
-2 in (1, 2, 3) → True
+Mais on ne peut PAS modifier un élément : T[0] = "kiwi" provoque une erreur TypeError.
+Pour « modifier », on passe par une liste, puis on recrée un tuple.
+Exemple :
+T = ("pomme", 5, "banane")
+L = list(T)
+L[0] = "kiwi"
+T = tuple(L)
+print(T)
+Résultat :
+('kiwi', 5, 'banane')
 
 Affectation multiple (très utilisée avec les tuples)
-nom, age, taille = ("samba", 24, 1.80)"""),
+Exemple :
+nom, age, taille = ("samba", 24, 1.80)
+print(nom, age, taille)
+Résultat :
+samba 24 1.8"""),
 
-        ("texte", "Fonctions et méthodes des tuples", """Comme un tuple est immuable, il a très peu de méthodes : seulement index() et count().
+        ("texte", "4. Opérations sur les tuples", """Les opérations créent toujours un NOUVEAU tuple.
 
-T.index(x) : indice de la première occurrence de x
-T.count(x) : nombre d'occurrences de x
-(100, 200, 500, 100, 100).count(100) → 3
+1. Opérations arithmétiques
+Exemple :
+print((1, 2) + (3, 4))
+print((1, 2) * 2)
+Résultat :
+(1, 2, 3, 4)
+(1, 2, 1, 2)
 
-Les fonctions marchent aussi (elles ne modifient rien) :
-len(T), sum(T), max(T), min(T)
-sorted(T) : renvoie une LISTE triée (le tuple reste inchangé)
+2. Comparaisons : comme pour les listes, élément par élément
+Exemple :
+print((1, 2) == (1, 2))
+print((1, 2) == (2, 1))
+print((1, 2) < (1, 5))
+Résultat :
+True
+False
+True
 
-Ce qui n'existe PAS sur un tuple : append, insert, remove, pop, sort, reverse, clear, copy.
-Pour obtenir un tuple trié : tuple(sorted(T)). À l'envers : T[::-1].
+3. Appartenance
+Exemple :
+print(2 in (1, 2, 3))
+print(5 not in (1, 2, 3))
+Résultat :
+True
+True"""),
 
-Copier un tuple est rarement utile puisqu'il ne peut pas changer : copie = T suffit."""),
+        ("texte", "5. Fonctions et méthodes des tuples", """Comme un tuple est immuable, il n'a que deux méthodes : index() et count().
+Exemple :
+T = (100, 200, 500, 100, 100)
+print(T.index(500))
+print(T.count(100))
+Résultat :
+2
+3
 
-        ("texte", "Parcourir, saisir et tuples 2D", """Parcourir
-for element in T:
-    print(element)
-for i in range(len(T)):
-    print(i, T[i])
-for i, element in enumerate(T):
-    print(i, element)
-for a, b in zip(T1, T2):
-    print(a, b)
+Les fonctions marchent aussi : elles ne modifient rien.
+Exemple :
+T = (100, 200, 500)
+print(len(T), sum(T), max(T), min(T))
+Résultat :
+3 800 500 100
 
-Saisir un tuple au clavier : on remplit d'abord une liste, puis on la convertit
+sorted() renvoie toujours une LISTE ; pour obtenir un tuple trié, on reconvertit.
+Exemple :
+T = (3, 1, 2)
+print(sorted(T))
+print(tuple(sorted(T)))
+print(T[::-1])
+print(T)
+Résultat :
+[1, 2, 3]
+(1, 2, 3)
+(2, 1, 3)
+(3, 1, 2)
+
+Ce qui n'existe PAS sur un tuple : append, insert, remove, pop, sort, reverse, clear, copy."""),
+
+        ("texte", "6. Parcourir un tuple et tuples 2D", """1. Parcourir
+Exemple :
+T = ("Awa", "Samba", "Moussa")
+for nom in T:
+    print(nom)
+for i, nom in enumerate(T):
+    print(i, nom)
+Résultat :
+Awa
+Samba
+Moussa
+0 Awa
+1 Samba
+2 Moussa
+
+2. Saisir un tuple au clavier : on remplit d'abord une liste, puis on la convertit
 elements = []
 n = int(input("Combien d'éléments ? "))
 for i in range(n):
     elements.append(input(f"Élément {i + 1} : "))
 T = tuple(elements)
 
-Tuple imbriqué / tuple 2D
+3. Tuple imbriqué / tuple 2D
+Exemple :
 matrice = ((1, 2, 3), (4, 5, 6), (7, 8, 9))
-matrice[1][2]  → 6
+print(matrice[1])
+print(matrice[1][2])
 for ligne in matrice:
     for element in ligne:
         print(element, end=" ")
-    print()"""),
+    print()
+Résultat :
+(4, 5, 6)
+6
+1 2 3
+4 5 6
+7 8 9"""),
 
         ("code", "Exercice : compter dans un tuple",
          "Le tuple notes contient plusieurs notes. Affichez combien de fois la note 15 apparaît.",
@@ -358,64 +774,164 @@ for ligne in matrice:
 MODULES.append({
     "titre": "Les ensembles (set)",
     "lecons": [
-        ("texte", "Qu'est-ce qu'un ensemble ?", """Un ensemble (set) regroupe plusieurs éléments UNIQUES dans une seule variable.
+        ("texte", "1. Définition d'un ensemble", """Définition
+Un ensemble (set) regroupe plusieurs éléments UNIQUES dans une seule variable.
 • Les éléments sont placés entre accolades { } et séparés par des virgules.
 • Les doublons sont automatiquement ignorés.
-• Un ensemble n'a pas d'ordre ni d'indice : E[0] provoque une erreur.
+• Un ensemble n'a pas d'ordre ni d'indice.
 • On peut ajouter ou supprimer des éléments, mais les éléments eux-mêmes doivent être immuables (nombres, chaînes, tuples…).
 
-E = {1, 2, 2, 3}       # donne {1, 2, 3}
+Exemple :
+E = {3, 1, 2, 2, 3}
+print(len(E))
+print(sorted(E))
+print(type(E))
+Résultat :
+3
+[1, 2, 3]
+<class 'set'>
 
-Créer un ensemble
+Les doublons ont disparu. Dans ce cours, on affiche souvent sorted(E) : l'ordre d'affichage d'un ensemble n'est pas garanti."""),
+
+        ("texte", "2. Création d'un ensemble", """Méthode 1 : avec des accolades
+Exemple :
 E1 = {1, 2, 3}
-E2 = set()                    # ensemble vide : attention, {} crée un DICTIONNAIRE vide
-E3 = set([10, 2, 30, 10])     # {10, 2, 30}
-E4 = set("pomme")             # {'p', 'o', 'm', 'e'} : chaque caractère unique
-E5 = set(range(5, 16))
+print(sorted(E1))
+Résultat :
+[1, 2, 3]
 
-Afficher : print(E), ou une boucle for element in E (l'ordre n'est pas garanti)."""),
+Méthode 2 : avec la fonction set()
+Attention : {} crée un DICTIONNAIRE vide. Pour un ensemble vide, on écrit set().
+Exemple :
+vide = set()
+pas_un_set = {}
+print(type(vide), type(pas_un_set))
+print(sorted(set([10, 2, 30, 10])))
+print(sorted(set("pomme")))
+Résultat :
+<class 'set'> <class 'dict'>
+[2, 10, 30]
+['e', 'm', 'o', 'p']
 
-        ("texte", "Ajouter, supprimer et autres fonctions", """Ajouter
-E.add(x) : ajoute un élément
-E.update(autre) : ajoute tous les éléments d'un autre ensemble, d'une liste ou d'un tuple
+Méthode 3 : avec set() et range()
+Exemple :
+print(sorted(set(range(5, 10))))
+Résultat :
+[5, 6, 7, 8, 9]"""),
 
-Supprimer
-E.remove(x) : supprime x ; ERREUR si x n'existe pas
-E.discard(x) : supprime x ; pas d'erreur si x n'existe pas
-E.pop() : supprime et renvoie un élément quelconque (on ne choisit pas lequel)
-E.clear() : vide l'ensemble
+        ("texte", "3. Accès aux éléments d'un ensemble", """Un ensemble n'a pas d'indice : E[0] provoque une erreur TypeError.
+On accède aux éléments de deux façons.
 
-Fonctions
+1. Vérifier la présence d'un élément avec in et not in
+Exemple :
+E = {10, 20, 30}
+print(20 in E)
+print(50 not in E)
+Résultat :
+True
+True
+
+2. Parcourir l'ensemble avec une boucle for
+Exemple :
+E = {30, 10, 20}
+for element in sorted(E):
+    print(element)
+Résultat :
+10
+20
+30"""),
+
+        ("texte", "4. Fonctions et méthodes des ensembles", """1. Ajouter : add() et update()
+Exemple :
+E = {1, 2}
+E.add(3)
+E.add(2)
+E.update([4, 5], (6,))
+print(sorted(E))
+Résultat :
+[1, 2, 3, 4, 5, 6]
+
+add(2) n'a rien changé : 2 était déjà dans l'ensemble.
+
+2. Supprimer : remove(), discard(), pop(), clear()
+• remove(x) provoque une erreur si x n'existe pas ; discard(x) non.
+Exemple :
+E = {1, 2, 3}
+E.remove(1)
+E.discard(99)
+print(sorted(E))
+E.clear()
+print(E)
+Résultat :
+[2, 3]
+set()
+
+pop() supprime et renvoie un élément quelconque : on ne choisit pas lequel.
+
+3. Fonctions : len(), sum(), max(), min()
+Exemple :
 E = {10, 20, 30, 40, 50}
-len(E) → 5 · sum(E) → 150 · max(E) → 50 · min(E) → 10
-x in E / x not in E
+print(len(E), sum(E), max(E), min(E))
+Résultat :
+5 150 50 10
 
-Copier : copie = E.copy()
-Ensemble non modifiable : F = frozenset(E). On ne peut plus rien y ajouter ni supprimer."""),
+4. Copier : copy() · Ensemble non modifiable : frozenset()
+Exemple :
+E = {1, 2}
+F = frozenset(E)
+C = E.copy()
+E.add(3)
+print(sorted(C), sorted(F))
+Résultat :
+[1, 2] [1, 2]
 
-        ("texte", "Les opérations d'ensembles", """E1 = {1, 2, 3, 4}   E2 = {3, 4, 5}
+Un frozenset n'a ni add(), ni remove() : on ne peut plus le modifier."""),
 
-Union : tous les éléments des deux ensembles
-E1 | E2  ou  E1.union(E2)                         → {1, 2, 3, 4, 5}
+        ("texte", "5. Opérations d'ensembles", """Ce sont les opérations des mathématiques.
 
-Intersection : les éléments communs
-E1 & E2  ou  E1.intersection(E2)                  → {3, 4}
+1. Union (| ou union) : tous les éléments des deux ensembles
+2. Intersection (& ou intersection) : les éléments communs
+3. Différence (- ou difference) : les éléments du premier qui ne sont pas dans le second
+4. Différence symétrique (^ ou symmetric_difference) : les éléments qui sont dans un seul des deux
 
-Différence : les éléments de E1 qui ne sont pas dans E2
-E1 - E2  ou  E1.difference(E2)                    → {1, 2}
+Exemple :
+E1 = {1, 2, 3, 4}
+E2 = {3, 4, 5}
+print(sorted(E1 | E2))
+print(sorted(E1 & E2))
+print(sorted(E1 - E2))
+print(sorted(E1 ^ E2))
+print(sorted(E1.union(E2)))
+Résultat :
+[1, 2, 3, 4, 5]
+[3, 4]
+[1, 2]
+[1, 2, 5]
+[1, 2, 3, 4, 5]
 
-Différence symétrique : les éléments qui sont dans un seul des deux
-E1 ^ E2  ou  E1.symmetric_difference(E2)          → {1, 2, 5}
+Les versions |=, &=, -=, ^= modifient le premier ensemble directement.
+Exemple :
+E = {1, 2, 3}
+E |= {9}
+print(sorted(E))
+Résultat :
+[1, 2, 3, 9]
 
-Versions qui modifient E1 directement : |=, &=, -=, ^=
-(ou update, intersection_update, difference_update, symmetric_difference_update)
-
-Comparaisons
-E1 <= E2 ou E1.issubset(E2) : E1 est un sous-ensemble de E2
-E1 < E2 : sous-ensemble propre (E2 a au moins un élément en plus)
-E1 >= E2 ou E1.issuperset(E2) : E1 est un sur-ensemble de E2
-E1 == E2 : mêmes éléments
-E1.isdisjoint(E2) : True si aucun élément commun"""),
+5. Sous-ensemble, sur-ensemble, égalité, disjonction
+Exemple :
+A = {1, 2}
+B = {1, 2, 3}
+print(A <= B, A.issubset(B))
+print(A < B)
+print(B >= A, B.issuperset(A))
+print(A == {2, 1})
+print(A.isdisjoint({7, 8}))
+Résultat :
+True True
+True
+True True
+True
+True"""),
 
         ("code", "Exercice : les éléments communs",
          "Affichez la liste triée des éléments communs aux deux ensembles (utilisez & puis sorted).",
@@ -443,89 +959,259 @@ E1.isdisjoint(E2) : True si aucun élément commun"""),
 MODULES.append({
     "titre": "Les dictionnaires",
     "lecons": [
-        ("texte", "Qu'est-ce qu'un dictionnaire ?", """Un dictionnaire stocke des informations sous forme de paires clé : valeur.
-• Les éléments sont placés entre accolades { }, chaque clé est associée à une valeur.
+        ("texte", "1. Définition d'un dictionnaire", """Définition
+Un dictionnaire stocke des informations sous forme de paires clé : valeur.
+• Les éléments sont placés entre accolades { } ; chaque clé est associée à une valeur.
 • Chaque clé est unique ; les valeurs peuvent se répéter et être de n'importe quel type.
 • Il est modifiable, et l'ordre d'insertion est conservé.
 
+Exemple :
 personne = {"nom": "Samba", "age": 24, "pays": "Canada"}
+print(personne)
+print(type(personne))
+Résultat :
+{'nom': 'Samba', 'age': 24, 'pays': 'Canada'}
+<class 'dict'>
 
-Créer un dictionnaire
-d1 = {}                                          # vide
-d2 = dict(nom="Samba", age=24)                   # avec dict()
-d3 = dict([("nom", "Samba"), ("age", 24)])       # à partir de paires
-d4 = dict(zip(["nom", "age"], ["Samba", 24]))    # à partir de deux listes
-d5 = dict.fromkeys(["a", "b", "c"], 0)           # {"a": 0, "b": 0, "c": 0}"""),
+Si une clé est écrite deux fois, la dernière valeur l'emporte.
+Exemple :
+d = {"a": 1, "a": 2}
+print(d)
+Résultat :
+{'a': 2}"""),
 
-        ("texte", "Accéder et modifier", """Afficher tout : print(personne)
+        ("texte", "2. Création d'un dictionnaire", """Méthode 1 : avec des accolades
+Exemple :
+d1 = {}
+d2 = {"pomme": 150, "banane": 202}
+print(d1, d2)
+Résultat :
+{} {'pomme': 150, 'banane': 202}
 
-Accéder à une valeur par sa clé
-personne["nom"]                  → "Samba" (erreur KeyError si la clé n'existe pas)
-personne.get("ville", "inconnue") → "inconnue" : get renvoie une valeur par défaut au lieu d'une erreur
+Méthode 2 : avec la fonction dict()
+Exemple :
+print(dict(nom="Samba", age=24))
+print(dict([("nom", "Samba"), ("age", 24)]))
+Résultat :
+{'nom': 'Samba', 'age': 24}
+{'nom': 'Samba', 'age': 24}
 
-Toutes les clés, valeurs ou paires
-personne.keys()     → les clés
-personne.values()   → les valeurs
-personne.items()    → les paires (clé, valeur)
+Méthode 3 : avec dict() et zip(), à partir de deux listes
+Exemple :
+cles = ["nom", "age"]
+valeurs = ["Samba", 24]
+print(dict(zip(cles, valeurs)))
+Résultat :
+{'nom': 'Samba', 'age': 24}
 
-Modifier ou ajouter
-personne["age"] = 25          # la clé existe : la valeur est remplacée
-personne["ville"] = "Laval"   # la clé n'existe pas : elle est ajoutée"""),
+Méthode 4 : avec fromkeys(), toutes les clés avec la même valeur
+Exemple :
+print(dict.fromkeys(["a", "b", "c"], 0))
+Résultat :
+{'a': 0, 'b': 0, 'c': 0}"""),
 
-        ("texte", "Ajouter et supprimer", """Ajouter ou mettre à jour
-d.update({"age": 30, "ville": "Laval"})  : ajoute ou remplace plusieurs paires
-d.update(autre_dictionnaire)
-d.setdefault("langage", "python")        : renvoie la valeur de la clé ; si elle n'existe pas, l'ajoute avec cette valeur
-  D = {"langage": "python"}
-  D.setdefault("langage", "java")        → "python" (la clé existait, rien ne change)
-  D.setdefault("version")                → ajoute "version": None
+        ("texte", "3. Accès aux éléments d'un dictionnaire", """1. Accéder à une valeur par sa clé
+nom_dict[clé] provoque une erreur KeyError si la clé n'existe pas ; get() renvoie une valeur par défaut à la place.
+Exemple :
+personne = {"nom": "Samba", "age": 24}
+print(personne["nom"])
+print(personne.get("age"))
+print(personne.get("ville", "inconnue"))
+Résultat :
+Samba
+24
+inconnue
 
-Supprimer
-d.pop("age")                       : supprime la clé et renvoie sa valeur
-d.pop("age", "absent")             : renvoie "absent" au lieu d'une erreur si la clé n'existe pas
-d.popitem()                        : supprime la DERNIÈRE paire ajoutée et la renvoie sous forme de tuple
-d.clear()                          : vide le dictionnaire
-del d["age"]                       : supprime la paire de cette clé"""),
+2. Toutes les clés, toutes les valeurs, toutes les paires
+Exemple :
+personne = {"nom": "Samba", "age": 24}
+print(list(personne.keys()))
+print(list(personne.values()))
+print(list(personne.items()))
+Résultat :
+['nom', 'age']
+['Samba', 24]
+[('nom', 'Samba'), ('age', 24)]
 
-        ("texte", "Trier, copier et parcourir", """Fonctions
-len(d)                    : nombre de paires
-sorted(d)                 : liste des clés triées
-sorted(d.values())        : liste des valeurs triées
-sorted(d.items(), key=lambda paire: paire[1])   : paires triées par valeur
-Ajoutez reverse=True pour l'ordre décroissant.
+3. Modifier ou ajouter
+Si la clé existe, sa valeur est remplacée ; sinon, la paire est ajoutée.
+Exemple :
+personne = {"nom": "Samba", "age": 24}
+personne["age"] = 25
+personne["ville"] = "Laval"
+print(personne)
+Résultat :
+{'nom': 'Samba', 'age': 25, 'ville': 'Laval'}"""),
 
-Copier : copie = d.copy()
+        ("texte", "4. Méthodes pour ajouter et supprimer", """1. update() : ajoute ou remplace plusieurs paires
+Exemple :
+d = {"nom": "Samba", "age": 24}
+d.update({"age": 30, "ville": "Laval"})
+print(d)
+Résultat :
+{'nom': 'Samba', 'age': 30, 'ville': 'Laval'}
 
-Parcourir
-for cle in d:                       # les clés
-    print(cle)
-for valeur in d.values():           # les valeurs
-    print(valeur)
-for cle, valeur in d.items():       # les deux
-    print(cle, ":", valeur)"""),
+2. setdefault() : renvoie la valeur de la clé ; si la clé n'existe pas, l'ajoute avec la valeur donnée (None par défaut)
+Exemple :
+D = {"langage": "python"}
+print(D.setdefault("langage", "java"))
+print(D.setdefault("version", "3.12"))
+print(D)
+Résultat :
+python
+3.12
+{'langage': 'python', 'version': '3.12'}
 
-        ("texte", "Les dictionnaires imbriqués (2D)", """Un dictionnaire imbriqué contient d'autres dictionnaires. Chaque sous-dictionnaire, repéré par une clé, joue le rôle d'une « ligne ».
+3. pop() : supprime une clé et renvoie sa valeur (avec un message par défaut si elle n'existe pas)
+Exemple :
+d = {"nom": "Samba", "age": 24}
+print(d.pop("age"))
+print(d.pop("ville", "absente"))
+print(d)
+Résultat :
+24
+absente
+{'nom': 'Samba'}
 
+4. popitem() : supprime la DERNIÈRE paire ajoutée et la renvoie sous forme de tuple
+Exemple :
+d = {"a": 1, "b": 2, "c": 3}
+print(d.popitem())
+print(d)
+Résultat :
+('c', 3)
+{'a': 1, 'b': 2}
+
+5. clear() vide le dictionnaire · del supprime la paire d'une clé
+Exemple :
+d = {"a": 1, "b": 2}
+del d["a"]
+print(d)
+d.clear()
+print(d)
+Résultat :
+{'b': 2}
+{}"""),
+
+        ("texte", "5. Opérations : compter, trier, copier", """1. Compter : len()
+Exemple :
+notes = {"Awa": 15, "Samba": 12, "Moussa": 18}
+print(len(notes))
+Résultat :
+3
+
+2. Trier : sorted() renvoie une liste triée
+Exemple :
+notes = {"Awa": 15, "Samba": 12, "Moussa": 18}
+print(sorted(notes))
+print(sorted(notes.values()))
+print(sorted(notes.items(), key=lambda paire: paire[1], reverse=True))
+Résultat :
+['Awa', 'Moussa', 'Samba']
+[12, 15, 18]
+[('Moussa', 18), ('Awa', 15), ('Samba', 12)]
+
+3. Appartenance : in teste les CLÉS
+Exemple :
+notes = {"Awa": 15}
+print("Awa" in notes)
+print(15 in notes)
+print(15 in notes.values())
+Résultat :
+True
+False
+True
+
+4. Copier : copy()
+Exemple :
+d = {"a": 1}
+copie = d.copy()
+d["b"] = 2
+print(copie)
+Résultat :
+{'a': 1}"""),
+
+        ("texte", "6. Parcourir un dictionnaire", """1. Parcourir les clés
+Exemple :
+notes = {"Awa": 15, "Samba": 12}
+for nom in notes:
+    print(nom)
+Résultat :
+Awa
+Samba
+
+2. Parcourir les valeurs
+Exemple :
+notes = {"Awa": 15, "Samba": 12}
+for note in notes.values():
+    print(note)
+Résultat :
+15
+12
+
+3. Parcourir les clés et les valeurs
+Exemple :
+notes = {"Awa": 15, "Samba": 12}
+for nom, note in notes.items():
+    print(nom, ":", note)
+Résultat :
+Awa : 15
+Samba : 12"""),
+
+        ("texte", "7. Les dictionnaires imbriqués (2D)", """Définition
+Un dictionnaire imbriqué contient d'autres dictionnaires. Chaque sous-dictionnaire, repéré par une clé, joue le rôle d'une « ligne ».
+
+Création
+Exemple :
 boutique = {
     "P001": {"nom": "T-shirt", "prix": 5000, "stock": 20},
     "P002": {"nom": "Jean", "prix": 12000, "stock": 10},
 }
+print(len(boutique))
+Résultat :
+2
 
 Accès
-boutique["P001"]              → {"nom": "T-shirt", "prix": 5000, "stock": 20}
-boutique["P001"]["prix"]      → 5000
-boutique["P001"].keys()       → les sous-clés
+Exemple :
+boutique = {
+    "P001": {"nom": "T-shirt", "prix": 5000, "stock": 20},
+    "P002": {"nom": "Jean", "prix": 12000, "stock": 10},
+}
+print(boutique["P001"])
+print(boutique["P001"]["prix"])
+print(list(boutique["P002"].keys()))
+Résultat :
+{'nom': 'T-shirt', 'prix': 5000, 'stock': 20}
+5000
+['nom', 'prix', 'stock']
 
-Ajouter et modifier
-boutique["P003"] = {"nom": "Basket", "prix": 25000, "stock": 5}   # nouvelle ligne
-boutique["P001"]["stock"] = 18                                    # modifier une information
-del boutique["P002"]                                              # supprimer une ligne
+Ajouter, modifier, supprimer
+Exemple :
+boutique = {"P001": {"nom": "T-shirt", "stock": 20}}
+boutique["P002"] = {"nom": "Basket", "stock": 5}
+boutique["P001"]["stock"] = 18
+del boutique["P002"]
+print(boutique)
+Résultat :
+{'P001': {'nom': 'T-shirt', 'stock': 18}}
 
 Parcourir
-for code, produit in boutique.items():
-    print(code)
-    for cle, valeur in produit.items():
-        print("  ", cle, ":", valeur)"""),
+Exemple :
+etudiants = {
+    "Alice": {"age": 22, "filiere": "Informatique"},
+    "Bob": {"age": 24, "filiere": "Mathématiques"},
+}
+for nom, infos in etudiants.items():
+    print(nom)
+    for cle, valeur in infos.items():
+        print("  ", cle, ":", valeur)
+Résultat :
+Alice
+   age : 22
+   filiere : Informatique
+Bob
+   age : 24
+   filiere : Mathématiques"""),
 
         ("code", "Exercice : le stock total",
          "Calculez le nombre total d'articles en stock dans la boutique (la somme des valeurs « stock »), puis affichez-le.",
@@ -545,6 +1231,8 @@ for code, produit in boutique.items():
          [("Non, chaque clé est unique", True), ("Oui, sans limite", False), ("Oui, mais seulement deux fois", False)]),
         ("Avec b = {\"P1\": {\"prix\": 10}}, comment lire le prix ?", "On enchaîne les clés : la ligne puis l'information.",
          [("b[\"P1\"][\"prix\"]", True), ("b[\"prix\"]", False), ("b.prix", False)]),
+        ("Avec notes = {\"Awa\": 15}, que vaut 15 in notes ?", "in teste les clés, pas les valeurs.",
+         [("False", True), ("True", False), ("une erreur", False)]),
     ],
     "devoir": ("Devoir : le suivi des commandes", """Vous suivez les commandes passées par différents clients. Chaque client a commandé des produits, avec une quantité et un prix unitaire.
 
