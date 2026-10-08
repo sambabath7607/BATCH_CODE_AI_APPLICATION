@@ -21,11 +21,11 @@
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% block head %}{% endblock %}
   <script>
-    // Thème appliqué avant l'affichage pour éviter un flash : choix mémorisé, sinon réglage du système.
+    // Thème appliqué avant l'affichage pour éviter un flash : choix mémorisé, sinon mode sombre par défaut.
     (function () {
       var theme = "dark";
       try {
-        theme = window.localStorage.getItem("bci-theme") || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        theme = window.localStorage.getItem("bci-theme") || "dark";
       } catch (e) {}
       document.documentElement.setAttribute("data-theme", theme);
     })();
