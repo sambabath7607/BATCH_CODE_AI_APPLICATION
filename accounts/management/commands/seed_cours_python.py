@@ -1,9 +1,17 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from django.db.models import Max
 
+from accounts.management.commands._cours_python_suite import MODULES as SUITE_1
+from accounts.management.commands._cours_python_suite2 import MODULES as SUITE_2
 from accounts.models import User
 from courses.models import Category, Course, Lesson, Module
 from learning.models import Choice, Question, Quiz
+
+SUITE = SUITE_1 + SUITE_2
+DESCRIPTION = ("Le cours complet de Python, chapitre par chapitre : introduction, données et variables, print et input, "
+               "conditions, boucles, fonctions et arguments, listes et matrices, tuples, ensembles et dictionnaires. "
+               "Avec des exercices de code, un quiz par chapitre et des devoirs.")
 
 TITLE = "Python : les bases (extrait du cours complet)"
 
@@ -176,24 +184,79 @@ def _quiz(lesson, title, questions):
         Choice.objects.bulk_create([Choice(question=question, text=t, is_correct=ok) for t, ok in choices])
 
 
+def _add_suite(course):
+    """Ajoute à la fin du cours les chapitres de SUITE qui manquent encore. Retourne le nombre de chapitres ajoutés."""
+    existing = set(course.modules.values_list("title", flat=True))
+    previous = Lesson.objects.filter(module__course=course).order_by("module__order", "order").last()
+    next_order = (course.modules.aggregate(m=Max("order"))["m"] or 0) + 1
+    added = 0
+    for chapitre in SUITE:
+        if chapitre["titre"] in existing:
+            continue
+        module = Module.objects.create(course=course, title=chapitre["titre"], order=next_order)
+        next_order += 1
+        order = 0
+        for lecon in chapitre["lecons"]:
+            order += 1
+            if lecon[0] == "texte":
+                _, titre, contenu = lecon
+                previous = Lesson.objects.create(module=module, title=titre, kind=Lesson.Kind.TEXT, order=order,
+                                                 prerequisite=previous, content=contenu)
+            else:
+                _, titre, consigne, depart, attendu = lecon
+                previous = Lesson.objects.create(module=module, title=titre, kind=Lesson.Kind.CODE, order=order,
+                                                 prerequisite=previous, code_language="python", content=consigne,
+                                                 starter_code=depart, expected_output=attendu)
+        order += 1
+        titre_quiz = f"Quiz : {chapitre['titre'][0].lower()}{chapitre['titre'][1:]}"
+        previous = Lesson.objects.create(module=module, title=titre_quiz, kind=Lesson.Kind.QUIZ, order=order,
+                                         prerequisite=previous)
+        _quiz(previous, titre_quiz, chapitre["quiz"])
+        if "devoir" in chapitre:
+            order += 1
+            titre, consigne = chapitre["devoir"]
+            previous = Lesson.objects.create(module=module, title=titre, kind=Lesson.Kind.ASSIGNMENT, order=order,
+                                             prerequisite=previous, content=consigne)
+        added += 1
+    return added
+
+
 class Command(BaseCommand):
-    help = "Crée un cours de test (gratuit) à partir d'un extrait du cours complet de Python : leçons, exercice, quiz et devoir. Rejouable."
+    help = ("Crée le cours de Python (gratuit) tiré du cours complet : leçons, exercices, quiz et devoirs. "
+            "Rejouable : si le cours existe, seuls les chapitres manquants sont ajoutés.")
 
     def add_arguments(self, parser):
         parser.add_argument("--owner", help="Nom d'utilisateur du propriétaire du cours (par défaut : le premier super-utilisateur)")
 
     @transaction.atomic
     def handle(self, *args, **options):
-        if Course.objects.filter(title=TITLE).exists():
-            self.stdout.write("Le cours de test existe déjà : rien à faire.")
-            return
+        course = Course.objects.filter(title=TITLE).first()
+        if course is None:
+            course = self._create_course(options)
+            if course is None:
+                return
+        added = _add_suite(course)
+        if added:
+            course.description = DESCRIPTION
+            course.subtitle = "Le cours complet, de l'introduction aux dictionnaires"
+            course.save(update_fields=["description", "subtitle"])
+        lessons = Lesson.objects.filter(module__course=course)
+        self.stdout.write(self.style.SUCCESS(
+            f"Cours « {TITLE} » : {added} chapitre(s) ajouté(s). Total : {course.modules.count()} chapitres, "
+            f"{lessons.count()} leçons dont {lessons.filter(kind=Lesson.Kind.QUIZ).count()} quiz, "
+            f"{lessons.filter(kind=Lesson.Kind.CODE).count()} exercices et "
+            f"{lessons.filter(kind=Lesson.Kind.ASSIGNMENT).count()} devoirs."
+        ))
+
+    def _create_course(self, options):
+        """Crée le cours et ses deux premiers chapitres (introduction, données et variables)."""
         if options["owner"]:
             owner = User.objects.get(username=options["owner"])
         else:
             owner = User.objects.filter(is_superuser=True).order_by("pk").first()
         if owner is None:
             self.stderr.write("Aucun super-utilisateur : créez-en un (python manage.py createsuperuser) ou passez --owner.")
-            return
+            return None
 
         course = Course.objects.create(
             instructor=owner, title=TITLE, subtitle="Introduction, données et variables",
@@ -246,7 +309,5 @@ class Command(BaseCommand):
         course.is_published = True
         course.review_status = Course.Review.APPROVED
         course.save(update_fields=["is_published", "review_status"])
-        self.stdout.write(self.style.SUCCESS(
-            f"Cours de test créé et publié : « {TITLE} » (propriétaire : {owner.username}, gratuit, "
-            f"{Lesson.objects.filter(module__course=course).count()} leçons dont 2 quiz, 1 exercice et 1 devoir)."
-        ))
+        self.stdout.write(f"Cours créé et publié (propriétaire : {owner.username}, gratuit).")
+        return course

@@ -14,9 +14,22 @@ class SeedCoursPythonTests(TestCase):
         course = Course.objects.get()
         self.assertTrue(course.is_published)
         self.assertTrue(course.is_free)
-        self.assertEqual(Lesson.objects.filter(module__course=course).count(), 11)
-        self.assertEqual(Quiz.objects.filter(lesson__module__course=course).count(), 2)
+        self.assertEqual(course.modules.count(), 12)  # 2 chapitres de départ + 10 chapitres de la suite
+        self.assertEqual(Lesson.objects.filter(module__course=course).count(), 11 + 53 + 10 + 1)  # départ + leçons et exercices + quiz + devoir final
+        self.assertEqual(Quiz.objects.filter(lesson__module__course=course).count(), 12)
         self.assertEqual(self.client.get(course.get_absolute_url()).status_code, 200)
+
+    def test_adds_missing_chapters_to_an_existing_course(self):
+        User.objects.create_superuser("admin", "a@x.co", "pw-Solide-123")
+        call_command("seed_cours_python", stdout=open(__import__("os").devnull, "w"))
+        course = Course.objects.get()
+        course.modules.filter(order__gt=2).delete()  # comme un cours créé avant l'ajout de la suite
+        call_command("seed_cours_python", stdout=open(__import__("os").devnull, "w"))
+        self.assertEqual(course.modules.count(), 12)
+        # chaque leçon a pour prérequis la précédente : le parcours reste continu d'un chapitre à l'autre
+        lessons = list(Lesson.objects.filter(module__course=course).order_by("module__order", "order"))
+        for previous, lesson in zip(lessons, lessons[1:]):
+            self.assertEqual(lesson.prerequisite_id, previous.pk, lesson.title)
 
     def test_student_can_follow_lessons_and_pass_quiz(self):
         from django.urls import reverse
