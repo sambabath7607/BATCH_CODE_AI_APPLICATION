@@ -83,3 +83,7 @@
 .lecon-code .vi { color: #F8F8F2 } /* Name.Variable.Instance */
 .lecon-code .vm { color: #F8F8F2 } /* Name.Variable.Magic */
 .lecon-code .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+
+/* Mode clair du contenu de la leçon seulement (bouton en haut de la leçon) : le cadre reprend
+   les couleurs du mode clair du site ; le fond, le menu et le sommaire gardent les leurs. */
+.lesson-body[data-theme=light] { background: var(--surface); color: var(--ink); }

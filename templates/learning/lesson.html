@@ -2,7 +2,6 @@
 {% load i18n static lecon %}
 {% block title %}{{ lesson.title }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/lecon.css' %}">{% endblock %}
-{% block theme_key %}bci-theme-lecon{% endblock %}
 {% block content %}
 <div class="lesson-layout">
   <aside class="card">
@@ -25,10 +24,14 @@
     {% endif %}
   </aside>
 
-  <article class="lesson-body">
+  <article class="lesson-body" id="lesson-body">
+    <script>
+      // Mode clair / sombre du contenu de la leçon seulement (le fond, le menu et le sommaire ne changent pas).
+      try { if (window.localStorage.getItem("bci-theme-lecon") === "light") document.getElementById("lesson-body").setAttribute("data-theme", "light"); } catch (e) {}
+    </script>
     <div class="row between">
       <h1>{{ lesson.title }}</h1>
-      <button type="button" class="btn secondary" data-theme-toggle
+      <button type="button" class="btn secondary" id="lesson-theme-toggle"
               data-label-light="{% trans "Passer au mode clair" %}" data-label-dark="{% trans "Passer au mode sombre" %}">{% trans "Passer au mode clair" %}</button>
     </div>
 
@@ -162,6 +165,27 @@
     var form = field.form;
     form.addEventListener("submit", function () {
       field.value = Math.round((Date.now() - start) / 1000);
+    });
+  })();
+
+  // Bouton mode clair / sombre : ne change que le contenu de la leçon, choix mémorisé pour les autres leçons.
+  (function () {
+    var body = document.getElementById("lesson-body");
+    var toggle = document.getElementById("lesson-theme-toggle");
+    if (!body || !toggle) return;
+    // Si tout le site est déjà en mode clair (lune du menu), le contenu l'est aussi : le bouton est inutile.
+    if (document.documentElement.getAttribute("data-theme") === "light") { toggle.hidden = true; return; }
+    function show() {
+      var light = body.getAttribute("data-theme") === "light";
+      toggle.textContent = light ? toggle.dataset.labelDark : toggle.dataset.labelLight;
+      toggle.setAttribute("aria-pressed", light ? "true" : "false");
+    }
+    show();
+    toggle.addEventListener("click", function () {
+      var light = body.getAttribute("data-theme") !== "light";
+      if (light) body.setAttribute("data-theme", "light"); else body.removeAttribute("data-theme");
+      try { window.localStorage.setItem("bci-theme-lecon", light ? "light" : "dark"); } catch (e) {}
+      show();
     });
   })();
 

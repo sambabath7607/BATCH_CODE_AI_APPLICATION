@@ -22,12 +22,10 @@
   {% block head %}{% endblock %}
   <script>
     // Thème appliqué avant l'affichage pour éviter un flash : choix mémorisé, sinon mode sombre par défaut.
-    // Les leçons gardent leur propre choix (clé « bci-theme-lecon »), sans changer le reste du site.
-    window.BCI_THEME_KEY = "{% block theme_key %}bci-theme{% endblock %}";
     (function () {
       var theme = "dark";
       try {
-        theme = window.localStorage.getItem(window.BCI_THEME_KEY) || "dark";
+        theme = window.localStorage.getItem("bci-theme") || "dark";
       } catch (e) {}
       document.documentElement.setAttribute("data-theme", theme);
     })();
@@ -164,29 +162,23 @@
         window.localStorage.setItem("bci-cookies-ok", "1"); banner.hidden = true;
       });
     } catch (e) {}
-    // Bascule mode clair / mode sombre : le bouton du menu et les boutons [data-theme-toggle] des pages (ex. leçon).
+    // Bascule mode clair / mode sombre.
     var root = document.documentElement;
-    var toggles = Array.prototype.slice.call(document.querySelectorAll("#theme-toggle, [data-theme-toggle]"));
+    var toggle = document.getElementById("theme-toggle");
     var themeColor = document.querySelector('meta[name="theme-color"]');
     function applyTheme(theme) {
       root.setAttribute("data-theme", theme);
       var light = theme === "light";
-      toggles.forEach(function (toggle) {
-        var label = light ? toggle.dataset.labelDark : toggle.dataset.labelLight;
-        toggle.setAttribute("aria-pressed", light ? "true" : "false");
-        toggle.setAttribute("aria-label", label);
-        toggle.title = label;
-        if (toggle.hasAttribute("data-theme-toggle")) toggle.textContent = label;  // bouton avec texte
-      });
+      toggle.setAttribute("aria-pressed", light ? "true" : "false");
+      toggle.setAttribute("aria-label", light ? toggle.dataset.labelDark : toggle.dataset.labelLight);
+      toggle.title = toggle.getAttribute("aria-label");
       if (themeColor) themeColor.setAttribute("content", light ? "#f5f7fc" : "#060b1f");
     }
     applyTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark");
-    toggles.forEach(function (toggle) {
-      toggle.addEventListener("click", function () {
-        var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-        applyTheme(next);
-        try { window.localStorage.setItem(window.BCI_THEME_KEY, next); } catch (e) {}
-      });
+    toggle.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      applyTheme(next);
+      try { window.localStorage.setItem("bci-theme", next); } catch (e) {}
     });
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () { navigator.serviceWorker.register("{% url 'pages:service_worker' %}", { scope: "/" }).catch(function () {}); });
