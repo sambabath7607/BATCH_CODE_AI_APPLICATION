@@ -27,7 +27,7 @@
   <article class="lesson-body" id="lesson-body">
     <script>
       // Mode clair / sombre du contenu de la leçon seulement (le fond, le menu et le sommaire ne changent pas).
-      try { if (window.localStorage.getItem("bci-theme-lecon") === "light") document.getElementById("lesson-body").setAttribute("data-theme", "light"); } catch (e) {}
+      try { var t = window.localStorage.getItem("bci-theme-lecon"); if (t === "light" || t === "dark") document.getElementById("lesson-body").setAttribute("data-theme", t); } catch (e) {}
     </script>
     <div class="row between">
       <h1>{{ lesson.title }}</h1>
@@ -173,18 +173,18 @@
     var body = document.getElementById("lesson-body");
     var toggle = document.getElementById("lesson-theme-toggle");
     if (!body || !toggle) return;
-    // Si tout le site est déjà en mode clair (lune du menu), le contenu l'est aussi : le bouton est inutile.
-    if (document.documentElement.getAttribute("data-theme") === "light") { toggle.hidden = true; return; }
+    // Sans choix mémorisé, le contenu suit le mode du reste de la page.
+    function current() { return body.getAttribute("data-theme") || document.documentElement.getAttribute("data-theme") || "dark"; }
     function show() {
-      var light = body.getAttribute("data-theme") === "light";
+      var light = current() === "light";
       toggle.textContent = light ? toggle.dataset.labelDark : toggle.dataset.labelLight;
       toggle.setAttribute("aria-pressed", light ? "true" : "false");
     }
     show();
     toggle.addEventListener("click", function () {
-      var light = body.getAttribute("data-theme") !== "light";
-      if (light) body.setAttribute("data-theme", "light"); else body.removeAttribute("data-theme");
-      try { window.localStorage.setItem("bci-theme-lecon", light ? "light" : "dark"); } catch (e) {}
+      var next = current() === "light" ? "dark" : "light";
+      body.setAttribute("data-theme", next);
+      try { window.localStorage.setItem("bci-theme-lecon", next); } catch (e) {}
       show();
     });
   })();

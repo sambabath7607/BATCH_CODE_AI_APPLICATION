@@ -84,6 +84,20 @@
 .lecon-code .vm { color: #F8F8F2 } /* Name.Variable.Magic */
 .lecon-code .il { color: #AE81FF } /* Literal.Number.Integer.Long */
 
-/* Mode clair du contenu de la leçon seulement (bouton en haut de la leçon) : le cadre reprend
-   les couleurs du mode clair du site ; le fond, le menu et le sommaire gardent les leurs. */
+/* Mode clair / sombre du contenu de la leçon seulement (bouton en haut de la leçon) : le cadre reprend
+   les couleurs du mode choisi ; le fond, le menu et le sommaire gardent les leurs. */
 .lesson-body[data-theme=light] { background: var(--surface); color: var(--ink); }
+/* Cadre sombre alors que le site est en mode clair : on lui rend les couleurs d'origine du mode sombre. */
+.lesson-body[data-theme=dark] {
+  color-scheme: dark; color: #eef2ff;
+  --bg: #050918; --surface: #0c1536; --surface-2: #101c46; --ink: #eef2ff; --muted: #9aa7d0;
+  --line: rgba(125, 155, 255, .16); --line-strong: rgba(125, 155, 255, .34); --accent: #2d7bff; --link: #7db0ff;
+  --accent-soft: rgba(45, 123, 255, .14); --green: #35d07f; --cyan: #38d6c9; --violet: #8a6bff;
+  --good: #35d07f; --bad: #ff7b72; --star: #f5b942;
+}
+[data-theme=light] .lesson-body[data-theme=dark] { background: linear-gradient(180deg, rgba(22, 36, 88, .6), rgba(11, 19, 52, .7)), #050918; }
+[data-theme=light] .lesson-body[data-theme=dark] :is(input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], input[type=search], select, textarea) { background: rgba(5, 9, 24, .6); }
+[data-theme=light] .lesson-body[data-theme=dark] :is(input, textarea)::placeholder { color: #6672a0; }
+[data-theme=light] .lesson-body[data-theme=dark] .choice { background: rgba(5, 9, 24, .35); }
+[data-theme=light] .lesson-body[data-theme=dark] .btn.secondary { background: rgba(255, 255, 255, .04); }
+[data-theme=light] .lesson-body[data-theme=dark] th { background: none; }
