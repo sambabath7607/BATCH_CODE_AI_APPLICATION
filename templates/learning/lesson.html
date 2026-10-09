@@ -113,8 +113,8 @@
       <ul>{% for r in resources %}<li><a href="{% url 'learning:resource_download' r.pk %}">{{ r.title }}</a></li>{% endfor %}</ul>
     {% endif %}
 
-    {% if enrollment and lesson.kind != "quiz" and lesson.kind != "devoir" %}
-      <div class="row" style="margin-top:22px">
+    <div class="row" style="margin-top:22px">
+      {% if enrollment and lesson.kind != "quiz" and lesson.kind != "devoir" %}
         {% if done %}
           <span class="ok">{% trans "✓ Leçon terminée" %}</span>
         {% else %}
@@ -124,8 +124,10 @@
             <button class="btn warm" type="submit">{% trans "Marquer comme terminée" %}</button>
           </form>
         {% endif %}
-      </div>
-    {% endif %}
+      {% endif %}
+      <button type="button" class="btn secondary" data-theme-toggle
+              data-label-light="{% trans "Passer au mode clair" %}" data-label-dark="{% trans "Passer au mode sombre" %}">{% trans "Passer au mode clair" %}</button>
+    </div>
 
     {% if enrollment %}
       <p class="no-print"><a href="{% url 'learning:discussions' course.slug %}?lecon={{ lesson.pk }}">{% trans "Poser une question au professeur et aux autres étudiants" %}</a></p>
