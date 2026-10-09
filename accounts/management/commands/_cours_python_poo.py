@@ -19,22 +19,28 @@ La programmation orientée objet (POO) regroupe dans un même « objet » des do
 5. L'abstraction : ne montrer que l'essentiel, et imposer un « contrat » que les classes filles doivent respecter.
 On parle souvent des « 4 principes » de la POO (héritage, encapsulation, polymorphisme, abstraction) : les classes et les objets sont la base sur laquelle ils reposent.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 class NomDeLaClasse:
     def methode(self):
         instructions
 objet = NomDeLaClasse()
 objet.methode()
+```
 
-Exemple :
+Ex :
+```python
 class Chien:
     def aboyer(self):
         return "Wouf"
 
 rex = Chien()
 print(rex.aboyer())
+```
 Résultat :
-Wouf"""),
+```tableau
+Wouf
+```"""),
 
         ("texte", "Pilier 1 : classes et objets", """Définition
 • Une classe est un modèle, un plan de construction. Exemple : le plan d'une voiture.
@@ -42,7 +48,8 @@ Wouf"""),
 • Les attributs sont les données de l'objet ; les méthodes sont ses actions.
 Chaque objet a ses propres valeurs : deux objets construits sur le même plan sont deux objets différents.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 class NomDeLaClasse:
     def __init__(self, parametre):
         self.attribut = parametre
@@ -51,8 +58,10 @@ class NomDeLaClasse:
 objet = NomDeLaClasse(valeur)
 objet.attribut
 objet.methode()
+```
 
-Exemple :
+Ex :
+```python
 class Voiture:
     def __init__(self, marque, modele):
         self.marque = marque
@@ -65,21 +74,27 @@ v1 = Voiture("Toyota", "Corolla")
 v2 = Voiture("Honda", "Civic")
 print(v1.marque)
 v2.presenter()
+```
 Résultat :
+```tableau
 Toyota
-Je suis une Honda Civic"""),
+Je suis une Honda Civic
+```"""),
 
         ("texte", "Le constructeur __init__ et self", """1. Le constructeur __init__
 Définition
 Quand on écrit v1 = Voiture("Toyota", "Corolla"), Python fait automatiquement deux choses en coulisses :
 • il appelle __new__ pour créer l'objet vide en mémoire ;
 • il appelle __init__ avec self = v1 et les autres arguments, pour initialiser ses attributs.
-Syntaxe
+Syntaxe :
+```syntaxe
 objet = Classe(arg1, arg2)
 # ce que Python fait réellement :
 objet = Classe.__new__(Classe)
 Classe.__init__(objet, arg1, arg2)
-Exemple :
+```
+Ex :
+```python
 class Voiture:
     def __init__(self, marque, modele):
         self.marque = marque
@@ -88,16 +103,22 @@ class Voiture:
 v1 = Voiture.__new__(Voiture)
 Voiture.__init__(v1, "Toyota", "Corolla")
 print(v1.marque, v1.modele)
+```
 Résultat :
+```tableau
 Toyota Corolla
+```
 
 2. self
 Définition
 self représente l'instance sur laquelle on travaille. Dans __init__, self.marque = marque veut dire : « l'attribut marque de CET objet reçoit la valeur marque ». self est toujours le premier paramètre des méthodes, mais on ne le donne jamais soi-même : Python le passe automatiquement.
-Syntaxe
+Syntaxe :
+```syntaxe
 def methode(self, parametre):
     self.attribut = parametre
-Exemple :
+```
+Ex :
+```python
 class Compteur:
     def __init__(self):
         self.valeur = 0
@@ -111,19 +132,25 @@ a.ajouter()
 a.ajouter()
 b.ajouter()
 print(a.valeur, b.valeur)
+```
 Résultat :
-2 1"""),
+```tableau
+2 1
+```"""),
 
         ("texte", "Appeler une méthode : par l'instance ou par la classe", """Définition
 Une méthode normale, contrairement à __init__, n'est pas appelée automatiquement : il faut l'appeler soi-même. On peut l'appeler par l'instance (self est passé automatiquement) ou par la classe (on passe l'instance soi-même comme self). Dans les deux cas, self représente l'instance, et la méthode peut modifier ses attributs.
 • Méthode spéciale __init__ : appelée automatiquement à la création, par Classe(arg1, arg2).
 • Méthode normale : instance.methode(arg1, arg2) ou Classe.methode(instance, arg1, arg2).
 
-Syntaxe
+Syntaxe :
+```syntaxe
 instance.methode(arg1, arg2)
 Classe.methode(instance, arg1, arg2)
+```
 
-Exemple :
+Ex :
+```python
 class Voiture:
     def initialiser(self, marque, modele):
         self.marque = marque
@@ -135,22 +162,28 @@ print(v2.marque)
 v3 = Voiture()
 Voiture.initialiser(v3, "Toyota", "Yaris")
 print(v3.marque)
+```
 Résultat :
+```tableau
 Honda
-Toyota"""),
+Toyota
+```"""),
 
         ("texte", "Attributs d'instance et attributs de classe", """Définition
 • Un attribut d'instance appartient à un seul objet. On le crée avec self dans les méthodes.
 • Un attribut de classe est partagé par TOUS les objets de la classe. On le déclare directement dans la classe.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 class Classe:
     attribut_de_classe = valeur
     def __init__(self, valeur):
         self.attribut_d_instance = valeur
 Classe.attribut_de_classe
+```
 
-Exemple :
+Ex :
+```python
 class Voiture:
     roues = 4
     nombre = 0
@@ -164,10 +197,13 @@ v2 = Voiture("Honda")
 print(v1.roues, v2.roues)
 print(v1.marque, v2.marque)
 print(Voiture.nombre)
+```
 Résultat :
+```tableau
 4 4
 Toyota Honda
-2"""),
+2
+```"""),
 
         ("code", "Exercice : la classe Rectangle",
          "Complétez la classe Rectangle : __init__ reçoit la longueur et la largeur, et la méthode aire() renvoie longueur × largeur.\nLe programme affiche ensuite l'aire d'un rectangle de 4 sur 5.",
@@ -198,7 +234,8 @@ Toyota Honda
         ("texte", "Pilier 2 : l'héritage", """Définition
 L'héritage permet de créer une nouvelle classe (la classe fille) à partir d'une classe existante (la classe mère). La classe fille récupère automatiquement les attributs et les méthodes de la mère, et peut en ajouter ou en redéfinir. super() donne accès aux méthodes de la classe mère. Un objet de la classe fille est aussi un objet de la classe mère : isinstance le confirme.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 class ClasseFille(ClasseMere):
     def __init__(self, param_mere, param_fille):
         super().__init__(param_mere)
@@ -206,8 +243,10 @@ class ClasseFille(ClasseMere):
     def methode_redefinie(self):
         instructions
 isinstance(objet, ClasseMere)
+```
 
-Exemple :
+Ex :
+```python
 class Animal:
     def __init__(self, nom):
         self.nom = nom
@@ -223,12 +262,16 @@ rex = Chien("Rex")
 print(rex.nom)
 print(rex.parler())
 print(isinstance(rex, Animal))
+```
 Résultat :
+```tableau
 Rex
 Wouf
 True
+```
 
-Exemple :
+Ex :
+```python
 class Animal:
     def __init__(self, nom):
         self.nom = nom
@@ -240,8 +283,11 @@ class Chat(Animal):
 
 tom = Chat("Tom", "gris")
 print(tom.nom, tom.couleur)
+```
 Résultat :
-Tom gris"""),
+```tableau
+Tom gris
+```"""),
 
         ("code", "Exercice : l'héritage",
          "La classe Chien hérite d'Animal. Redéfinissez la méthode parler() dans Chien pour qu'elle renvoie « Wouf ».",
@@ -269,7 +315,8 @@ L'encapsulation consiste à protéger les données d'un objet : on contrôle com
 • __nom : attribut « privé » : Python change son nom en coulisses, et on ne peut plus y accéder directement de l'extérieur (erreur AttributeError).
 Avec @property, on peut lire une méthode comme un attribut, sans parenthèses.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 class Classe:
     def __init__(self, valeur):
         self.__prive = valeur
@@ -279,8 +326,10 @@ class Classe:
     @property
     def prive(self):
         return self.__prive
+```
 
-Exemple :
+Ex :
+```python
 class Compte:
     def __init__(self, titulaire, solde):
         self.titulaire = titulaire
@@ -298,11 +347,15 @@ c.deposer(50)
 c.deposer(-20)
 print(c.solde())
 print(hasattr(c, "__solde"))
+```
 Résultat :
+```tableau
 150
 False
+```
 
-Exemple :
+Ex :
+```python
 class Compte:
     def __init__(self, solde):
         self.__solde = solde
@@ -313,8 +366,11 @@ class Compte:
 
 c = Compte(80)
 print(c.solde)
+```
 Résultat :
-80"""),
+```tableau
+80
+```"""),
 
         ("code", "Exercice : un dépôt contrôlé",
          "Complétez la méthode deposer() : elle ajoute le montant au solde privé SEULEMENT s'il est positif.\nLe dépôt de -30 doit donc être refusé, et le programme doit afficher 150.",
@@ -342,7 +398,8 @@ Résultat :
 Le polymorphisme (« plusieurs formes ») : une même méthode, appelée de la même façon, donne un résultat différent selon l'objet qui l'utilise. Le code qui appelle la méthode n'a pas besoin de savoir de quel objet il s'agit : on peut ajouter un nouveau type d'objet sans le modifier.
 Le polymorphisme existe aussi dans Python lui-même : len() marche sur une chaîne, une liste ou un dictionnaire, et + additionne des nombres mais assemble des chaînes.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 class ClasseA:
     def methode(self):
         return comportement_A
@@ -351,8 +408,10 @@ class ClasseB:
         return comportement_B
 for objet in [ClasseA(), ClasseB()]:
     objet.methode()
+```
 
-Exemple :
+Ex :
+```python
 class Animal:
     def parler(self):
         return "..."
@@ -367,17 +426,24 @@ class Chat(Animal):
 
 for animal in [Chien(), Chat(), Animal()]:
     print(animal.parler())
+```
 Résultat :
+```tableau
 Wouf
 Miaou
 ...
+```
 
-Exemple :
+Ex :
+```python
 print(len("abc"), len([1, 2]), len({"a": 1}))
 print(2 + 3, "Py" + "thon")
+```
 Résultat :
+```tableau
 3 2 1
-5 Python"""),
+5 Python
+```"""),
 
         ("code", "Exercice : chaque animal parle à sa façon",
          "Ajoutez la méthode parler() à la classe Chat pour qu'elle renvoie « Miaou ».\nLa boucle doit afficher Wouf puis Miaou, sans être modifiée.",
@@ -403,7 +469,8 @@ Résultat :
         ("texte", "Pilier 5 : l'abstraction", """Définition
 L'abstraction consiste à ne garder que l'essentiel : on décrit CE QU'UN objet doit savoir faire, sans dire COMMENT. Une classe abstraite est un « contrat » : toute classe fille DOIT définir ses méthodes abstraites. On ne peut pas créer d'objet à partir d'une classe abstraite (Forme() provoque une erreur TypeError), ni à partir d'une classe fille qui n'a pas défini toutes les méthodes abstraites.
 
-Syntaxe
+Syntaxe :
+```syntaxe
 from abc import ABC, abstractmethod
 class ClasseAbstraite(ABC):
     @abstractmethod
@@ -412,8 +479,10 @@ class ClasseAbstraite(ABC):
 class ClasseFille(ClasseAbstraite):
     def methode(self):
         return resultat
+```
 
-Exemple :
+Ex :
+```python
 from abc import ABC, abstractmethod
 
 class Forme(ABC):
@@ -437,11 +506,15 @@ class Cercle(Forme):
 
 for forme in [Carre(3), Cercle(1)]:
     print(forme.aire())
+```
 Résultat :
+```tableau
 9
 3.14
+```
 
-Exemple :
+Ex :
+```python
 from abc import ABC, abstractmethod
 
 class Forme(ABC):
@@ -453,8 +526,11 @@ try:
     Forme()
 except TypeError:
     print("Impossible de créer une Forme abstraite")
+```
 Résultat :
-Impossible de créer une Forme abstraite"""),
+```tableau
+Impossible de créer une Forme abstraite
+```"""),
 
         ("code", "Exercice : respecter le contrat",
          "La classe abstraite Forme impose une méthode aire(). Complétez la classe Carre pour qu'elle respecte ce contrat : aire() renvoie le côté au carré.\nLe programme affiche ensuite l'aire d'un carré de côté 3.",

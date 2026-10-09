@@ -1,0 +1,85 @@
+/* Blocs de code des leçons (filtre lecon_html) : coloration Pygments.
+   Comme l'éditeur de code, ils restent sombres dans les deux modes. */
+.lecon-code { margin: 14px 0; padding: 14px 16px; overflow-x: auto; border: 1px solid rgba(125, 155, 255, .34);
+  border-radius: var(--radius); background: #0a1030; color: #d7def7; color-scheme: dark;
+  font: .92rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.lecon-code code { font: inherit; background: none; padding: 0; color: inherit; }
+.lecon-syntaxe { border-left: 3px solid #38d6c9; }
+.lecon-code .c { color: #959077 } /* Comment */
+.lecon-code .err { color: #ED007E; } /* Error */
+.lecon-code .esc { color: #F8F8F2 } /* Escape */
+.lecon-code .g { color: #F8F8F2 } /* Generic */
+.lecon-code .k { color: #66D9EF } /* Keyword */
+.lecon-code .l { color: #AE81FF } /* Literal */
+.lecon-code .n { color: #F8F8F2 } /* Name */
+.lecon-code .o { color: #FF4689 } /* Operator */
+.lecon-code .x { color: #F8F8F2 } /* Other */
+.lecon-code .p { color: #F8F8F2 } /* Punctuation */
+.lecon-code .ch { color: #959077 } /* Comment.Hashbang */
+.lecon-code .cm { color: #959077 } /* Comment.Multiline */
+.lecon-code .cp { color: #959077 } /* Comment.Preproc */
+.lecon-code .cpf { color: #959077 } /* Comment.PreprocFile */
+.lecon-code .c1 { color: #959077 } /* Comment.Single */
+.lecon-code .cs { color: #959077 } /* Comment.Special */
+.lecon-code .gd { color: #FF4689 } /* Generic.Deleted */
+.lecon-code .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+.lecon-code .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.lecon-code .gr { color: #FF4689 } /* Generic.Error */
+.lecon-code .gh { color: #F8F8F2 } /* Generic.Heading */
+.lecon-code .gi { color: #A6E22E } /* Generic.Inserted */
+.lecon-code .go { color: #66D9EF } /* Generic.Output */
+.lecon-code .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+.lecon-code .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+.lecon-code .gu { color: #959077 } /* Generic.Subheading */
+.lecon-code .gt { color: #66D9EF } /* Generic.Traceback */
+.lecon-code .kc { color: #66D9EF } /* Keyword.Constant */
+.lecon-code .kd { color: #66D9EF } /* Keyword.Declaration */
+.lecon-code .kn { color: #FF4689 } /* Keyword.Namespace */
+.lecon-code .kp { color: #66D9EF } /* Keyword.Pseudo */
+.lecon-code .kr { color: #66D9EF } /* Keyword.Reserved */
+.lecon-code .kt { color: #66D9EF } /* Keyword.Type */
+.lecon-code .ld { color: #E6DB74 } /* Literal.Date */
+.lecon-code .m { color: #AE81FF } /* Literal.Number */
+.lecon-code .s { color: #E6DB74 } /* Literal.String */
+.lecon-code .na { color: #A6E22E } /* Name.Attribute */
+.lecon-code .nb { color: #A6E22E } /* Name.Builtin */
+.lecon-code .nc { color: #A6E22E } /* Name.Class */
+.lecon-code .no { color: #66D9EF } /* Name.Constant */
+.lecon-code .nd { color: #A6E22E } /* Name.Decorator */
+.lecon-code .ni { color: #F8F8F2 } /* Name.Entity */
+.lecon-code .ne { color: #A6E22E } /* Name.Exception */
+.lecon-code .nf { color: #A6E22E } /* Name.Function */
+.lecon-code .nl { color: #F8F8F2 } /* Name.Label */
+.lecon-code .nn { color: #F8F8F2 } /* Name.Namespace */
+.lecon-code .nx { color: #A6E22E } /* Name.Other */
+.lecon-code .py { color: #F8F8F2 } /* Name.Property */
+.lecon-code .nt { color: #FF4689 } /* Name.Tag */
+.lecon-code .nv { color: #F8F8F2 } /* Name.Variable */
+.lecon-code .ow { color: #FF4689 } /* Operator.Word */
+.lecon-code .pm { color: #F8F8F2 } /* Punctuation.Marker */
+.lecon-code .w { color: #F8F8F2 } /* Text.Whitespace */
+.lecon-code .mb { color: #AE81FF } /* Literal.Number.Bin */
+.lecon-code .mf { color: #AE81FF } /* Literal.Number.Float */
+.lecon-code .mh { color: #AE81FF } /* Literal.Number.Hex */
+.lecon-code .mi { color: #AE81FF } /* Literal.Number.Integer */
+.lecon-code .mo { color: #AE81FF } /* Literal.Number.Oct */
+.lecon-code .sa { color: #E6DB74 } /* Literal.String.Affix */
+.lecon-code .sb { color: #E6DB74 } /* Literal.String.Backtick */
+.lecon-code .sc { color: #E6DB74 } /* Literal.String.Char */
+.lecon-code .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+.lecon-code .sd { color: #E6DB74 } /* Literal.String.Doc */
+.lecon-code .s2 { color: #E6DB74 } /* Literal.String.Double */
+.lecon-code .se { color: #AE81FF } /* Literal.String.Escape */
+.lecon-code .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+.lecon-code .si { color: #E6DB74 } /* Literal.String.Interpol */
+.lecon-code .sx { color: #E6DB74 } /* Literal.String.Other */
+.lecon-code .sr { color: #E6DB74 } /* Literal.String.Regex */
+.lecon-code .s1 { color: #E6DB74 } /* Literal.String.Single */
+.lecon-code .ss { color: #E6DB74 } /* Literal.String.Symbol */
+.lecon-code .bp { color: #A6E22E } /* Name.Builtin.Pseudo */
+.lecon-code .fm { color: #A6E22E } /* Name.Function.Magic */
+.lecon-code .vc { color: #F8F8F2 } /* Name.Variable.Class */
+.lecon-code .vg { color: #F8F8F2 } /* Name.Variable.Global */
+.lecon-code .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+.lecon-code .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+.lecon-code .il { color: #AE81FF } /* Literal.Number.Integer.Long */

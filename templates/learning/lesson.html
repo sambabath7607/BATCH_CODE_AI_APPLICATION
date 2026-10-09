@@ -1,6 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static lecon %}
 {% block title %}{{ lesson.title }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/lecon.css' %}">{% endblock %}
 {% block content %}
 <div class="lesson-layout">
   <aside class="card">
@@ -50,10 +51,10 @@
       {% else %}
         <div class="notice">{% trans "La vidéo n'est pas disponible pour le moment." %}</div>
       {% endif %}
-      {% if lesson.content %}<div class="text">{{ lesson.content|linebreaks }}</div>{% endif %}
+      {% if lesson.content %}<div class="text">{{ lesson.content|lecon_html }}</div>{% endif %}
     {% elif lesson.kind == "pdf" %}
       <p><a class="btn" href="{% url 'learning:lesson_pdf' lesson.pk %}" target="_blank" rel="noopener">{% trans "Ouvrir le PDF" %}</a></p>
-      {% if lesson.content %}<div class="text">{{ lesson.content|linebreaks }}</div>{% endif %}
+      {% if lesson.content %}<div class="text">{{ lesson.content|lecon_html }}</div>{% endif %}
     {% elif lesson.kind == "quiz" %}
       {% if not enrollment %}
         <div class="notice">{% trans "Inscrivez-vous au cours pour passer ce quiz." %}</div>
@@ -78,7 +79,7 @@
         </form>
       {% endif %}
     {% elif lesson.kind == "devoir" %}
-      <div class="text">{{ lesson.content|linebreaks }}</div>
+      <div class="text">{{ lesson.content|lecon_html }}</div>
       {% if not enrollment %}
         <div class="notice">{% trans "Inscrivez-vous au cours pour rendre ce devoir." %}</div>
       {% else %}
@@ -101,10 +102,10 @@
         {% endif %}
       {% endif %}
     {% elif lesson.kind == "code" %}
-      <div class="text">{{ lesson.content|linebreaks }}</div>
+      <div class="text">{{ lesson.content|lecon_html }}</div>
       {% include "learning/_codelab.html" with language=lesson.code_language language_label=lesson.get_code_language_display starter=lesson.starter_code page_context=lesson.code_context expected=lesson.expected_output storage_key=lesson.pk %}
     {% else %}
-      <div class="text">{{ lesson.content|linebreaks }}</div>
+      <div class="text">{{ lesson.content|lecon_html }}</div>
     {% endif %}
 
     {% if resources %}

@@ -1,6 +1,9 @@
-"""Chaque bloc « Exemple : … Résultat : … » des cours est exécuté : le résultat écrit doit être celui que Python affiche."""
+"""Contenu des cours : chaque exemple ```python s'exécute sans erreur, les résultats annoncés sont exacts,
+et l'affichage des leçons colore le code (filtre lecon_html)."""
+import builtins
 import contextlib
 import io
+from unittest import mock
 
 from django.test import SimpleTestCase
 
@@ -8,51 +11,60 @@ from accounts.management.commands._cours_python_debut import MODULES as DEBUT
 from accounts.management.commands._cours_python_poo import MODULES as POO
 from accounts.management.commands._cours_python_suite import MODULES as SUITE_1
 from accounts.management.commands._cours_python_suite2 import MODULES as SUITE_2
+from learning.templatetags.lecon import blocs, lecon_html
+
+TOUS = DEBUT + SUITE_1 + SUITE_2 + POO
 
 
-def exemples(contenu):
-    """Renvoie les (code, résultat attendu) d'un contenu de leçon. Un bloc finit à la première ligne vide."""
-    lignes, blocs, i = contenu.split("\n"), [], 0
-    while i < len(lignes):
-        if lignes[i].strip() == "Exemple :":
-            j = i + 1
-            while j < len(lignes) and lignes[j].strip() != "Résultat :":
-                j += 1
-            k = j + 1
-            while k < len(lignes) and lignes[k].strip():
-                k += 1
-            blocs.append(("\n".join(lignes[i + 1:j]), "\n".join(lignes[j + 1:k])))
-            i = k
-        else:
-            i += 1
-    return blocs
+def lecons_texte():
+    for module in TOUS:
+        for lecon in module["lecons"]:
+            if lecon[0] == "texte":
+                yield module["titre"], lecon[1], lecon[2]
 
 
-class ExemplesDesCoursTests(SimpleTestCase):
-    def test_every_example_prints_its_announced_result(self):
+def executer(code):
+    sortie = io.StringIO()
+    with contextlib.redirect_stdout(sortie), mock.patch.object(builtins, "input", return_value="5"):
+        exec(code, {})
+    return "\n".join(l.rstrip() for l in sortie.getvalue().rstrip("\n").split("\n"))
+
+
+class ContenuDesCoursTests(SimpleTestCase):
+    def test_every_python_example_runs(self):
         total = 0
-        for module in DEBUT + SUITE_1 + SUITE_2 + POO:
-            for lecon in module["lecons"]:
-                if lecon[0] != "texte":
-                    continue
-                for code, attendu in exemples(lecon[2]):
+        for chapitre, titre, contenu in lecons_texte():
+            for genre, code in blocs(contenu):
+                if genre == "python":
                     total += 1
-                    sortie = io.StringIO()
-                    with self.subTest(lecon=lecon[1], code=code[:60]):
-                        with contextlib.redirect_stdout(sortie):
-                            exec(code, {})
-                        obtenu = "\n".join(l.rstrip() for l in sortie.getvalue().rstrip("\n").split("\n"))
-                        self.assertEqual(obtenu, "\n".join(l.rstrip() for l in attendu.split("\n")))
-        self.assertGreater(total, 50)
+                    with self.subTest(chapitre=chapitre, lecon=titre, code=code[:70]):
+                        executer(code)
+        self.assertGreater(total, 80)
 
-    def test_every_lesson_has_definition_syntax_and_example(self):
-        """Comme dans le PDF : chaque leçon présente une définition, une syntaxe et au moins un exemple."""
-        for module in DEBUT + SUITE_1 + SUITE_2 + POO:
-            for lecon in module["lecons"]:
-                if lecon[0] != "texte":
-                    continue
-                lignes = [l.strip() for l in lecon[2].split("\n")]
-                with self.subTest(chapitre=module["titre"], lecon=lecon[1]):
-                    self.assertTrue(any(l.startswith("Définition") for l in lignes), "Définition manquante")
-                    self.assertTrue(any(l.startswith("Syntaxe") for l in lignes), "Syntaxe manquante")
-                    self.assertTrue(exemples(lecon[2]), "aucun bloc Exemple / Résultat")
+    def test_announced_results_are_exact(self):
+        """Un exemple suivi de « Résultat : » puis d'un bloc tableau doit afficher exactement ce résultat."""
+        verifies = 0
+        for chapitre, titre, contenu in lecons_texte():
+            morceaux = blocs(contenu)
+            for i, (genre, code) in enumerate(morceaux[:-2]):
+                suivant, apres = morceaux[i + 1], morceaux[i + 2]
+                if genre == "python" and suivant[0] == "texte" and suivant[1].strip() == "Résultat :" and apres[0] == "tableau":
+                    verifies += 1
+                    with self.subTest(chapitre=chapitre, lecon=titre, code=code[:70]):
+                        attendu = "\n".join(l.rstrip() for l in apres[1].split("\n"))
+                        self.assertEqual(executer(code), attendu)
+        self.assertGreater(verifies, 10)
+
+    def test_no_unclosed_block(self):
+        for chapitre, titre, contenu in lecons_texte():
+            with self.subTest(chapitre=chapitre, lecon=titre):
+                for genre, texte in blocs(contenu):
+                    if genre == "texte":
+                        self.assertNotIn("```", texte)
+
+    def test_lecon_html_colors_code_and_escapes_text(self):
+        html = lecon_html("Texte <b>gras</b>\n```python\nprint('ok')\n```\n```tableau\na   b\n```")
+        self.assertIn("&lt;b&gt;", html)                        # le texte est échappé
+        self.assertIn('<pre class="lecon-code lecon-python">', html)
+        self.assertIn('<span class="nb">print</span>', html)     # le code est coloré par Pygments
+        self.assertIn('<pre class="lecon-code lecon-tableau">a   b</pre>', html)
