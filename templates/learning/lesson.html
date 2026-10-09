@@ -2,6 +2,7 @@
 {% load i18n static lecon %}
 {% block title %}{{ lesson.title }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'css/lecon.css' %}">{% endblock %}
+{% block theme_key %}bci-theme-lecon{% endblock %}
 {% block content %}
 <div class="lesson-layout">
   <aside class="card">
@@ -25,7 +26,11 @@
   </aside>
 
   <article class="lesson-body">
-    <h1>{{ lesson.title }}</h1>
+    <div class="row between">
+      <h1>{{ lesson.title }}</h1>
+      <button type="button" class="btn secondary" data-theme-toggle
+              data-label-light="{% trans "Passer au mode clair" %}" data-label-dark="{% trans "Passer au mode sombre" %}">{% trans "Passer au mode clair" %}</button>
+    </div>
 
     {% if lesson.kind == "video" %}
       {% if video.type == "mux" %}
@@ -113,8 +118,8 @@
       <ul>{% for r in resources %}<li><a href="{% url 'learning:resource_download' r.pk %}">{{ r.title }}</a></li>{% endfor %}</ul>
     {% endif %}
 
-    <div class="row" style="margin-top:22px">
-      {% if enrollment and lesson.kind != "quiz" and lesson.kind != "devoir" %}
+    {% if enrollment and lesson.kind != "quiz" and lesson.kind != "devoir" %}
+      <div class="row" style="margin-top:22px">
         {% if done %}
           <span class="ok">{% trans "✓ Leçon terminée" %}</span>
         {% else %}
@@ -124,10 +129,8 @@
             <button class="btn warm" type="submit">{% trans "Marquer comme terminée" %}</button>
           </form>
         {% endif %}
-      {% endif %}
-      <button type="button" class="btn secondary" data-theme-toggle
-              data-label-light="{% trans "Passer au mode clair" %}" data-label-dark="{% trans "Passer au mode sombre" %}">{% trans "Passer au mode clair" %}</button>
-    </div>
+      </div>
+    {% endif %}
 
     {% if enrollment %}
       <p class="no-print"><a href="{% url 'learning:discussions' course.slug %}?lecon={{ lesson.pk }}">{% trans "Poser une question au professeur et aux autres étudiants" %}</a></p>
