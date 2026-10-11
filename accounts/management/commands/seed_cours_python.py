@@ -47,11 +47,12 @@ def _add_suite(course, suite=SUITE):
                 previous = Lesson.objects.create(module=module, title=titre, kind=Lesson.Kind.CODE, order=order,
                                                  prerequisite=previous, code_language="python", content=consigne,
                                                  starter_code=depart, expected_output=attendu)
-        order += 1
-        titre_quiz = f"Quiz : {chapitre['titre'][0].lower()}{chapitre['titre'][1:]}"
-        previous = Lesson.objects.create(module=module, title=titre_quiz, kind=Lesson.Kind.QUIZ, order=order,
-                                         prerequisite=previous)
-        _quiz(previous, titre_quiz, chapitre["quiz"])
+        if chapitre.get("quiz"):  # facultatif : un support sans quiz (ex. cours Django) n'en reçoit pas d'inventé
+            order += 1
+            titre_quiz = f"Quiz : {chapitre['titre'][0].lower()}{chapitre['titre'][1:]}"
+            previous = Lesson.objects.create(module=module, title=titre_quiz, kind=Lesson.Kind.QUIZ, order=order,
+                                             prerequisite=previous)
+            _quiz(previous, titre_quiz, chapitre["quiz"])
         if "devoir" in chapitre:
             order += 1
             titre, consigne = chapitre["devoir"]
