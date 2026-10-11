@@ -3,22 +3,27 @@ from django.db import transaction
 
 from accounts.management.commands._cours_django_1 import MODULES as PARTIE_1
 from accounts.management.commands._cours_django_2 import MODULES as PARTIE_2
+from accounts.management.commands._cours_django_pratique import DEVOIRS, EXERCICES
 from accounts.management.commands._cours_django_quiz import QUIZ
 from accounts.management.commands.seed_cours_python import _add_suite
 from accounts.models import User
 from courses.models import Category, Course, Lesson
 
 assert len(QUIZ) == len(PARTIE_1 + PARTIE_2), "un quiz par chapitre"
-# « Django 3 · Les formulaires… » → quiz « Quiz : Les formulaires… »
-SUITE = [dict(chapitre, quiz=quiz, titre_quiz="Quiz : " + chapitre["titre"].split(" · ", 1)[-1])
-         for chapitre, quiz in zip(PARTIE_1 + PARTIE_2, QUIZ)]
+# Chaque chapitre : ses leçons, ses exercices, puis son quiz (« Quiz : Les formulaires… ») et, s'il y en a un, son devoir.
+SUITE = [
+    dict(chapitre, lecons=chapitre["lecons"] + EXERCICES.get(i, []), quiz=QUIZ[i],
+         titre_quiz="Quiz : " + chapitre["titre"].split(" · ", 1)[-1], **({"devoir": DEVOIRS[i]} if i in DEVOIRS else {}))
+    for i, chapitre in enumerate(PARTIE_1 + PARTIE_2)
+]
 TITLE = "Django : du projet à l'authentification"
 SUBTITLE = "Formulaires, vues basées sur les classes, QuerySet et authentification"
 DESCRIPTION = ("La formation Django, tirée de la présentation du cours : mise en place du projet (environnement virtuel, "
                "pip, startproject, runserver), vues, templates et applications, formulaires HTML, forms.Form et ModelForm, "
                "champs, widgets et validateurs, vues basées sur les classes (View, TemplateView, ListView, CreateView, "
                "DetailView, UpdateView, DeleteView, FormView), l'ORM et le QuerySet (F et Q), puis l'authentification : "
-               "connexion, déconnexion, mots de passe et inscription. Un quiz à la fin de chaque chapitre. "
+               "connexion, déconnexion, mots de passe et inscription. Un quiz à la fin de chaque chapitre, des exercices "
+               "de code, et des devoirs corrigés par le professeur pour construire un blog complet. "
                "Prérequis : les bases de Python.")
 
 
@@ -60,5 +65,6 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS(
             f"Formation « {TITLE} » : {added} chapitre(s) ajouté(s). "
             f"Total : {course.modules.count()} chapitres, {lessons.count()} leçons dont "
-            f"{lessons.filter(kind=Lesson.Kind.QUIZ).count()} quiz."
+            f"{lessons.filter(kind=Lesson.Kind.QUIZ).count()} quiz, {lessons.filter(kind=Lesson.Kind.CODE).count()} exercices "
+            f"et {lessons.filter(kind=Lesson.Kind.ASSIGNMENT).count()} devoirs."
         ))

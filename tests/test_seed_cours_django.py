@@ -9,6 +9,7 @@ from accounts.management.commands.seed_cours_django import SUITE, TITLE
 from accounts.models import User
 from courses.models import Course, Lesson
 from learning.models import Quiz
+from accounts.management.commands._cours_django_pratique import SOLUTIONS
 from learning.templatetags.lecon import blocs, lecon_html
 
 
@@ -21,8 +22,11 @@ class SeedCoursDjangoTests(TestCase):
         self.assertTrue(course.is_published and course.is_free)
         self.assertEqual(course.modules.count(), 12)
         lessons = Lesson.objects.filter(module__course=course)
-        self.assertEqual(lessons.count(), sum(len(c["lecons"]) + 1 for c in SUITE))  # leçons + un quiz par chapitre
+        # leçons et exercices + un quiz par chapitre + les devoirs du projet
+        self.assertEqual(lessons.count(), sum(len(c["lecons"]) + 1 + ("devoir" in c) for c in SUITE))
         self.assertEqual(lessons.filter(kind=Lesson.Kind.QUIZ).count(), 12)
+        self.assertEqual(lessons.filter(kind=Lesson.Kind.CODE).count(), 9)
+        self.assertEqual(lessons.filter(kind=Lesson.Kind.ASSIGNMENT).count(), 4)
         self.assertEqual(Quiz.objects.filter(lesson__module__course=course, pass_mark=60).count(), 12)
         self.assertTrue(lessons.filter(title="Les signaux (signals)").exists())
         first = lessons.order_by("module__order", "order").first()
@@ -68,3 +72,20 @@ class ContenuCoursDjangoTests(SimpleTestCase):
         for chapitre in SUITE[:2]:
             for lecon in chapitre["lecons"]:
                 self.assertFalse(re.search(r"\d+ ?%", lecon[2]), lecon[1])
+
+    def test_exercises_solutions_give_expected_output_and_starters_do_not(self):
+        import contextlib
+        import io
+
+        def sortie(code):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                exec(code, {})
+            return "\n".join(l.rstrip() for l in buf.getvalue().strip().splitlines())
+
+        exercices = [l for c in SUITE for l in c["lecons"] if l[0] == "code"]
+        self.assertEqual(len(exercices), 9)
+        for _, titre, consigne, depart, attendu in exercices:
+            with self.subTest(exercice=titre):
+                self.assertEqual(sortie(SOLUTIONS[titre]), attendu)   # l'exercice a une solution qui marche
+                self.assertNotEqual(sortie(depart), attendu)          # le code de départ tourne, mais n'est pas déjà la réponse
