@@ -633,6 +633,101 @@ Méthode Q() :
 Article.objects.filter(~Q(est_pub=True))
 ```
 Renvoie tous les articles non publiés."""),
+            ("texte", "Les signaux (signals)", """Les signaux en Django
+
+Définition
+Un signal permet d'exécuter automatiquement une fonction quand un événement se produit dans l'application : un objet est enregistré, un objet est supprimé, un utilisateur se connecte…
+• L'émetteur (sender) est ce qui déclenche l'événement, par exemple un modèle.
+• Le récepteur (receiver) est la fonction qui réagit à cet événement.
+
+Les principaux signaux
+""" + tableau(
+                ("Signal", "Envoyé quand", "Module"),
+                ("pre_save", "Juste avant l'enregistrement d'un objet (save())", "django.db.models.signals"),
+                ("post_save", "Juste après l'enregistrement (created=True si c'est une création)", "django.db.models.signals"),
+                ("pre_delete", "Juste avant la suppression d'un objet", "django.db.models.signals"),
+                ("post_delete", "Juste après la suppression d'un objet", "django.db.models.signals"),
+                ("m2m_changed", "Quand une relation ManyToMany change", "django.db.models.signals"),
+                ("request_started / request_finished", "Au début / à la fin d'une requête HTTP", "django.core.signals"),
+                ("user_logged_in / user_logged_out", "À la connexion / à la déconnexion", "django.contrib.auth.signals"),
+                ("user_login_failed", "Quand une connexion échoue", "django.contrib.auth.signals"),
+            ) + """
+
+Syntaxe :
+```syntaxe
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+
+@receiver(post_save, sender=MonModele)
+def ma_fonction(sender, instance, created, **kwargs):
+    ...
+```
+• sender → le modèle qui envoie le signal
+• instance → l'objet qui vient d'être enregistré
+• created → True si l'objet vient d'être créé (seulement pour post_save)
+• **kwargs → obligatoire : Django peut envoyer d'autres arguments
+
+Ex : créer automatiquement un profil pour chaque nouvel utilisateur
+models.py
+```code
+from django.conf import settings
+from django.db import models
+
+class Profil(models.Model):
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    bio = models.TextField(blank=True)
+```
+signals.py
+```code
+from django.conf import settings
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from .models import Profil
+
+@receiver(post_save, sender=settings.AUTH_USER_MODEL)
+def creer_profil(sender, instance, created, **kwargs):
+    if created:
+        Profil.objects.create(user=instance)
+```
+apps.py : les signaux doivent être chargés au démarrage de l'application
+```code
+from django.apps import AppConfig
+
+class BlogappConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "blogapp"
+
+    def ready(self):
+        from . import signals  # charge les récepteurs
+```
+
+Ex : remplir le slug juste avant l'enregistrement (pre_save)
+```code
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
+from django.utils.text import slugify
+from .models import Articles
+
+@receiver(pre_save, sender=Articles)
+def remplir_slug(sender, instance, **kwargs):
+    if not instance.slug:
+        instance.slug = slugify(instance.titre)
+```
+
+Ex : réagir à la connexion d'un utilisateur
+```code
+from django.contrib.auth.signals import user_logged_in
+from django.dispatch import receiver
+
+@receiver(user_logged_in)
+def apres_connexion(sender, request, user, **kwargs):
+    print(f"{user.username} vient de se connecter")
+```
+
+⚠️ À savoir
+• QuerySet.update() et bulk_create() n'appellent pas save() : les signaux pre_save et post_save ne sont pas envoyés.
+• Le récepteur s'exécute pendant la même requête : garde son code court et rapide.
+• Si la logique ne concerne qu'un seul modèle, une méthode save() dans le modèle est souvent plus simple. Les signaux sont utiles pour relier des applications différentes (exemple : l'application des comptes et l'application des profils)."""),
         ],
     },
     {

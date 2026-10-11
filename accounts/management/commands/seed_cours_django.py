@@ -3,18 +3,23 @@ from django.db import transaction
 
 from accounts.management.commands._cours_django_1 import MODULES as PARTIE_1
 from accounts.management.commands._cours_django_2 import MODULES as PARTIE_2
+from accounts.management.commands._cours_django_quiz import QUIZ
 from accounts.management.commands.seed_cours_python import _add_suite
 from accounts.models import User
 from courses.models import Category, Course, Lesson
 
-SUITE = PARTIE_1 + PARTIE_2
+assert len(QUIZ) == len(PARTIE_1 + PARTIE_2), "un quiz par chapitre"
+# « Django 3 · Les formulaires… » → quiz « Quiz : Les formulaires… »
+SUITE = [dict(chapitre, quiz=quiz, titre_quiz="Quiz : " + chapitre["titre"].split(" · ", 1)[-1])
+         for chapitre, quiz in zip(PARTIE_1 + PARTIE_2, QUIZ)]
 TITLE = "Django : du projet à l'authentification"
 SUBTITLE = "Formulaires, vues basées sur les classes, QuerySet et authentification"
 DESCRIPTION = ("La formation Django, tirée de la présentation du cours : mise en place du projet (environnement virtuel, "
                "pip, startproject, runserver), vues, templates et applications, formulaires HTML, forms.Form et ModelForm, "
                "champs, widgets et validateurs, vues basées sur les classes (View, TemplateView, ListView, CreateView, "
                "DetailView, UpdateView, DeleteView, FormView), l'ORM et le QuerySet (F et Q), puis l'authentification : "
-               "connexion, déconnexion, mots de passe et inscription. Prérequis : les bases de Python.")
+               "connexion, déconnexion, mots de passe et inscription. Un quiz à la fin de chaque chapitre. "
+               "Prérequis : les bases de Python.")
 
 
 class Command(BaseCommand):
@@ -54,5 +59,6 @@ class Command(BaseCommand):
         lessons = Lesson.objects.filter(module__course=course)
         self.stdout.write(self.style.SUCCESS(
             f"Formation « {TITLE} » : {added} chapitre(s) ajouté(s). "
-            f"Total : {course.modules.count()} chapitres, {lessons.count()} leçons."
+            f"Total : {course.modules.count()} chapitres, {lessons.count()} leçons dont "
+            f"{lessons.filter(kind=Lesson.Kind.QUIZ).count()} quiz."
         ))

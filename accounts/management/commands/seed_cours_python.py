@@ -49,7 +49,7 @@ def _add_suite(course, suite=SUITE):
                                                  starter_code=depart, expected_output=attendu)
         if chapitre.get("quiz"):  # facultatif : un support sans quiz (ex. cours Django) n'en reçoit pas d'inventé
             order += 1
-            titre_quiz = f"Quiz : {chapitre['titre'][0].lower()}{chapitre['titre'][1:]}"
+            titre_quiz = chapitre.get("titre_quiz") or f"Quiz : {chapitre['titre'][0].lower()}{chapitre['titre'][1:]}"
             previous = Lesson.objects.create(module=module, title=titre_quiz, kind=Lesson.Kind.QUIZ, order=order,
                                              prerequisite=previous)
             _quiz(previous, titre_quiz, chapitre["quiz"])

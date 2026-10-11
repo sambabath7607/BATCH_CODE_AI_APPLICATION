@@ -37,10 +37,7 @@ La formation permet d'acquérir les compétences nécessaires pour déployer un 
 Les environnements virtuels isolent les dépendances, évitant ainsi les conflits entre différentes versions de bibliothèques dans les projets Python.
 
 Commande venv standard
-La commande venv est le standard actuel, offrant une méthode simple et efficace pour créer des environnements virtuels en Python.
-
-Adoption professionnelle
-En 2023, plus de 90% des développeurs Python professionnels utilisent des environnements virtuels pour garantir portabilité et stabilité des applications."""),
+La commande venv est le standard actuel, offrant une méthode simple et efficace pour créer des environnements virtuels en Python."""),
             ("texte", "Installation de Django avec pip et gestion des dépendances", """Installation via pip
 Django s'installe facilement grâce au gestionnaire de paquets pip, simplifiant l'ajout des bibliothèques Python nécessaires.
 
@@ -101,10 +98,7 @@ La configuration dans PyCharm réduit les erreurs et accélère le développemen
 APPEND_SLASH redirige automatiquement les URLs manquant un slash final vers la bonne adresse, évitant les erreurs 404.
 
 Amélioration de l'expérience utilisateur
-Cette fonctionnalité améliore la navigation en réduisant les erreurs et en assurant des routes URL robustes pour les utilisateurs.
-
-Impact en production
-APPEND_SLASH empêche environ 10% des requêtes erronées sur des sites Django en production, renforçant la fiabilité du site."""),
+Cette fonctionnalité améliore la navigation en réduisant les erreurs et en assurant des routes URL robustes pour les utilisateurs."""),
             ("texte", "Créer une vue et l'associer à un chemin d'URL", """Rôle des vues Django
 Les vues traitent les requêtes HTTP et retournent des réponses dynamiques ou statiques aux utilisateurs.
 
@@ -128,7 +122,7 @@ Simplicité et sécurité
 Le langage de templates Django est simple à utiliser et protège contre l'injection de code malveillant dans les applications web.
 
 Prévention des vulnérabilités
-Django réduit les risques de vulnérabilités web critiques, notamment les injections, qui représentent plus de 60% des failles mondiales."""),
+Django réduit les risques de vulnérabilités web critiques, notamment les injections."""),
             ("texte", "Créer une application et définir ses propres URL", """Architecture modulaire Django
 Django utilise une architecture modulaire avec plusieurs applications indépendantes dans un même projet.
 
@@ -144,7 +138,7 @@ Modèle MVC appliqué
 Ces vues suivent le modèle MVC, contrôlant l'accès aux données et leur affichage via des templates adaptés.
 
 Optimisation des requêtes
-L'optimisation des requêtes est essentielle pour améliorer la performance, impactant 60% des sites web populaires."""),
+L'optimisation des requêtes est essentielle pour améliorer la performance."""),
             ("texte", "Ajouter un fichier CSS pour la mise en forme du site", """Séparation style et structure
 Utiliser un fichier CSS externe permet de séparer le style du contenu HTML pour un code plus clair et maintenable.
 
