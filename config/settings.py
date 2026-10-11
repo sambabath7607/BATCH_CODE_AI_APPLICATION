@@ -21,6 +21,15 @@ def env(name, default=""):
     return os.environ.get(name, default)
 
 
+def env_int(name, default):
+    """Nombre entier positif lu dans .env ; une valeur absente, mal tapée ou inférieure à 1 donne la valeur par défaut."""
+    try:
+        value = int(env(name, "").strip())
+    except ValueError:
+        return default
+    return value if value >= 1 else default
+
+
 SECRET_KEY = env("DJANGO_SECRET_KEY", "dev-only-change-me")
 DEBUG = env("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = [h for h in env("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h]
@@ -147,6 +156,19 @@ EMAIL_PORT = int(env("EMAIL_PORT", "587"))
 EMAIL_HOST_USER = env("EMAIL_HOST_USER")
 EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD")
 EMAIL_USE_TLS = env("EMAIL_USE_TLS", "1") == "1"
+
+# --- Limites contre les abus (réglables dans .env, puis redémarrer le site) ---
+# Connexion : blocage après N mauvais mots de passe sur un compte ou depuis une adresse IP, pendant N minutes.
+LOGIN_MAX_USER_FAILURES = env_int("LOGIN_MAX_USER_FAILURES", 5)
+LOGIN_MAX_IP_FAILURES = env_int("LOGIN_MAX_IP_FAILURES", 25)
+LOGIN_LOCK_MINUTES = env_int("LOGIN_LOCK_MINUTES", 15)
+# Nombre maximum de demandes par heure.
+SIGNUP_LIMIT_PER_HOUR = env_int("SIGNUP_LIMIT_PER_HOUR", 5)                    # inscriptions par adresse IP
+PASSWORD_RESET_LIMIT_PER_HOUR = env_int("PASSWORD_RESET_LIMIT_PER_HOUR", 5)    # « mot de passe oublié » par adresse IP
+PASSWORD_RESET_LIMIT_PER_EMAIL = env_int("PASSWORD_RESET_LIMIT_PER_EMAIL", 3)  # « mot de passe oublié » par courriel
+CONTACT_LIMIT_PER_HOUR = env_int("CONTACT_LIMIT_PER_HOUR", 5)                  # messages de contact par adresse IP
+NEWSLETTER_LIMIT_PER_HOUR = env_int("NEWSLETTER_LIMIT_PER_HOUR", 10)           # inscriptions à l'infolettre par adresse IP
+VERIFY_EMAIL_LIMIT_PER_HOUR = env_int("VERIFY_EMAIL_LIMIT_PER_HOUR", 3)        # renvois du courriel de confirmation par compte
 
 # --- Paiement (Stripe, mode test) ---
 SITE_URL = env("SITE_URL", "http://localhost:8000")

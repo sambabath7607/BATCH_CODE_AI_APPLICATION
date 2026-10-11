@@ -20,9 +20,10 @@ from django.utils import timezone
 
 from .models import LoginFailure
 
-MAX_USER_FAILURES = 5
-MAX_IP_FAILURES = 25
-LOCK_MINUTES = 15
+# Valeurs réglables dans .env (voir config/settings.py, « Limites contre les abus »).
+MAX_USER_FAILURES = settings.LOGIN_MAX_USER_FAILURES
+MAX_IP_FAILURES = settings.LOGIN_MAX_IP_FAILURES
+LOCK_MINUTES = settings.LOGIN_LOCK_MINUTES
 
 
 # ------------------------------------------------------------ essais de connexion
@@ -68,13 +69,14 @@ def client_ip(request):
 # ------------------------------------------------------------ limite des demandes
 
 # action : (nombre maximum, fenêtre en minutes). Contre les scripts qui créent des comptes ou envoient des courriels en boucle.
+# Les nombres se règlent dans .env (voir config/settings.py, « Limites contre les abus »).
 LIMITS = {
-    "signup": (5, 60),         # inscriptions par adresse IP
-    "reset-ip": (5, 60),       # « mot de passe oublié » par adresse IP
-    "reset-email": (3, 60),    # « mot de passe oublié » pour une même adresse courriel
-    "contact": (5, 60),        # messages du formulaire de contact par adresse IP
-    "newsletter": (10, 60),    # inscriptions à l'infolettre par adresse IP
-    "verify-email": (3, 60),   # renvois du courriel de confirmation par compte
+    "signup": (settings.SIGNUP_LIMIT_PER_HOUR, 60),
+    "reset-ip": (settings.PASSWORD_RESET_LIMIT_PER_HOUR, 60),
+    "reset-email": (settings.PASSWORD_RESET_LIMIT_PER_EMAIL, 60),
+    "contact": (settings.CONTACT_LIMIT_PER_HOUR, 60),
+    "newsletter": (settings.NEWSLETTER_LIMIT_PER_HOUR, 60),
+    "verify-email": (settings.VERIFY_EMAIL_LIMIT_PER_HOUR, 60),
 }
 
 
