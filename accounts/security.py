@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import hmac
+import ipaddress
 import secrets
 import struct
 import time
@@ -49,9 +50,19 @@ def clear_failures(username):
     LoginFailure.objects.filter(key=_keys(username, None)[0]).delete()
 
 
+LOCAL_PROXIES = {"", "127.0.0.1", "::1"}  # Nginx sur la même machine (TCP local ou socket Unix)
+
+
 def client_ip(request):
-    # REMOTE_ADDR uniquement : X-Forwarded-For est falsifiable. Derrière un proxy, configurez-le pour renseigner REMOTE_ADDR.
-    return request.META.get("REMOTE_ADDR", "")
+    """Adresse du visiteur. Derrière Nginx, REMOTE_ADDR vaut 127.0.0.1 pour tout le monde : on lit alors
+    X-Real-IP, que Nginx remplace toujours par la vraie adresse. X-Forwarded-For n'est jamais lu (falsifiable)."""
+    remote = request.META.get("REMOTE_ADDR") or ""
+    if remote in LOCAL_PROXIES:
+        try:
+            return str(ipaddress.ip_address(request.META.get("HTTP_X_REAL_IP", "").strip()))
+        except ValueError:
+            pass
+    return remote
 
 
 # ------------------------------------------------------- vérification du courriel

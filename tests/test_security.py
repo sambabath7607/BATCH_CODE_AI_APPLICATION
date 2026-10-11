@@ -46,6 +46,29 @@ class LoginThrottleTests(TestCase):
         self.client.post(reverse("login"), {"username": "autre", "password": PW})
         self.assertIn("_auth_user_id", self.client.session)
 
+    def test_behind_nginx_each_visitor_has_own_ip(self):
+        """Derrière Nginx, 25 échecs d'un visiteur ne bloquent pas la connexion d'un autre visiteur."""
+        for i in range(security.MAX_IP_FAILURES):
+            self.client.post(reverse("login"), {"username": f"inconnu{i}", "password": "faux"},
+                             REMOTE_ADDR="127.0.0.1", HTTP_X_REAL_IP="203.0.113.7")
+        self.assertTrue(security.is_locked("eleve", "203.0.113.7"))
+        self.client.post(reverse("login"), {"username": "eleve", "password": PW},
+                         REMOTE_ADDR="127.0.0.1", HTTP_X_REAL_IP="198.51.100.9")
+        self.assertIn("_auth_user_id", self.client.session)
+
+    def test_client_ip_trusts_real_ip_only_from_local_proxy(self):
+        def ip(remote, real=None):
+            meta = {"REMOTE_ADDR": remote}
+            if real is not None:
+                meta["HTTP_X_REAL_IP"] = real
+            return security.client_ip(type("R", (), {"META": meta})())
+
+        self.assertEqual(ip("127.0.0.1", "203.0.113.7"), "203.0.113.7")    # via Nginx
+        self.assertEqual(ip("", "2001:db8::1"), "2001:db8::1")             # via socket Unix
+        self.assertEqual(ip("198.51.100.9", "203.0.113.7"), "198.51.100.9")  # en-tête imposé par le visiteur : ignoré
+        self.assertEqual(ip("127.0.0.1", "pas-une-ip"), "127.0.0.1")       # en-tête invalide : ignoré
+        self.assertEqual(ip("127.0.0.1"), "127.0.0.1")                      # serveur de développement
+
     def test_admin_login_redirects_to_site_login(self):
         r = self.client.get("/admin/login/")
         self.assertEqual(r.status_code, 302)
