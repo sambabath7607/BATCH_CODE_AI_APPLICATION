@@ -37,7 +37,7 @@
     </tbody>
   </table></div>
   <form method="post" action="{% url 'ai:class_summary' course.pk %}" style="margin-top:14px">{% csrf_token %}
-    <button class="btn secondary" type="submit">{% trans "Analyser avec l'IA" %}</button>
+    <button class="btn secondary" type="submit">{% trans "Analyser avec Batch AI" %}</button>
   </form>
 {% else %}
   <div class="notice">{% trans "Les statistiques de quiz apparaîtront dès les premières tentatives." %}</div>

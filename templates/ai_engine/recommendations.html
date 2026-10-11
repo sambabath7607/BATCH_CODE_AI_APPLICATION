@@ -5,7 +5,7 @@
 <div class="stack">
   <h1>{% trans "Cours recommandés" %}</h1>
   {% if error %}<div class="notice">{% blocktrans with error=error trimmed %}{{ error }} Voici des suggestions de base en attendant.{% endblocktrans %}</div>{% endif %}
-  {% if used_ai %}<p class="muted">{% trans "Sélection personnalisée par l'IA d'après vos cours et vos résultats." %}</p>{% else %}<p class="muted">{% trans "Suggestions selon les sujets que vous suivez." %}</p>{% endif %}
+  {% if used_ai %}<p class="muted">{% trans "Sélection personnalisée par Batch AI d'après vos cours et vos résultats." %}</p>{% else %}<p class="muted">{% trans "Suggestions selon les sujets que vous suivez." %}</p>{% endif %}
 
   {% if picks %}
     <div class="grid">
@@ -22,6 +22,6 @@
     <div class="notice">{% trans "Aucune recommandation pour le moment." %} <a href="{% url 'courses:list' %}">{% trans "Parcourez le catalogue" %}</a>.</div>
   {% endif %}
 
-  <form method="post">{% csrf_token %}<button class="btn" type="submit">{% trans "Obtenir des recommandations par l'IA" %}</button></form>
+  <form method="post">{% csrf_token %}<button class="btn" type="submit">{% trans "Obtenir des recommandations par Batch AI" %}</button></form>
 </div>
 {% endblock %}

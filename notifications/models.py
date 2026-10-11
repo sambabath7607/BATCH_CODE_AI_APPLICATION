@@ -9,7 +9,7 @@ class Notification(models.Model):
         SALE = "sale", "Vente"
         PROGRESS = "progress", "Progression"
         REMINDER = "reminder", "Rappel"
-        AI = "ai", "Alerte IA"
+        AI = "ai", "Alerte Batch AI"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="notifications")
     kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.INFO)

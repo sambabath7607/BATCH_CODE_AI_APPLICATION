@@ -26,7 +26,7 @@
     <a class="btn" href="{{ lesson.get_absolute_url }}">{% if attempt.passed %}{% trans "Retour à la leçon" %}{% else %}{% trans "Réessayer" %}{% endif %}</a>
     <a class="btn secondary" href="{% url 'learning:course_home' course.slug %}">{% trans "Retour au cours" %}</a>
     {% if not attempt.passed or attempt.score < 100 %}
-      <form method="post" action="{% url 'ai:explain_attempt' attempt.pk %}">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Comprendre mes erreurs (IA)" %}</button></form>
+      <form method="post" action="{% url 'ai:explain_attempt' attempt.pk %}">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Comprendre mes erreurs (Batch AI)" %}</button></form>
     {% endif %}
   </div>
 </div>

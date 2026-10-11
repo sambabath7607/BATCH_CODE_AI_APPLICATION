@@ -14,7 +14,7 @@ class ActivityLog(models.Model):
         COMPLETE_LESSON = "complete_lesson", gettext_lazy("Leçon terminée")
         QUIZ_ATTEMPT = "quiz_attempt", gettext_lazy("Tentative de quiz")
         COMPLETE_COURSE = "complete_course", gettext_lazy("Cours terminé")
-        AI_REQUEST = "ai_request", gettext_lazy("Requête IA")
+        AI_REQUEST = "ai_request", gettext_lazy("Requête Batch AI")
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="activity"

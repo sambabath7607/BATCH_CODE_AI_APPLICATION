@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060b1f">
-  <meta name="description" content="{% block meta_description %}{% trans "Formations en programmation et en intelligence artificielle : cours pratiques, quiz corrigés, éditeur de code intégré et assistant IA." %}{% endblock %}">
+  <meta name="description" content="{% block meta_description %}{% trans "Formations en programmation et en intelligence artificielle : cours pratiques, quiz corrigés, éditeur de code intégré et assistant Batch AI." %}{% endblock %}">
   <meta property="og:site_name" content="Batch Code IA">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="{% if LANGUAGE_CODE == 'en' %}en_CA{% else %}fr_CA{% endif %}">
@@ -99,7 +99,7 @@
   <div class="container footer-grid">
     <div>
       <a class="brand" href="{% url 'pages:home' %}" aria-label="{% trans "Batch Code IA, accueil" %}"><img class="logo-img" src="{% static 'img/logo-dark.png' %}" alt="" width="130" height="46"></a>
-      <p>{% trans "Des formations en programmation et en intelligence artificielle, avec des cours pratiques, des quiz corrigés et un assistant IA." %}</p>
+      <p>{% trans "Des formations en programmation et en intelligence artificielle, avec des cours pratiques, des quiz corrigés et l'assistant Batch AI." %}</p>
       <form class="newsletter" method="post" action="{% url 'pages:newsletter' %}">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.path }}">

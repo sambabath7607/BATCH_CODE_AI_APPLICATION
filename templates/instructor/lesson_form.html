@@ -96,7 +96,7 @@
   {% if lesson.kind == "text" %}
     <form method="post" action="{% url 'ai:generate_lesson' lesson.pk %}" class="card stack" style="max-width: 760px; margin-top: 24px">
       {% csrf_token %}
-      <h3>{% trans "Brouillon avec l'IA" %}</h3>
+      <h3>{% trans "Brouillon avec Batch AI" %}</h3>
       <p class="small muted">{% trans "Claude rédige un premier jet à partir du titre de la leçon. Relisez-le toujours avant de publier." %}</p>
       <div class="field"><label for="notes">{% trans "Notes ou plan (facultatif)" %}</label><textarea id="notes" name="notes" rows="3" maxlength="1500"></textarea></div>
       <label style="font-weight:400"><input type="checkbox" name="replace" value="1">{% trans "Remplacer le contenu existant" %}</label>

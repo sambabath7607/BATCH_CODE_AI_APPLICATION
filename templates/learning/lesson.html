@@ -144,7 +144,7 @@
         <h3>{% trans "Une question sur cette leçon ?" %}</h3>
         <form id="tutor-form" data-url="{% url 'ai:tutor' lesson.pk %}">
           {% csrf_token %}
-          <label for="tutor-q" class="small muted">{% trans "Posez-la à l'assistant IA" %}</label>
+          <label for="tutor-q" class="small muted">{% trans "Posez-la à Batch AI" %}</label>
           <textarea id="tutor-q" name="question" rows="2" maxlength="600" required placeholder="Ex. : je ne comprends pas la différence entre une liste et un tuple."></textarea>
           <p><button class="btn secondary small" type="submit">{% trans "Demander" %}</button></p>
         </form>

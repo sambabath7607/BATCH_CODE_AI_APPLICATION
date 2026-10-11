@@ -19,7 +19,7 @@
         {% if question.explanation %}<p class="small muted">{{ question.explanation }}</p>{% endif %}
       </div>
     {% empty %}
-      <div class="notice">{% trans "Aucune question pour le moment. Ajoutez-en à la main ou laissez l'IA vous proposer un premier jet." %}</div>
+      <div class="notice">{% trans "Aucune question pour le moment. Ajoutez-en à la main ou laissez Batch AI vous proposer un premier jet." %}</div>
     {% endfor %}
 
     <form method="post" class="card">
@@ -42,7 +42,7 @@
 
     <form method="post" action="{% url 'ai:generate_quiz' lesson.pk %}" class="card stack">
       {% csrf_token %}
-      <h3>{% trans "Générer avec l'IA" %}</h3>
+      <h3>{% trans "Générer avec Batch AI" %}</h3>
       <p class="small muted">{% trans "Les questions s'appuient sur les leçons texte du même module. Relisez-les avant de publier." %}</p>
       <label for="count">{% trans "Nombre de questions" %}</label>
       <input id="count" type="number" name="count" min="1" max="10" value="5">

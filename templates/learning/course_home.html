@@ -22,7 +22,7 @@
     <div class="progress" aria-hidden="true"><i style="width: {{ outline.percent }}%"></i></div>
     <form method="post" action="{% url 'ai:analyze_progress' course.slug %}" class="row">
       {% csrf_token %}
-      <button class="btn secondary small" type="submit">{% trans "Analyser mes difficultés (IA)" %}</button>
+      <button class="btn secondary small" type="submit">{% trans "Analyser mes difficultés (Batch AI)" %}</button>
       <span class="small muted">{% trans "Disponible après un premier quiz." %}</span>
     </form>
   </div>
