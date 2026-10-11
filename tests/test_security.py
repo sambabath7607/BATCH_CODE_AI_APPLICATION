@@ -2,12 +2,14 @@ import json
 import os
 import tempfile
 import zipfile
+from datetime import timedelta
 from pathlib import Path
 
 from django.core import mail
 from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from accounts import security
 from accounts.models import LoginFailure, User
@@ -73,6 +75,60 @@ class LoginThrottleTests(TestCase):
         r = self.client.get("/admin/login/")
         self.assertEqual(r.status_code, 302)
         self.assertIn("/compte/login/", r["Location"])
+
+
+class RateLimitTests(TestCase):
+    """Limite des demandes par heure : inscription, mot de passe oublié, contact, infolettre."""
+
+    VIA = {"REMOTE_ADDR": "127.0.0.1", "HTTP_X_REAL_IP": "203.0.113.7"}
+    AUTRE = {"REMOTE_ADDR": "127.0.0.1", "HTTP_X_REAL_IP": "198.51.100.9"}
+
+    def signup(self, i, via=VIA):
+        data = {"username": f"robot{i}", "email": f"robot{i}@example.com", "password1": "Zx9-secret-pass", "password2": "Zx9-secret-pass"}
+        r = self.client.post(reverse("accounts:signup"), data, **via)
+        self.client.logout()
+        return r
+
+    def test_signup_limited_per_ip(self):
+        limit = security.LIMITS["signup"][0]
+        for i in range(limit):
+            self.assertEqual(self.signup(i).status_code, 302)
+        r = self.signup(limit)
+        self.assertContains(r, "Trop de demandes")
+        self.assertFalse(User.objects.filter(username=f"robot{limit}").exists())
+        self.assertEqual(self.signup(99, via=self.AUTRE).status_code, 302)  # une autre adresse n'est pas touchée
+
+    def test_password_reset_limited_per_email(self):
+        User.objects.create_user("eleve", "e@x.co", PW)
+        limit = security.LIMITS["reset-email"][0]
+        for _ in range(limit + 2):
+            self.client.post(reverse("password_reset"), {"email": "e@x.co"}, **self.VIA)
+        self.assertEqual(len(mail.outbox), limit)  # pas plus de courriels envoyés que la limite
+
+    def test_password_reset_limited_per_ip(self):
+        limit = security.LIMITS["reset-ip"][0]
+        for i in range(limit):
+            self.assertEqual(self.client.post(reverse("password_reset"), {"email": f"x{i}@x.co"}, **self.VIA).status_code, 302)
+        r = self.client.post(reverse("password_reset"), {"email": "y@x.co"}, **self.VIA)
+        self.assertContains(r, "Trop de demandes")
+
+    def test_contact_and_newsletter_limited(self):
+        from pages.models import ContactMessage, Subscriber
+
+        data = {"name": "A", "email": "a@x.co", "subject": "Bonjour", "message": "Un message."}
+        for _ in range(security.LIMITS["contact"][0] + 3):
+            self.client.post(reverse("pages:contact"), data, **self.VIA)
+        self.assertEqual(ContactMessage.objects.count(), security.LIMITS["contact"][0])
+        for i in range(security.LIMITS["newsletter"][0] + 3):
+            self.client.post(reverse("pages:newsletter"), {"email": f"n{i}@x.co"}, **self.VIA)
+        self.assertEqual(Subscriber.objects.count(), security.LIMITS["newsletter"][0])
+
+    def test_counters_expire(self):
+        for _ in range(security.LIMITS["contact"][0]):
+            security.rate_limited("contact", "203.0.113.7")
+        self.assertTrue(security.rate_limited("contact", "203.0.113.7"))
+        LoginFailure.objects.update(created_at=timezone.now() - timedelta(hours=2))
+        self.assertFalse(security.rate_limited("contact", "203.0.113.7"))
 
 
 class EmailVerificationTests(TestCase):

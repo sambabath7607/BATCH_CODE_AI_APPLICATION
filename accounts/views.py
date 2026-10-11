@@ -44,6 +44,9 @@ def signup(request):
         return redirect("accounts:dashboard")
     form = SignUpForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
+        if security.rate_limited("signup", security.client_ip(request)):
+            messages.error(request, security.too_many_requests_message())
+            return render(request, "registration/signup.html", {"form": form})
         user = form.save()
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         log_activity(user, ActivityLog.Action.SIGNUP, role=user.role)
@@ -136,7 +139,7 @@ def instructor_profile(request, username):
 # ------------------------------------------------------------ connexion et 2FA
 
 from django.contrib.auth import logout  # noqa: E402
-from django.contrib.auth.views import LoginView  # noqa: E402
+from django.contrib.auth.views import LoginView, PasswordResetView  # noqa: E402
 from django.http import HttpResponse  # noqa: E402
 from django.utils import timezone  # noqa: E402
 from django.utils.http import url_has_allowed_host_and_scheme  # noqa: E402
@@ -159,6 +162,18 @@ class ThrottledLoginView(LoginView):
                 "id": user.pk, "next": self.get_redirect_url(), "at": timezone.now().timestamp(),
             }
             return redirect("accounts:two_factor")
+        return super().form_valid(form)
+
+
+class ThrottledPasswordResetView(PasswordResetView):
+    """« Mot de passe oublié » limité par adresse IP et par courriel (protège le quota d'envoi)."""
+
+    def form_valid(self, form):
+        if security.rate_limited("reset-ip", security.client_ip(self.request)) or security.rate_limited(
+            "reset-email", form.cleaned_data["email"]
+        ):
+            messages.error(self.request, security.too_many_requests_message())
+            return self.form_invalid(form)
         return super().form_valid(form)
 
 
@@ -256,6 +271,8 @@ def verify_email(request, token):
 def resend_verification(request):
     if request.user.email_verified:
         messages.info(request, gettext("Votre courriel est déjà confirmé."))
+    elif security.rate_limited("verify-email", f"user-{request.user.pk}"):
+        messages.error(request, security.too_many_requests_message())
     else:
         security.send_verification_email(request.user)
         messages.success(request, gettext("Courriel de confirmation envoyé."))

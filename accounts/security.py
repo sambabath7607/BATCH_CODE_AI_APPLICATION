@@ -65,6 +65,36 @@ def client_ip(request):
     return remote
 
 
+# ------------------------------------------------------------ limite des demandes
+
+# action : (nombre maximum, fenêtre en minutes). Contre les scripts qui créent des comptes ou envoient des courriels en boucle.
+LIMITS = {
+    "signup": (5, 60),         # inscriptions par adresse IP
+    "reset-ip": (5, 60),       # « mot de passe oublié » par adresse IP
+    "reset-email": (3, 60),    # « mot de passe oublié » pour une même adresse courriel
+    "contact": (5, 60),        # messages du formulaire de contact par adresse IP
+    "newsletter": (10, 60),    # inscriptions à l'infolettre par adresse IP
+    "verify-email": (3, 60),   # renvois du courriel de confirmation par compte
+}
+
+
+def too_many_requests_message():
+    return gettext("Trop de demandes en peu de temps. Réessayez dans une heure.")
+
+
+def rate_limited(action, ident):
+    """Vrai si `ident` (adresse IP, courriel ou compte) a atteint la limite de `action` ; sinon compte cette demande.
+    Les compteurs partagent la table des échecs de connexion (clé + date), vidée après un jour."""
+    limit, minutes = LIMITS[action]
+    key = f"rl:{action}:{str(ident or '?').strip().lower()[:120]}"
+    since = timezone.now() - timedelta(minutes=minutes)
+    if LoginFailure.objects.filter(key=key, created_at__gte=since).count() >= limit:
+        return True
+    LoginFailure.objects.create(key=key)
+    LoginFailure.objects.filter(created_at__lt=timezone.now() - timedelta(days=1)).delete()
+    return False
+
+
 # ------------------------------------------------------- vérification du courriel
 
 SALT_VERIFY = "email-verify"

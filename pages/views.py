@@ -13,6 +13,7 @@ from django.views.decorators.http import require_POST
 from .forms import ContactForm, NewsletterForm
 from .models import Subscriber
 
+from accounts import security
 from courses.models import Course, Lesson
 
 
@@ -114,6 +115,9 @@ def contact(request):
         initial = {"name": request.user.get_full_name() or request.user.username, "email": request.user.email}
     form = ContactForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
+        if security.rate_limited("contact", security.client_ip(request)):
+            messages.error(request, security.too_many_requests_message())
+            return render(request, "pages/contact.html", {"form": form})
         message = form.save()
         try:
             send_mail(
@@ -138,7 +142,9 @@ UNSUBSCRIBE_SALT = "newsletter-unsubscribe"
 @require_POST
 def newsletter_subscribe(request):
     form = NewsletterForm(request.POST)
-    if form.is_valid():
+    if form.is_valid() and security.rate_limited("newsletter", security.client_ip(request)):
+        messages.error(request, security.too_many_requests_message())
+    elif form.is_valid():
         email = form.cleaned_data["email"].lower()
         sub, created = Subscriber.objects.get_or_create(email=email)
         if not created and not sub.active:

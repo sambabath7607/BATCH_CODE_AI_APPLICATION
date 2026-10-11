@@ -63,7 +63,8 @@ class User(AbstractUser):
 
 
 class LoginFailure(models.Model):
-    """Échec de connexion, pour limiter les essais (compte et adresse IP)."""
+    """Échec de connexion, pour limiter les essais (compte et adresse IP). Sert aussi de compteur
+    pour la limite des demandes (clés « rl:… », voir accounts.security.rate_limited)."""
 
     key = models.CharField(max_length=160, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)

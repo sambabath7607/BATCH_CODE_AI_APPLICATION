@@ -4,7 +4,7 @@ from django.urls import include, path
 
 from django.views.generic import RedirectView
 
-from accounts.views import ThrottledLoginView, instructor_profile, set_language
+from accounts.views import ThrottledLoginView, ThrottledPasswordResetView, instructor_profile, set_language
 
 urlpatterns = [
     # L'administration passe par la même connexion (limitation des essais et double authentification).
@@ -18,6 +18,7 @@ urlpatterns = [
 # retour OAuth, sitemap, robots.txt, service worker) restent donc celles que les services externes connaissent.
 urlpatterns += i18n_patterns(
     path("compte/login/", ThrottledLoginView.as_view(), name="login"),
+    path("compte/password_reset/", ThrottledPasswordResetView.as_view(), name="password_reset"),
     path("compte/", include("django.contrib.auth.urls")),
     path("compte/", include("accounts.urls")),
     path("professeurs/<str:username>/", instructor_profile, name="instructor_profile"),

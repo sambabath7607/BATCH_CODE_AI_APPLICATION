@@ -3885,3 +3885,6 @@ msgstr "You need at least %(pass_mark)s / 100 to pass this assignment. Revise yo
 
 msgid "Renvoyer mon devoir"
 msgstr "Resubmit my assignment"
+
+msgid "Trop de demandes en peu de temps. Réessayez dans une heure."
+msgstr "Too many requests in a short time. Please try again in an hour."
