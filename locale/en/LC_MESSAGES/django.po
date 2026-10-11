@@ -3888,3 +3888,6 @@ msgstr "Resubmit my assignment"
 
 msgid "Trop de demandes en peu de temps. Réessayez dans une heure."
 msgstr "Too many requests in a short time. Please try again in an hour."
+
+msgid "Programme du cours"
+msgstr "Course outline"

@@ -9,16 +9,23 @@
     {% if outline %}
       <div class="progress" aria-hidden="true"><i style="width: {{ outline.percent }}%"></i></div>
       <p class="small muted">{% blocktrans with percent=outline.percent trimmed %}{{ percent }} % terminé{% endblocktrans %}</p>
-      {% for block in outline.modules %}
-        <h3 class="small" style="margin-top:14px">{{ block.module.title }}</h3>
-        <ul class="outline">
-          {% for row in block.lessons %}
-            <li class="{% if row.done %}done{% endif %}{% if row.locked_reason %} locked{% endif %}{% if row.lesson.pk == lesson.pk %} current{% endif %}">
-              {% if row.locked_reason %}{{ row.lesson.title }}{% else %}<a href="{{ row.lesson.get_absolute_url }}">{{ row.lesson.title }}</a>{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      {% endfor %}
+      <details class="lecon-programme" id="lecon-programme" open>
+        <summary>{% trans "Programme du cours" %}</summary>
+        {% for block in outline.modules %}
+          <h3 class="small" style="margin-top:14px">{{ block.module.title }}</h3>
+          <ul class="outline">
+            {% for row in block.lessons %}
+              <li class="{% if row.done %}done{% endif %}{% if row.locked_reason %} locked{% endif %}{% if row.lesson.pk == lesson.pk %} current{% endif %}">
+                {% if row.locked_reason %}{{ row.lesson.title }}{% else %}<a href="{{ row.lesson.get_absolute_url }}">{{ row.lesson.title }}</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% endfor %}
+      </details>
+      <script>
+        // Sur téléphone, le programme est replié : la leçon s'affiche tout de suite. Sur ordinateur, il reste ouvert à gauche.
+        if (window.matchMedia("(max-width: 880px)").matches) document.getElementById("lecon-programme").open = false;
+      </script>
     {% else %}
       <p class="small muted">{% trans "Vous consultez un aperçu gratuit." %}</p>
     {% endif %}

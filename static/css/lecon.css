@@ -101,3 +101,23 @@
 [data-theme=light] .lesson-body[data-theme=dark] .choice { background: rgba(5, 9, 24, .35); }
 [data-theme=light] .lesson-body[data-theme=dark] .btn.secondary { background: rgba(255, 255, 255, .04); }
 [data-theme=light] .lesson-body[data-theme=dark] th { background: none; }
+
+/* Programme du cours dans la page d'une leçon.
+   Ordinateur : toujours ouvert à gauche, sans bouton (affichage inchangé).
+   Téléphone (une seule colonne) : replié sous un bouton « Programme du cours », et plus collé en haut de l'écran,
+   pour que la leçon ne passe plus dessous. */
+.lecon-programme > summary { display: none; }
+@media (max-width: 880px) {
+  .lesson-layout > aside { position: static; }
+  .lecon-programme > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none;
+    margin-top: 10px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 10px;
+    font-weight: 600; color: var(--ink);
+  }
+  .lecon-programme > summary::-webkit-details-marker { display: none; }
+  .lecon-programme > summary::after { content: "▾"; transition: transform .2s; }
+  .lecon-programme[open] > summary::after { transform: rotate(180deg); }
+}
+
+/* Un bloc de code ou un tableau large défile dans son cadre au lieu d'élargir toute la page (téléphones surtout). */
+.lesson-layout > * { min-width: 0; }
