@@ -8,6 +8,10 @@
     <div class="row between"><h2 style="margin:0">{{ s.plan.name }}{% if s.plan.product %} · {{ s.plan.product.name }}{% endif %}</h2>
       {% if s.is_active %}<span class="pill success">{{ s.get_status_display }}</span>{% else %}<span class="pill muted">{{ s.get_status_display }}</span>{% endif %}</div>
     <p class="muted" style="margin:0">{{ s.plan.price }} $ / {{ s.plan.get_interval_display|lower }}{% if s.current_period_end %} · {% if s.cancel_at_period_end %}{% trans "se termine le" %}{% else %}{% trans "renouvellement le" %}{% endif %} {{ s.current_period_end|date:"j F Y" }}{% endif %}</p>
+    {% if s.plan.product.slug == YOUTUBE_UPLOADER_SLUG and s.is_active %}
+      <p style="margin:0">{% blocktrans with email=user.email %}Relié à votre compte YouTube Uploader par l'adresse {{ email }} : connectez-vous au service avec cette même adresse.{% endblocktrans %}
+        <a href="{{ YOUTUBE_UPLOADER_URL }}" rel="noopener">{% trans "Ouvrir YouTube Uploader" %}</a></p>
+    {% endif %}
     {% if s.is_active %}
       {% if s.cancel_at_period_end %}
         <form method="post" action="{% url 'billing:subscription_resume' s.pk %}">{% csrf_token %}<button class="btn small" type="submit">{% trans "Reprendre l'abonnement" %}</button></form>

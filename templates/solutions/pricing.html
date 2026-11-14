@@ -15,7 +15,7 @@
   <div class="section-head"><div><span class="eyebrow">{{ d.name }}</span><h2 id="pricing-{{ d.code }}" style="margin:6px 0 0">{{ d.tagline }}</h2></div></div>
   {% if s.plans %}
     <h3>{% trans "Abonnements" %}</h3>
-    <div class="pricing">{% for plan in s.plans %}{% include "billing/_plan_card.html" %}{% endfor %}</div>
+    <div class="pricing">{% for plan in s.plans %}{% if plan.product.slug == YOUTUBE_UPLOADER_SLUG %}{% include "billing/_youtube_free_card.html" %}{% endif %}{% include "billing/_plan_card.html" %}{% endfor %}</div>
   {% endif %}
   {% if s.packages %}
     <h3 style="margin-top:28px">{% trans "Forfaits de services" %}</h3>

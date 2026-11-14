@@ -213,6 +213,16 @@ PLATFORM_COMMISSION_PERCENT = int(env("PLATFORM_COMMISSION_PERCENT", "20"))
 CURRENCY = env("CURRENCY", "cad")
 # Courriel vérifié exigé pour acheter et publier. Activé par défaut en production.
 REQUIRE_VERIFIED_EMAIL = env("REQUIRE_VERIFIED_EMAIL", "0" if DEBUG else "1") == "1"
+
+# --- Offres et pont (YouTube Uploader : un abonnement payé ici donne l'offre Pro sur api.batchcodeia.com) ---
+# Secret partagé avec le service (même valeur dans les deux .env) ; vide = aucun appel n'est envoyé.
+PONT_SECRET = "" if env("DJANGO_TESTING") == "1" else env("PONT_SECRET")   # tests : jamais d'appel réel
+# Adresse du point d'entrée du service qui reçoit l'état des abonnements
+PONT_URL = env("PONT_URL") or "https://api.batchcodeia.com/youtube/api/v1/interne/abonnements/"
+PONT_TIMEOUT = 5                       # secondes : le client attend au plus 5 s, sinon nouvel essai en tâche de fond
+YOUTUBE_UPLOADER_SLUG = "youtube-uploader"  # produit du catalogue relié au service
+YOUTUBE_UPLOADER_URL = env("YOUTUBE_UPLOADER_URL") or "https://api.batchcodeia.com"
+# --- fin du bloc « Offres et pont » ---
 # 1 = un professeur ne publie un nouveau cours qu'après validation par un administrateur.
 COURSE_REVIEW_REQUIRED = env("COURSE_REVIEW_REQUIRED", "0") == "1"
 # 1 = les visiteurs peuvent s'inscrire comme professeur. 0 (défaut) = inscription étudiant seulement.

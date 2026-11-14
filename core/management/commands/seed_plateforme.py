@@ -37,13 +37,22 @@ PACKAGES = [
      ["5 séances d'une heure en visio", "Revue de code", "Plan de progression"]),
 ]
 
+YOUTUBE_SLOGAN = ("Demandez une vidéo à votre assistant IA, même depuis votre téléphone : elle est fabriquée avec votre "
+                  "voix sur nos serveurs et publiée sur votre chaîne YouTube. Rien à installer.")
+YOUTUBE_DESCRIPTION = (
+    "Vous demandez une vidéo à votre assistant IA (Claude, ChatGPT…), sur ordinateur ou sur téléphone. Le script, "
+    "la voix et la vidéo sont fabriqués sur nos serveurs, puis la vidéo arrive sur votre chaîne YouTube en quelques "
+    "minutes. Vous n'installez rien et votre ordinateur ne calcule rien.\n\n"
+    "Bêta : les places sont limitées pendant la vérification de l'application par Google. Commencez gratuitement, "
+    "puis passez au plan Créateur quand vous publiez souvent.")
+
 PLANS = [
     # (division, nom, prix, période, produit (slug) ou None, avantages, Academy, messages IA, exécutions, mis en avant)
     ("academy", "Academy tout inclus", 29, "month", None, ["Toutes les formations publiées", "Certificats", "Nouveaux cours inclus"], True, None, None, True),
     ("academy", "Academy tout inclus (annuel)", 290, "year", None, ["Toutes les formations publiées", "2 mois offerts"], True, None, None, False),
     ("ai", "Batch AI Pro", 39, "month", None, ["Tous les agents réservés aux abonnés", "1 000 messages par mois", "Historique des conversations"], False, 1000, None, True),
     ("automation", "Automation Pro", 29, "month", None, ["2 000 exécutions par mois", "Toutes les intégrations", "Webhooks signés"], False, None, 2000, True),
-    ("software", "Créateur", 19, "month", "youtube-uploader", ["Publication sur YouTube depuis l'IA", "Connecteur MCP", "Voix de l'utilisateur"], False, None, None, True),
+    ("software", "Créateur", 19, "month", "youtube-uploader", ["Offre Pro de YouTube Uploader, activée en quelques secondes", "Vidéos fabriquées sur nos serveurs, sans rien installer", "Votre voix, plus de minutes chaque mois"], False, None, None, True),
 ]
 
 MODELS = [  # (identifiant, nom, $ entrée / M tokens, $ sortie / M tokens) — tarifs Anthropic publiés (novembre 2026)
@@ -155,10 +164,9 @@ class Command(BaseCommand):
 
         category, _ = ProductCategory.objects.get_or_create(slug="outils-video-ia", defaults={"name": "Outils vidéo et IA"})
         product, created = Product.objects.get_or_create(slug="youtube-uploader", defaults={
-            "name": "YouTube Uploader", "product_type": Product.Type.API, "category": category, "status": Product.Status.LIVE,
-            "tagline": "Publiez sur YouTube, depuis votre assistant IA, des vidéos avec votre propre voix.",
-            "description": "API et connecteur MCP (OAuth 2.1) qui permettent à un assistant IA de préparer une vidéo, "
-                           "de la narrer avec la voix de l'utilisateur et de la publier sur sa chaîne YouTube.",
+            # Bêta jusqu'à la vérification de l'application par Google (décision D11) ; texte du nouveau parcours (lot 4)
+            "name": "YouTube Uploader", "product_type": Product.Type.API, "category": category, "status": Product.Status.BETA,
+            "tagline": YOUTUBE_SLOGAN, "description": YOUTUBE_DESCRIPTION,
             "website_url": "https://api.batchcodeia.com", "pricing_note": "par mois", "is_featured": True,
         })
         if created:

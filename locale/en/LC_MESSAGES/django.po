@@ -6640,3 +6640,119 @@ msgstr "Assignments submitted"
 msgid "Devoirs à faire"
 msgstr "Assignments to do"
 
+msgid "Renvoyer l'état au service YouTube Uploader"
+msgstr "Resend the status to the YouTube Uploader service"
+
+#, python-format
+msgid "%(ok)s état(s) reçu(s) par le service sur %(total)s."
+msgstr "%(ok)s of %(total)s status update(s) received by the service."
+
+msgid "Offre"
+msgstr "Plan"
+
+msgid "Reçu par le service"
+msgstr "Received by the service"
+
+msgid "Compte créé sur le service"
+msgstr "Account created on the service"
+
+msgid "Dernière erreur"
+msgstr "Last error"
+
+msgid "Dernier envoi"
+msgstr "Last sent"
+
+msgid "Reçu le"
+msgstr "Received on"
+
+msgid "pont YouTube Uploader"
+msgstr "YouTube Uploader bridge"
+
+msgid "ponts YouTube Uploader"
+msgstr "YouTube Uploader bridges"
+
+msgid "Pro"
+msgstr "Pro"
+
+msgid "Accès Pro YouTube Uploader"
+msgstr "YouTube Uploader Pro access"
+
+msgid "Votre accès Pro est actif"
+msgstr "Your Pro access is active"
+
+msgid "Votre accès Pro est en cours d'activation"
+msgstr "Your Pro access is being activated"
+
+msgid "Le service YouTube Uploader est prévenu automatiquement ; cela prend en général moins d'une minute. Vous n'avez rien à faire."
+msgstr "The YouTube Uploader service is notified automatically; it usually takes less than a minute. You have nothing to do."
+
+msgid "Stripe confirme votre paiement ; cela prend en général quelques secondes. Votre accès Pro sera activé ensuite, automatiquement."
+msgstr "Stripe is confirming your payment; it usually takes a few seconds. Your Pro access will then be activated automatically."
+
+msgid "Votre compte YouTube Uploader est créé"
+msgstr "Your YouTube Uploader account has been created"
+
+msgid "Choisir mon mot de passe"
+msgstr "Choose my password"
+
+msgid "Ouvrir YouTube Uploader"
+msgstr "Open YouTube Uploader"
+
+#, python-format
+msgid "L'offre Pro de YouTube Uploader est activée pour le compte de l'adresse %(email)s."
+msgstr "The YouTube Uploader Pro plan is active for the account with the address %(email)s."
+
+#, python-format
+msgid "Nous avons créé votre compte avec l'adresse %(email)s. Ouvrez le courriel « Choisis ton mot de passe » pour vous connecter ; lien expiré ? Utilisez « Mot de passe oublié »."
+msgstr "We created your account with the address %(email)s. Open the “Choose your password” email to sign in; link expired? Use “Forgot password”."
+
+#, python-format
+msgid "Connectez-vous à YouTube Uploader avec la même adresse courriel (%(email)s) : c'est elle qui relie vos deux comptes."
+msgstr "Sign in to YouTube Uploader with the same email address (%(email)s): it is what links your two accounts."
+
+#, python-format
+msgid "Relié à votre compte YouTube Uploader par l'adresse %(email)s : connectez-vous au service avec cette même adresse."
+msgstr "Linked to your YouTube Uploader account through the address %(email)s: sign in to the service with this same address."
+
+msgid "Pour essayer : quelques vidéos par mois, sans carte bancaire."
+msgstr "To try it: a few videos per month, no credit card."
+
+msgid "Vidéos fabriquées sur nos serveurs, sans rien installer"
+msgstr "Videos made on our servers, nothing to install"
+
+msgid "Votre voix et votre chaîne YouTube"
+msgstr "Your voice and your YouTube channel"
+
+msgid "Depuis votre assistant IA, même sur téléphone"
+msgstr "From your AI assistant, even on your phone"
+
+msgid "Commencer gratuitement"
+msgstr "Start for free"
+
+msgid "1. Vous demandez"
+msgstr "1. You ask"
+
+msgid "« Fais une vidéo de 2 minutes sur les listes Python avec ma voix », à votre assistant IA, sur ordinateur ou sur téléphone."
+msgstr "“Make a 2-minute video about Python lists with my voice”, to your AI assistant, on your computer or your phone."
+
+msgid "2. Nous fabriquons"
+msgstr "2. We make it"
+
+msgid "Le script, la voix et la vidéo sont fabriqués sur nos serveurs. Vous n'installez rien."
+msgstr "The script, the voice and the video are made on our servers. You install nothing."
+
+msgid "3. C'est en ligne"
+msgstr "3. It's online"
+
+msgid "La vidéo arrive sur votre chaîne YouTube en quelques minutes, et vous recevez le lien."
+msgstr "The video lands on your YouTube channel within minutes, and you get the link."
+
+msgid "Places limitées pendant la vérification de l'application par Google."
+msgstr "Limited spots while Google verifies the application."
+
+msgid "Abonnez-vous avec la même adresse courriel que votre compte YouTube Uploader : l'offre Pro y est activée automatiquement, en quelques secondes. Pas encore de compte ? Il est créé pour vous."
+msgstr "Subscribe with the same email address as your YouTube Uploader account: the Pro plan is activated there automatically, within seconds. No account yet? One is created for you."
+
+msgid "Passer à Pro"
+msgstr "Upgrade to Pro"
+

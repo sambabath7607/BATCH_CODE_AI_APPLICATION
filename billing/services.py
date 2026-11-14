@@ -225,7 +225,16 @@ def apply_stripe_subscription(sub):
                url=_safe_url("dashboard:subscriptions"), email=True)
         audit("billing.subscription.inactive", actor=user, target=local, status=local.status)
     sync_academy_access(user)
+    _notify_youtube_bridge(user, plan)
     return local
+
+
+def _notify_youtube_bridge(user, plan):
+    """Abonnement YouTube Uploader : prévient le service (offre Pro ou Gratuit) par le pont signé."""
+    from .ponts import is_youtube_plan, notify_bridge
+
+    if is_youtube_plan(plan):
+        notify_bridge(user)
 
 
 def sync_subscription_session(user, session_id):
@@ -255,6 +264,7 @@ def cancel_subscription(subscription, at_period_end=True):
         from .access import sync_academy_access
 
         sync_academy_access(subscription.user)
+        _notify_youtube_bridge(subscription.user, subscription.plan)
     audit("billing.subscription.cancel", actor=subscription.user, target=subscription, at_period_end=at_period_end)
     return subscription
 

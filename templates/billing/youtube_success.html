@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Accès Pro YouTube Uploader" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="narrow stack" style="margin:40px auto">
+  {% if subscription.is_active and bridge.delivered %}
+    <h1>{% trans "Votre accès Pro est actif" %}</h1>
+    <p>{% blocktrans with email=bridge.email %}L'offre Pro de YouTube Uploader est activée pour le compte de l'adresse {{ email }}.{% endblocktrans %}</p>
+  {% elif subscription.is_active %}
+    <h1>{% trans "Votre accès Pro est en cours d'activation" %}</h1>
+    <p class="muted">{% trans "Le service YouTube Uploader est prévenu automatiquement ; cela prend en général moins d'une minute. Vous n'avez rien à faire." %}</p>
+  {% else %}
+    <h1>{% trans "Paiement en cours de confirmation" %}</h1>
+    <p class="muted">{% trans "Stripe confirme votre paiement ; cela prend en général quelques secondes. Votre accès Pro sera activé ensuite, automatiquement." %}</p>
+  {% endif %}
+  {% if bridge.account_created %}
+    <div class="card stack">
+      <h2 style="margin:0">{% trans "Votre compte YouTube Uploader est créé" %}</h2>
+      <p class="muted" style="margin:0">{% blocktrans with email=bridge.email %}Nous avons créé votre compte avec l'adresse {{ email }}. Ouvrez le courriel « Choisis ton mot de passe » pour vous connecter ; lien expiré ? Utilisez « Mot de passe oublié ».{% endblocktrans %}</p>
+      <div class="cluster"><a class="btn" href="{{ YOUTUBE_UPLOADER_URL }}/mot-de-passe-oublie/" rel="noopener">{% trans "Choisir mon mot de passe" %}</a></div>
+    </div>
+  {% else %}
+    <p class="muted">{% blocktrans with email=user.email %}Connectez-vous à YouTube Uploader avec la même adresse courriel ({{ email }}) : c'est elle qui relie vos deux comptes.{% endblocktrans %}</p>
+  {% endif %}
+  {% url 'dashboard:subscriptions' as subs_url %}
+  <div class="cluster"><a class="btn" href="{{ YOUTUBE_UPLOADER_URL }}" rel="noopener">{% trans "Ouvrir YouTube Uploader" %}</a>{% if subs_url %}<a class="btn secondary" href="{{ subs_url }}">{% trans "Mes abonnements" %}</a>{% endif %}</div>
+</div>
+{% endblock %}

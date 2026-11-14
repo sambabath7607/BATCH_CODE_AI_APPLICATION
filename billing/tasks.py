@@ -26,13 +26,44 @@ def expire_ended_subscriptions():
 
     ended = Subscription.objects.active().filter(cancel_at_period_end=True, current_period_end__lt=timezone.now())
     count = 0
-    for sub in ended.select_related("user"):
+    for sub in ended.select_related("user", "plan__product"):
         sub.status = Subscription.Status.CANCELED
         sub.canceled_at = timezone.now()
         sub.save(update_fields=["status", "canceled_at", "updated_at"])
         sync_academy_access(sub.user)
+        if sub.plan.product_id:
+            from .ponts import is_youtube_plan, notify_bridge
+
+            if is_youtube_plan(sub.plan):
+                notify_bridge(sub.user)
         count += 1
     return count
+
+
+@shared_task
+def retry_youtube_bridge(user_id, attempt):
+    """Nouvel essai du pont YouTube Uploader (l'état est recalculé : jamais un vieil état)."""
+    from accounts.models import User
+
+    from .ponts import BridgeError, schedule_retry, send
+
+    user = User.objects.filter(pk=user_id).first()
+    if user is None:
+        return None
+    try:
+        send(user)
+    except BridgeError:
+        schedule_retry(user_id, attempt)
+        return False
+    return True
+
+
+@shared_task
+def sync_youtube_bridges():
+    """Rattrapage quotidien (O4) : renvoie l'état de tous les abonnements YouTube Uploader au service."""
+    from .ponts import sync_all
+
+    return sync_all()
 
 
 @shared_task

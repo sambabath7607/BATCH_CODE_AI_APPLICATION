@@ -1,0 +1,16 @@
+{% load i18n %}<section class="section" style="margin-top:56px" aria-labelledby="youtube-steps">
+  <h2 id="youtube-steps">{% trans "Comment ça marche" %}</h2>
+  <div class="grid">
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="check" %}</span><h3 style="margin-top:12px">{% trans "1. Vous demandez" %}</h3><p class="muted" style="margin:0">{% trans "« Fais une vidéo de 2 minutes sur les listes Python avec ma voix », à votre assistant IA, sur ordinateur ou sur téléphone." %}</p></div>
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="check" %}</span><h3 style="margin-top:12px">{% trans "2. Nous fabriquons" %}</h3><p class="muted" style="margin:0">{% trans "Le script, la voix et la vidéo sont fabriqués sur nos serveurs. Vous n'installez rien." %}</p></div>
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="check" %}</span><h3 style="margin-top:12px">{% trans "3. C'est en ligne" %}</h3><p class="muted" style="margin:0">{% trans "La vidéo arrive sur votre chaîne YouTube en quelques minutes, et vous recevez le lien." %}</p></div>
+  </div>
+  <div class="card stack" style="margin-top:24px">
+    <p style="margin:0"><span class="pill warning">{% trans "Bêta" %}</span> {% trans "Places limitées pendant la vérification de l'application par Google." %}</p>
+    <p class="muted" style="margin:0">{% trans "Abonnez-vous avec la même adresse courriel que votre compte YouTube Uploader : l'offre Pro y est activée automatiquement, en quelques secondes. Pas encore de compte ? Il est créé pour vous." %}</p>
+    <div class="cluster">
+      <a class="btn large" href="{{ YOUTUBE_UPLOADER_URL }}/inscription/" rel="noopener">{% trans "Commencer gratuitement" %}</a>
+      {% if plans %}<a class="btn secondary large" href="#plans">{% trans "Passer à Pro" %}</a>{% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{% load i18n %}<div class="card price-card" data-division="software">
+  <h3 style="margin:0">{% trans "Gratuit" %}</h3>
+  <span class="muted small">YouTube Uploader</span>
+  <p class="amount">0 $ <small>/ {% trans "mois" %}</small></p>
+  <p class="muted" style="margin:0">{% trans "Pour essayer : quelques vidéos par mois, sans carte bancaire." %}</p>
+  <ul class="checks">
+    <li>{% trans "Vidéos fabriquées sur nos serveurs, sans rien installer" %}</li>
+    <li>{% trans "Votre voix et votre chaîne YouTube" %}</li>
+    <li>{% trans "Depuis votre assistant IA, même sur téléphone" %}</li>
+  </ul>
+  <a class="btn secondary block" href="{{ YOUTUBE_UPLOADER_URL }}/inscription/" rel="noopener">{% trans "Commencer gratuitement" %}</a>
+</div>

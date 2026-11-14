@@ -240,3 +240,29 @@ class Invoice(models.Model):
 
     def __str__(self):
         return self.number
+
+
+class YoutubeBridge(models.Model):
+    """Dernier état de l'offre YouTube Uploader envoyé au service (api.batchcodeia.com) par le pont signé."""
+
+    class Offer(models.TextChoices):
+        FREE = "gratuit", _("Gratuit")
+        PRO = "pro", _("Pro")
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="youtube_bridge")
+    offer = models.CharField(_("Offre"), max_length=10, choices=Offer.choices, default=Offer.FREE)
+    email = models.EmailField(_("Courriel envoyé"), blank=True)
+    period_end = models.DateTimeField(_("Fin de la période"), null=True, blank=True)
+    delivered = models.BooleanField(_("Reçu par le service"), default=False)
+    account_created = models.BooleanField(_("Compte créé sur le service"), default=False)
+    attempts = models.PositiveSmallIntegerField(_("Tentatives"), default=0)
+    last_error = models.CharField(_("Dernière erreur"), max_length=255, blank=True)
+    sent_at = models.DateTimeField(_("Dernier envoi"), null=True, blank=True)
+    delivered_at = models.DateTimeField(_("Reçu le"), null=True, blank=True)
+
+    class Meta:
+        verbose_name = _("pont YouTube Uploader")
+        verbose_name_plural = _("ponts YouTube Uploader")
+
+    def __str__(self):
+        return f"{self.user} · {self.get_offer_display()}"

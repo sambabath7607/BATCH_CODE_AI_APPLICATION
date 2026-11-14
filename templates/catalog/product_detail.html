@@ -38,6 +38,8 @@
 <section class="section prose" style="margin-top:32px">{{ product.description|linebreaks }}</section>
 {% endif %}
 
+{% if product.slug == YOUTUBE_UPLOADER_SLUG %}{% include "catalog/_youtube_uploader.html" %}{% endif %}
+
 {% if product.features.all %}
 <section class="section" style="margin-top:56px" aria-labelledby="features">
   <h2 id="features">{% trans "Fonctionnalités" %}</h2>
@@ -59,7 +61,7 @@
 {% if plans %}
 <section class="section" style="margin-top:56px" id="plans" aria-labelledby="plans-title">
   <h2 id="plans-title">{% trans "Plans et tarifs" %}</h2>
-  <div class="pricing">{% for plan in plans %}{% include "billing/_plan_card.html" %}{% endfor %}</div>
+  <div class="pricing">{% if product.slug == YOUTUBE_UPLOADER_SLUG %}{% include "billing/_youtube_free_card.html" %}{% endif %}{% for plan in plans %}{% include "billing/_plan_card.html" %}{% endfor %}</div>
 </section>
 {% elif product.price_from is not None or product.pricing_note %}
 <section class="section" style="margin-top:56px">

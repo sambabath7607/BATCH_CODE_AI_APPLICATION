@@ -24,6 +24,8 @@ app.conf.beat_schedule = {
     "workflows-relances": {"task": "automation.tasks.retry_failed_executions", "schedule": 300.0},
     "abonnements-expires": {"task": "billing.tasks.expire_ended_subscriptions", "schedule": crontab(minute=15)},
     "abonnements-synchro-stripe": {"task": "billing.tasks.sync_subscriptions_from_stripe", "schedule": crontab(hour=4, minute=0)},
+    # Pont YouTube Uploader : rattrapage quotidien, après la synchronisation Stripe
+    "pont-youtube-uploader": {"task": "billing.tasks.sync_youtube_bridges", "schedule": crontab(hour=4, minute=30)},
     "rappels-etudiants": {"task": "core.tasks.run_management_command", "schedule": crontab(hour=9, minute=0),
                           "args": ("send_reminders",)},
     "versements-professeurs": {"task": "core.tasks.run_management_command", "schedule": crontab(hour=6, minute=30),

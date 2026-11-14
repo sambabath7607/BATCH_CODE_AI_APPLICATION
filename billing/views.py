@@ -11,8 +11,8 @@ from django.views.decorators.http import require_POST
 from accounts.security import needs_verification
 from courses.models import Course
 
-from . import access, services
-from .models import Invoice, Order, Subscription, SubscriptionPlan
+from . import access, ponts, services
+from .models import Invoice, Order, Subscription, SubscriptionPlan, YoutubeBridge
 
 logger = logging.getLogger(__name__)
 
@@ -49,11 +49,16 @@ def subscribe(request, slug):
 @login_required
 def subscription_success(request):
     session_id = request.GET.get("session_id", "")
+    local = None
     if session_id:
         try:
-            services.sync_subscription_session(request.user, session_id)
+            local = services.sync_subscription_session(request.user, session_id)
         except (PermissionError, services.PaymentNotConfigured, stripe.StripeError):
             logger.warning("Synchronisation de l'abonnement reportée au webhook", exc_info=True)
+    if local is not None and ponts.is_youtube_plan(local.plan):
+        # YouTube Uploader : page « Votre accès Pro est actif » avec le lien vers le service (V4)
+        return render(request, "billing/youtube_success.html", {
+            "subscription": local, "bridge": YoutubeBridge.objects.filter(user=request.user).first()})
     messages.success(request, _("Merci ! Votre abonnement est en cours d'activation."))
     return _subscriptions_page()
 

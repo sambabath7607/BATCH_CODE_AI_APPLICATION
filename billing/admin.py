@@ -1,8 +1,9 @@
 from django.contrib import admin, messages
 from django.urls import reverse
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 
-from .models import Invoice, Order, OrderItem, Payment, Subscription, SubscriptionPlan
+from .models import Invoice, Order, OrderItem, Payment, Subscription, SubscriptionPlan, YoutubeBridge
 
 
 @admin.register(SubscriptionPlan)
@@ -93,3 +94,31 @@ class InvoiceAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+
+@admin.register(YoutubeBridge)
+class YoutubeBridgeAdmin(admin.ModelAdmin):
+    """État envoyé au service YouTube Uploader par le pont signé. Action « Renvoyer » si un envoi a échoué."""
+    list_display = ("user", "offer", "email", "delivered", "account_created", "attempts", "sent_at", "last_error")
+    list_filter = ("offer", "delivered")
+    search_fields = ("user__email", "email")
+    readonly_fields = ("user", "offer", "email", "period_end", "delivered", "account_created", "attempts", "last_error",
+                       "sent_at", "delivered_at")
+    actions = ("resend",)
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(description=_("Renvoyer l'état au service YouTube Uploader"))
+    def resend(self, request, queryset):
+        from .ponts import BridgeError, send
+
+        ok = 0
+        for bridge in queryset.select_related("user"):
+            try:
+                send(bridge.user)
+                ok += 1
+            except BridgeError:
+                continue
+        self.message_user(request, _("%(ok)s état(s) reçu(s) par le service sur %(total)s.") % {"ok": ok, "total": queryset.count()},
+                          messages.SUCCESS if ok else messages.WARNING)
