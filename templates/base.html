@@ -22,9 +22,9 @@
   {% language_links %}
   <link rel="manifest" href="{% url 'pages:manifest' %}">
   <link rel="preload" href="{% static 'fonts/inter-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
-  <link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20">
+  <link rel="stylesheet" href="{% static 'css/design-system.css' %}?v=20">
   {% block head %}{% endblock %}
   <script>
     // Thème appliqué avant l'affichage (pas de flash) : choix mémorisé, sinon sombre par défaut.

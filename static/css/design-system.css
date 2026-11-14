@@ -353,3 +353,8 @@ a.pill { min-height: var(--tap); padding: 0 14px; font-size: var(--text-sm); }
 label:has(> input[type=checkbox]), label:has(> input[type=radio]) { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); cursor: pointer; }
 /* Menu mobile : le flou du header (backdrop-filter) enfermerait le panneau fixe dans les 64 px du header. */
 @media (max-width: 1180px) { .site-header.is-open { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--background); } .nav-panel { background: var(--background); } }
+/* Menu du compte : jamais plus haut que l'écran ; il défile à l'intérieur, « Déconnexion » reste visible en bas. */
+@media (min-width: 1181px) {
+  .account .menu { max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .account .menu > form:last-child { position: sticky; bottom: -6px; margin: 6px -6px -6px; padding: 6px; background: var(--card); border-top: 1px solid var(--border); }
+}
