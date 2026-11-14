@@ -4,7 +4,7 @@
   border-radius: var(--radius); background: #0a1030; color: #d7def7; color-scheme: dark;
   font: .92rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
 .lecon-code code { font: inherit; background: none; padding: 0; color: inherit; }
-.lecon-syntaxe { border-left: 3px solid #38d6c9; }
+.lecon-syntaxe { border-left: 3px solid var(--accent); }
 .lecon-code .c { color: #959077 } /* Comment */
 .lecon-code .err { color: #ED007E; } /* Error */
 .lecon-code .esc { color: #F8F8F2 } /* Escape */
@@ -89,17 +89,18 @@
 .lesson-body[data-theme=light] { background: var(--surface); color: var(--ink); }
 /* Cadre sombre alors que le site est en mode clair : on lui rend les couleurs d'origine du mode sombre. */
 .lesson-body[data-theme=dark] {
-  color-scheme: dark; color: #eef2ff;
-  --bg: #050918; --surface: #0c1536; --surface-2: #101c46; --ink: #eef2ff; --muted: #9aa7d0;
-  --line: rgba(125, 155, 255, .16); --line-strong: rgba(125, 155, 255, .34); --accent: #2d7bff; --link: #7db0ff;
-  --accent-soft: rgba(45, 123, 255, .14); --green: #35d07f; --cyan: #38d6c9; --violet: #8a6bff;
-  --good: #35d07f; --bad: #ff7b72; --star: #f5b942;
+  color-scheme: dark; color: #ECEEF2;
+  /* Mêmes valeurs que le thème sombre de tokens.css (anciens noms inclus, car ils sont résolus sur :root). */
+  --background: #0A0C10; --foreground: #ECEEF2; --card: #12151B; --secondary: #191D25; --muted: #959DAD;
+  --border: #262B35; --border-strong: #353B47; --accent: #7C9DFF; --accent-soft: rgba(47, 91, 234, .14);
+  --bg: #0A0C10; --surface: #12151B; --surface-2: #191D25; --ink: #ECEEF2; --line: #262B35; --line-strong: #353B47;
+  --link: #7C9DFF; --green: #3CCB7F; --cyan: #7C9DFF; --violet: #7C9DFF; --good: #3CCB7F; --bad: #F07167; --star: #E9B949;
 }
-[data-theme=light] .lesson-body[data-theme=dark] { background: linear-gradient(180deg, rgba(22, 36, 88, .6), rgba(11, 19, 52, .7)), #050918; }
-[data-theme=light] .lesson-body[data-theme=dark] :is(input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], input[type=search], select, textarea) { background: rgba(5, 9, 24, .6); }
-[data-theme=light] .lesson-body[data-theme=dark] :is(input, textarea)::placeholder { color: #6672a0; }
-[data-theme=light] .lesson-body[data-theme=dark] .choice { background: rgba(5, 9, 24, .35); }
-[data-theme=light] .lesson-body[data-theme=dark] .btn.secondary { background: rgba(255, 255, 255, .04); }
+[data-theme=light] .lesson-body[data-theme=dark] { background: var(--card); }
+[data-theme=light] .lesson-body[data-theme=dark] :is(input[type=text], input[type=email], input[type=password], input[type=number], input[type=url], input[type=search], select, textarea) { background: var(--background); }
+[data-theme=light] .lesson-body[data-theme=dark] :is(input, textarea)::placeholder { color: var(--muted); }
+[data-theme=light] .lesson-body[data-theme=dark] .choice { background: var(--secondary); }
+[data-theme=light] .lesson-body[data-theme=dark] .btn.secondary { background: var(--secondary); }
 [data-theme=light] .lesson-body[data-theme=dark] th { background: none; }
 
 /* Programme du cours dans la page d'une leçon.

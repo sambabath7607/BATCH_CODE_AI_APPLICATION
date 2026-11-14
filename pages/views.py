@@ -15,23 +15,32 @@ from .models import Subscriber
 
 from accounts import security
 from courses.models import Course, Lesson
+from courses.utils import lesson_count
 
 
 def _published_courses():
     return (
         Course.objects.filter(is_published=True)
         .select_related("instructor", "category")
-        .annotate(avg_rating=Avg("reviews__rating"), n_students=Count("enrollments", distinct=True))
+        .annotate(avg_rating=Avg("reviews__rating"), n_students=Count("enrollments", distinct=True)).annotate(n_lessons=lesson_count())
     )
 
 
 def home(request):
-    courses = _published_courses().order_by("-created_at")[:3]
+    courses = _published_courses().order_by("position", "-id")[:3]  # les 3 premières positions
     return render(request, "pages/home.html", {"courses": courses})
 
 
 def about(request):
     return render(request, "pages/about.html")
+
+
+def careers(request):
+    return render(request, "pages/careers.html")
+
+
+def security_page(request):
+    return render(request, "pages/security.html")
 
 
 def projects(request):
@@ -176,7 +185,9 @@ def newsletter_unsubscribe(request, token):
 
 def robots_txt(request):
     base = settings.SITE_URL.rstrip("/")
-    private = ["compte", "professeur", "statistiques", "apprendre", "commandes", "acheter", "messages", "seances", "equipes", "notifications"]
+    private = ["compte", "professeur", "statistiques", "apprendre", "commandes", "acheter", "messages", "seances", "equipes", "notifications",
+               "dashboard", "client", "billing", "design-system", "academy/dashboard", "academy/progress", "academy/certificates",
+               "automation/hooks", "automation/executions", "automation/workflows/nouveau"]
     lines = ["User-agent: *", "Disallow: /admin/", "Disallow: /api/"]
     for code, _name in settings.LANGUAGES:
         prefix = "" if code == settings.LANGUAGE_CODE else f"/{code}"
@@ -215,3 +226,4 @@ def service_worker(request):
 
 def offline(request):
     return render(request, "pages/offline.html")
+

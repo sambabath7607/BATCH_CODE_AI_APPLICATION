@@ -1,0 +1,33 @@
+{% extends "core/division_base.html" %}
+{% load i18n %}
+{% block hero_title %}{% trans "Automatisez le travail répétitif." %}{% endblock %}
+{% block hero_lead %}{% trans "Des workflows qui relient vos outils, prennent des décisions simples et appellent l'IA quand il faut comprendre ou rédiger." %}{% endblock %}
+{% block hero_actions %}
+  <a class="btn large" href="{% url 'automation:workflows' %}">{% trans "Créer un workflow" %}</a>
+  <a class="btn secondary large" href="{% url 'solutions:quote' %}?division=automation">{% trans "Automatiser mon entreprise" %}</a>
+{% endblock %}
+{% block hero_visual %}
+  <ol class="workflow" aria-label="{% trans "Principe d'un workflow" %}">
+    <li>{% include "components/icon.html" with name="zap" %}<span><b>{% trans "Déclencheur" %}</b> · {% trans "un événement arrive" %}</span></li>
+    <li>{% include "components/icon.html" with name="play" %}<span><b>{% trans "Action" %}</b> · {% trans "une tâche s'exécute" %}</span></li>
+    <li>{% include "components/icon.html" with name="branch" %}<span><b>{% trans "Condition" %}</b> · {% trans "on vérifie une règle" %}</span></li>
+    <li>{% include "components/icon.html" with name="agent" %}<span><b>{% trans "Agent IA" %}</b> · {% trans "l'IA comprend ou rédige" %}</span></li>
+    <li>{% include "components/icon.html" with name="flag" %}<span><b>{% trans "Résultat" %}</b> · {% trans "le travail est fait" %}</span></li>
+  </ol>
+{% endblock %}
+{% block division_content %}
+<section class="section reveal" aria-labelledby="examples-title">
+  <div class="section-head"><div><span class="eyebrow">{% trans "Exemples" %}</span><h2 id="examples-title">{% trans "Des workflows qui font gagner des heures" %}</h2></div>
+    <a class="arrow-link" href="{% url 'automation:workflows' %}">{% trans "Créer le mien" %} {% include "components/icon.html" with name="arrow-right" %}</a></div>
+  <div class="grid-3">{% for example in examples %}{% include "components/workflow_card.html" %}{% endfor %}</div>
+</section>
+<section class="section reveal" aria-labelledby="int-title">
+  <div class="section-head"><div><span class="eyebrow">{% trans "Intégrations" %}</span><h2 id="int-title">{% trans "Connectez vos outils" %}</h2></div>
+    <a class="arrow-link" href="{% url 'automation:integrations' %}">{% trans "Toutes les intégrations" %} {% include "components/icon.html" with name="arrow-right" %}</a></div>
+  <div class="grid-4">{% for i in catalog %}<div class="card"><h3 style="font-size:1rem">{{ i.name }}</h3><p class="muted small" style="margin:0">{{ i.actions }}</p></div>{% endfor %}</div>
+</section>
+{% if packages %}
+<section class="section reveal"><div class="section-head"><div><span class="eyebrow">Solutions</span><h2>{% trans "Nous automatisons pour vous" %}</h2></div></div>
+  <div class="pricing">{% for package in packages %}{% include "solutions/_package_card.html" %}{% endfor %}</div></section>
+{% endif %}
+{% endblock %}

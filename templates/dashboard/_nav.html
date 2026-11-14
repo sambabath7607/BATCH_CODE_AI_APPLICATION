@@ -1,0 +1,1 @@
+{% load i18n platform_ui %}{% account_menu as items %}{% trans "Mon espace" as title %}{% include "components/sidebar.html" with items=items title=title current=request.resolver_match.view_name %}

@@ -21,6 +21,7 @@
     </select></div>
   <div><label for="tri">{% trans "Trier par" %}</label>
     <select id="tri" name="tri">
+      <option value="ordre" {% if selected_sort == "ordre" %}selected{% endif %}>{% trans "Recommandés" %}</option>
       <option value="recent" {% if selected_sort == "recent" %}selected{% endif %}>{% trans "Plus récents" %}</option>
       <option value="popular" {% if selected_sort == "popular" %}selected{% endif %}>{% trans "Plus suivis" %}</option>
       <option value="rating" {% if selected_sort == "rating" %}selected{% endif %}>{% trans "Mieux notés" %}</option>
@@ -37,13 +38,7 @@
       {% include "courses/_card.html" %}
     {% endfor %}
   </div>
-  {% if page.has_other_pages %}
-    <nav class="pager" aria-label="{% trans "Pagination" %}">
-      {% if page.has_previous %}<a class="btn secondary small" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page.previous_page_number }}">{% trans "Précédent" %}</a>{% endif %}
-      <span class="muted">{% blocktrans with number=page.number num_pages=page.paginator.num_pages trimmed %}Page {{ number }} / {{ num_pages }}{% endblocktrans %}</span>
-      {% if page.has_next %}<a class="btn secondary small" href="?{% for k, v in request.GET.items %}{% if k != 'page' %}{{ k }}={{ v|urlencode }}&amp;{% endif %}{% endfor %}page={{ page.next_page_number }}">{% trans "Suivant" %}</a>{% endif %}
-    </nav>
-  {% endif %}
+  {% include "components/pagination.html" %}
 {% else %}
   <div class="notice">{% trans "Aucun cours ne correspond à votre recherche." %}</div>
 {% endif %}

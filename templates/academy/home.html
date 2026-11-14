@@ -1,0 +1,42 @@
+{% extends "core/division_base.html" %}
+{% load i18n %}
+{% block hero_title %}{% trans "Apprenez à construire avec le code et l'IA." %}{% endblock %}
+{% block hero_lead %}{% trans "Des formations pratiques en programmation, IA, DevOps et automatisation, avec des projets réels et des certificats vérifiables." %}{% endblock %}
+{% block hero_actions %}
+  <a class="btn large" href="{% url 'courses:list' %}">{% trans "Voir les formations" %}</a>
+  <a class="btn secondary large" href="{% url 'learning:paths' %}">{% trans "Parcours professionnels" %}</a>
+{% endblock %}
+{% block hero_visual %}
+  <div class="stats" style="margin:0">
+    <div class="stat"><b>{{ counts.free }}</b><span>{% trans "formations gratuites" %}</span></div>
+    <div class="stat"><b>{{ counts.paid }}</b><span>{% trans "formations payantes" %}</span></div>
+    <div class="stat"><b>{{ tracks|length }}</b><span>{% trans "pistes d'apprentissage" %}</span></div>
+  </div>
+{% endblock %}
+{% block division_content %}
+<section class="section reveal" aria-labelledby="learn-title">
+  <div class="section-head"><div><span class="eyebrow">Batch Academy</span><h2 id="learn-title">{% trans "Tout pour progresser" %}</h2></div></div>
+  <div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))">
+    <a class="card card-link" href="{% url 'courses:list' %}"><span class="icon-box">{% include "components/icon.html" with name="book" %}</span><h3>{% trans "Formations" %}</h3><p class="muted small" style="margin:0">{% trans "Des cours complets, du premier programme à la mise en ligne." %}</p></a>
+    <a class="card card-link" href="{% url 'learning:paths' %}"><span class="icon-box">{% include "components/icon.html" with name="progress" %}</span><h3>{% trans "Parcours" %}</h3><p class="muted small" style="margin:0">{% trans "Des suites de cours vers un métier." %}</p></a>
+    <a class="card card-link" href="{% url 'pages:projects' %}"><span class="icon-box">{% include "components/icon.html" with name="folder" %}</span><h3>{% trans "Projets" %}</h3><p class="muted small" style="margin:0">{% trans "Des devoirs corrigés et des projets concrets." %}</p></a>
+    <a class="card card-link" href="{% url 'academy:certificates' %}"><span class="icon-box">{% include "components/icon.html" with name="award" %}</span><h3>{% trans "Certificats" %}</h3><p class="muted small" style="margin:0">{% trans "Vérifiables en ligne par un employeur." %}</p></a>
+    <a class="card card-link" href="{% url 'academy:progress' %}"><span class="icon-box">{% include "components/icon.html" with name="dashboard" %}</span><h3>{% trans "Progression" %}</h3><p class="muted small" style="margin:0">{% trans "Votre avancement, cours par cours." %}</p></a>
+  </div>
+</section>
+{% for track in tracks %}{% if track.courses %}
+<section class="section reveal" aria-labelledby="track-{{ track.slug }}">
+  <div class="section-head">
+    <div><span class="eyebrow">{% trans "Piste" %}</span><h2 id="track-{{ track.slug }}">{{ track.info.name }}</h2><p>{{ track.info.description }}</p></div>
+    <a class="arrow-link" href="{% url 'academy:courses' %}?piste={{ track.slug }}">{% trans "Toutes les formations" %} {% include "components/icon.html" with name="arrow-right" %}</a>
+  </div>
+  <div class="grid-3">{% for course in track.courses|slice:":3" %}{% include "components/course_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}{% endfor %}
+<section class="section reveal">
+  <div class="grid-2">
+    <a class="card card-link" href="{% url 'cohortes:liste' %}"><span class="icon-box">{% include "components/icon.html" with name="user" %}</span><h3>{% trans "Sessions avec un formateur" %}</h3><p class="muted" style="margin:0">{% trans "Des formations en petit groupe, avec un formateur, à places limitées. Réservez votre place en payant en ligne." %}</p></a>
+    <a class="card card-link" href="{% url 'academy:instructors' %}"><span class="icon-box">{% include "components/icon.html" with name="academy" %}</span><h3>{% trans "Nos professeurs" %}</h3><p class="muted" style="margin:0">{% trans "Des développeurs qui enseignent ce qu'ils pratiquent." %}</p></a>
+  </div>
+</section>
+{% endblock %}

@@ -30,9 +30,20 @@ def env_int(name, default):
     return value if value >= 1 else default
 
 
-SECRET_KEY = env("DJANGO_SECRET_KEY", "dev-only-change-me")
-DEBUG = env("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = [h for h in env("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if h]
+# Environnement : development (défaut), staging ou production. Les différences viennent des variables ci-dessous.
+DJANGO_ENV = env("DJANGO_ENV", "development").strip().lower()
+if DJANGO_ENV not in ("development", "staging", "production"):
+    DJANGO_ENV = "development"
+IS_PRODUCTION_LIKE = DJANGO_ENV in ("staging", "production")
+
+# Noms courts acceptés aussi (SECRET_KEY, DEBUG, ALLOWED_HOSTS), comme dans le cahier des charges.
+SECRET_KEY = env("DJANGO_SECRET_KEY") or env("SECRET_KEY") or "dev-only-change-me"
+DEBUG = (env("DJANGO_DEBUG") or env("DEBUG") or ("0" if IS_PRODUCTION_LIKE else "1")) in ("1", "true", "True")
+ALLOWED_HOSTS = [h for h in (env("DJANGO_ALLOWED_HOSTS") or env("ALLOWED_HOSTS") or "localhost,127.0.0.1,testserver").split(",") if h]
+if IS_PRODUCTION_LIKE and SECRET_KEY == "dev-only-change-me" and env("DJANGO_TESTING") != "1":
+    from django.core.exceptions import ImproperlyConfigured
+
+    raise ImproperlyConfigured("DJANGO_SECRET_KEY doit être définie en staging et en production.")
 CSRF_TRUSTED_ORIGINS = [o for o in env("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
 INSTALLED_APPS = [
@@ -52,14 +63,29 @@ INSTALLED_APPS = [
     "notifications",
     "chat",
     "live",
+    "cohortes",  # sessions de formation à places limitées
     "api",
     "pages",
+    # Plateforme BATCH CODE IA (voir docs/architecture.md)
+    "core",
+    "catalog",
+    "agents",
+    "automation",
+    "billing",
+    "solutions",
+    "support",
+    "content",
+    "dashboard",
+    "academy",
     "django.contrib.sitemaps",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",  # sert les fichiers statiques en production
+    "django.middleware.gzip.GZipMiddleware",  # compression des pages (performance)
+    "core.middleware.RequestIdMiddleware",  # identifiant de requête dans les journaux + en-têtes de sécurité
+    "core.metrics.MetricsMiddleware",  # compteurs de requêtes et d'erreurs (/metrics/)
     "django.contrib.sessions.middleware.SessionMiddleware",
     "config.middleware.SiteLocaleMiddleware",  # langue : témoin, sinon préférence du navigateur, sinon français
     "django.middleware.common.CommonMiddleware",
@@ -67,6 +93,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "config.middleware.LastSeenMiddleware",  # « en ligne » sur la page administrateur
     "django.contrib.messages.middleware.MessageMiddleware",
+    "core.middleware.StaffTwoFactorMiddleware",  # 2FA obligatoire pour l'administration (REQUIRE_STAFF_2FA)
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
@@ -85,6 +112,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "notifications.context_processors.unread",
                 "pages.context_processors.site",
+                "core.context_processors.platform",
             ],
         },
     },
@@ -169,6 +197,12 @@ PASSWORD_RESET_LIMIT_PER_EMAIL = env_int("PASSWORD_RESET_LIMIT_PER_EMAIL", 3)  #
 CONTACT_LIMIT_PER_HOUR = env_int("CONTACT_LIMIT_PER_HOUR", 5)                  # messages de contact par adresse IP
 NEWSLETTER_LIMIT_PER_HOUR = env_int("NEWSLETTER_LIMIT_PER_HOUR", 10)           # inscriptions à l'infolettre par adresse IP
 VERIFY_EMAIL_LIMIT_PER_HOUR = env_int("VERIFY_EMAIL_LIMIT_PER_HOUR", 3)        # renvois du courriel de confirmation par compte
+QUOTE_LIMIT_PER_HOUR = env_int("QUOTE_LIMIT_PER_HOUR", 5)                      # demandes de devis par adresse IP
+TICKET_LIMIT_PER_HOUR = env_int("TICKET_LIMIT_PER_HOUR", 10)                   # tickets de support par compte
+AI_MESSAGES_PER_MINUTE = env_int("AI_MESSAGES_PER_MINUTE", 6)                  # messages à un agent IA par compte
+WORKFLOW_HOOK_LIMIT_PER_MINUTE = env_int("WORKFLOW_HOOK_LIMIT_PER_MINUTE", 60)  # déclenchements webhook par workflow
+# Infolettres : courriels envoyés aux abonnés par 24 heures (l'offre gratuite de Brevo en permet 300, tout compris).
+NEWSLETTER_DAILY_LIMIT = env_int("NEWSLETTER_DAILY_LIMIT", 250)
 
 # --- Paiement (Stripe, mode test) ---
 SITE_URL = env("SITE_URL", "http://localhost:8000")
@@ -192,6 +226,8 @@ TAX_RATES = [
 ]
 TAX_NUMBERS = env("TAX_NUMBERS", "")  # ex. "TPS 123456789 RT0001 · TVQ 1234567890 TQ0001"
 YOUTUBE_URL = env("YOUTUBE_URL", "https://www.youtube.com/@batchcodeia")
+LINKEDIN_URL = env("LINKEDIN_URL")  # pages sociales du pied de page (vide = lien masqué)
+GITHUB_URL = env("GITHUB_URL")
 
 # --- Entreprise (pages légales, factures, contact) ---
 COMPANY_NAME = env("COMPANY_NAME", "Batch Code IA")
@@ -249,6 +285,67 @@ PYODIDE_BASE_URL = env("PYODIDE_BASE_URL", "https://cdn.jsdelivr.net/pyodide/v0.
 ANTHROPIC_API_KEY = env("ANTHROPIC_API_KEY")
 ANTHROPIC_MODEL = env("ANTHROPIC_MODEL", "claude-sonnet-5-5")
 
+# --- Batch AI : fournisseurs de modèles (agents/providers). Les clés restent dans l'environnement ;
+# la base ne garde que le NOM de la variable (ex. ANTHROPIC_API_KEY, OPENAI_API_KEY, AI_PROVIDER_API_KEY).
+AI_DEFAULT_PROVIDER = env("AI_DEFAULT_PROVIDER", "anthropic")
+AI_PROVIDER_API_KEY = env("AI_PROVIDER_API_KEY")  # clé d'un fournisseur « compatible OpenAI » au choix
+OPENAI_API_KEY = env("OPENAI_API_KEY")
+AI_REQUEST_TIMEOUT = env_int("AI_REQUEST_TIMEOUT", 60)
+AI_FREE_MESSAGES_PER_DAY = env_int("AI_FREE_MESSAGES_PER_DAY", 10)  # sans abonnement, par agent et par utilisateur
+
+# --- Batch Automation ---
+AUTOMATION_HTTP_TIMEOUT = env_int("AUTOMATION_HTTP_TIMEOUT", 15)
+AUTOMATION_FREE_RUNS_PER_MONTH = env_int("AUTOMATION_FREE_RUNS_PER_MONTH", 100)
+# 1 = autorise les appels vers des adresses locales (uniquement pour le développement).
+AUTOMATION_ALLOW_PRIVATE_HOSTS = env("AUTOMATION_ALLOW_PRIVATE_HOSTS", "0") == "1"
+
+# --- Objectif d'affaires : revenus mensuels visés (tableau des revenus de l'administration) ---
+REVENUE_MONTHLY_TARGET = Decimal(env("REVENUE_MONTHLY_TARGET", "10000"))
+# Courriel qui reçoit les demandes de devis et les nouveaux tickets de support.
+SALES_EMAIL = env("SALES_EMAIL", env("CONTACT_EMAIL", "contact@batchcodeia.local"))
+
+# --- Redis, cache et tâches de fond (Celery) ---
+# Sans REDIS_URL : cache en mémoire et tâches exécutées immédiatement (aucun service à installer en local).
+REDIS_URL = env("REDIS_URL")
+if REDIS_URL:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL,
+                          "TIMEOUT": 300, "KEY_PREFIX": "bci"}}
+else:
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache", "LOCATION": "bci"}}
+CELERY_BROKER_URL = REDIS_URL or "memory://"
+CELERY_RESULT_BACKEND = None
+CELERY_TASK_ALWAYS_EAGER = not REDIS_URL or env("DJANGO_TESTING") == "1"
+CELERY_TASK_EAGER_PROPAGATES = env("DJANGO_TESTING") == "1"
+CELERY_TASK_ACKS_LATE = True
+CELERY_TASK_TIME_LIMIT = 600
+CELERY_TIMEZONE = "America/Toronto"
+CELERY_TASK_DEFAULT_QUEUE = "default"
+
+# --- Observabilité ---
+# Suivi des erreurs : chaque erreur 500 est envoyée par courriel à ces adresses. Format : "Nom:courriel,Nom2:courriel2".
+ADMINS = [tuple(part.split(":", 1)) for part in env("ADMINS", "").split(",") if ":" in part]
+# Jeton qui donne accès à /metrics/ (outil de surveillance). Vide : réservé aux comptes de l'équipe connectés.
+METRICS_TOKEN = env("METRICS_TOKEN")
+
+# --- Journalisation : console (lue par systemd/journalctl ou Docker), niveau réglable ---
+LOG_LEVEL = env("LOG_LEVEL", "INFO")
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "filters": {"request_id": {"()": "core.middleware.RequestIdFilter"}},
+    "formatters": {"standard": {"format": "%(asctime)s %(levelname)s [%(name)s] [%(request_id)s] %(message)s"}},
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "standard", "filters": ["request_id"]},
+        "mail_admins": {"class": "django.utils.log.AdminEmailHandler", "level": "ERROR", "include_html": False},
+    },
+    "root": {"handlers": ["console"], "level": LOG_LEVEL},
+    "loggers": {
+        # Erreurs 500 : journal + courriel aux administrateurs (ADMINS), sans données sensibles de la requête.
+        "django.request": {"handlers": ["console", "mail_admins"], "level": "WARNING", "propagate": False},
+        "audit": {"handlers": ["console"], "level": "INFO", "propagate": False},
+    },
+}
+
 if env("DJANGO_TESTING") == "1":
     # hachage rapide et dossier de fichiers temporaire : uniquement pour la suite de tests
     import tempfile
@@ -257,6 +354,17 @@ if env("DJANGO_TESTING") == "1":
     MEDIA_ROOT = tempfile.mkdtemp(prefix="batchcodeia-tests-")
     PUSH_SYNC = True
     TRANSCRIBE_SYNC = True
+
+# --- Sécurité des comptes d'administration et des cookies ---
+# 1 = un membre de l'équipe doit avoir activé la double authentification pour ouvrir /admin/ (défaut : activé hors DEBUG).
+REQUIRE_STAFF_2FA = env("REQUIRE_STAFF_2FA", "0" if DEBUG else "1") == "1"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+X_FRAME_OPTIONS = "DENY"
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+DATA_UPLOAD_MAX_MEMORY_SIZE = env_int("DATA_UPLOAD_MAX_MB", 10) * 1024 * 1024
+FILE_UPLOAD_PERMISSIONS = 0o640
 
 # --- Production (DJANGO_DEBUG=0) : HTTPS, cookies sécurisés, en-têtes de sécurité ---
 if not DEBUG:
@@ -267,6 +375,12 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = int(env("DJANGO_HSTS_SECONDS", "3600"))  # augmentez (ex. 31536000) une fois le HTTPS validé
+    # Sous-domaines et liste de préchargement des navigateurs : décision du propriétaire (tous les sous-domaines,
+    # dont api.batchcodeia.com, doivent être en HTTPS). Désactivé par défaut ; avertissements correspondants masqués.
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env("DJANGO_HSTS_SUBDOMAINS", "0") == "1"
+    SECURE_HSTS_PRELOAD = env("DJANGO_HSTS_PRELOAD", "0") == "1"
+    SILENCED_SYSTEM_CHECKS = [c for c, on in (("security.W005", SECURE_HSTS_INCLUDE_SUBDOMAINS),
+                                              ("security.W021", SECURE_HSTS_PRELOAD)) if not on]
     SECURE_CONTENT_TYPE_NOSNIFF = True
 
 REST_FRAMEWORK = {
@@ -279,4 +393,18 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
     "PAGE_SIZE": 20,
+    # Limitation du débit (protection de l'API) : réglable dans .env.
+    "DEFAULT_THROTTLE_CLASSES": [
+        "rest_framework.throttling.AnonRateThrottle",
+        "rest_framework.throttling.UserRateThrottle",
+    ],
+    "DEFAULT_THROTTLE_RATES": {
+        "anon": env("API_THROTTLE_ANON", "120/min"),
+        "user": env("API_THROTTLE_USER", "600/min"),
+        "auth": env("API_THROTTLE_AUTH", "20/min"),  # connexion et inscription par l'API
+    },
 }
+
+if env("DJANGO_TESTING") == "1":
+    # Les tests enchaînent des centaines de requêtes : limites très hautes (un test dédié vérifie la limitation).
+    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"] = {"anon": "100000/min", "user": "100000/min", "auth": "100000/min"}

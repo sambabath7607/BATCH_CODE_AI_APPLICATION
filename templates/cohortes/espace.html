@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ session.titre }} · {% trans "Espace des participants" %}{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'cohortes:mes_sessions' %}">{% trans "Mes sessions" %}</a></p>
+<h1>{{ session.titre }}</h1>
+<p class="muted">{% trans "Début" %} : {{ session.date_debut|date:"j F Y" }}{% if session.date_fin %} · {% trans "Fin" %} : {{ session.date_fin|date:"j F Y" }}{% endif %}</p>
+
+<h2>{% trans "Messages du formateur" %}</h2>
+{% for m in messages_session %}
+  <div class="card" style="margin-bottom:12px">
+    <strong>{{ m.sujet }}</strong> <span class="small muted">· {{ m.envoye_le|date:"j F Y" }}</span>
+    {{ m.texte|linebreaks }}
+  </div>
+{% empty %}
+  <div class="notice">{% trans "Aucun message pour le moment." %}</div>
+{% endfor %}
+
+<h2 style="margin-top:32px">{% trans "Documents" %}</h2>
+{% if documents %}
+  <ul>{% for d in documents %}<li><a href="{% url 'cohortes:document' d.pk %}">{{ d.titre }}</a> <span class="small muted">· {{ d.created_at|date:"j F Y" }}</span></li>{% endfor %}</ul>
+{% else %}
+  <div class="notice">{% trans "Aucun document pour le moment." %}</div>
+{% endif %}
+
+{% if participants is not None %}
+<h2 style="margin-top:32px">{% trans "Participants" %} ({{ participants|length }} / {{ session.places }})</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Nom" %}</th><th>{% trans "Courriel" %}</th><th>{% trans "Payé le" %}</th></tr></thead>
+  <tbody>{% for r in participants %}<tr><td>{{ r.user.get_full_name|default:r.user.username }}</td><td>{{ r.user.email }}</td><td>{{ r.payee_le|date:"j M Y H:i" }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endif %}
+{% endblock %}

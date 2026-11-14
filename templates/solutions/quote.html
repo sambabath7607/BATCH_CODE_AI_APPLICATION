@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Demander un devis" %}{% endblock %}
+{% block meta_description %}{% trans "Décrivez votre projet : site, application, agent IA ou automatisation. Réponse sous 2 jours ouvrables." %}{% endblock %}
+{% block content %}
+<div class="split">
+  <div class="stack">
+    <span class="eyebrow">Solutions</span>
+    <h1>{% trans "Demander un devis" %}</h1>
+    <p class="muted">{% trans "Décrivez votre besoin : nous répondons sous 2 jours ouvrables avec une proposition claire, un prix et un délai." %}</p>
+    {% if package %}<div class="alert">{% blocktrans with name=package.name %}Forfait choisi : <strong>{{ name }}</strong>{% endblocktrans %}</div>{% endif %}
+    <form method="post" class="card form-grid" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for field in form %}
+        {% if field.name == "website" %}
+          <p class="sr-only" aria-hidden="true">{{ field.label_tag }}{{ field }}</p>
+        {% else %}
+          <p class="{% if field.name == 'message' %}full{% endif %}">{{ field.label_tag }}{{ field }}{{ field.errors }}</p>
+        {% endif %}
+      {% endfor %}
+      <p class="full"><button class="btn large" type="submit">{% trans "Envoyer ma demande" %}</button></p>
+      <p class="full muted small" style="margin:0">{% trans "Vos informations servent uniquement à répondre à votre demande." %} <a href="{% url 'pages:privacy' %}">{% trans "Confidentialité" %}</a></p>
+    </form>
+  </div>
+  <aside class="card stack">
+    <h2 style="margin:0">{% trans "Ce que nous construisons" %}</h2>
+    <ul class="checks">{% for d in DIVISIONS %}<li><strong>{{ d.name }}</strong> — {{ d.tagline }}</li>{% endfor %}</ul>
+  </aside>
+</div>
+{% endblock %}

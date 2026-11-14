@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"C:/Users/samba/OneDrive/Desktop/batch-code-ia/.venv/Scripts/python.exe\" \"C:/Users/samba/OneDrive/Desktop/batch-code-ia/tools/suivi.py\" --hook"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{{ ticket.number }}{% endblock %}
+{% block dash_content %}
+<div class="row between"><h1 style="margin:0">{{ ticket.number }} · {{ ticket.subject }}</h1><span class="pill info">{{ ticket.get_status_display }}</span></div>
+<p class="muted">{{ ticket.get_category_display }}{% if ticket.product %} · {{ ticket.product.name }}{% endif %} · {% trans "ouvert le" %} {{ ticket.created_at|date:"j F Y" }}{% if user != ticket.user %} · {{ ticket.user }} &lt;{{ ticket.user.email }}&gt;{% endif %}</p>
+<div class="chat-box" style="max-height:none">
+  {% for m in ticket_messages %}<div class="chat-msg {% if m.is_staff_reply %}assistant{% else %}user{% endif %}"><span class="small muted">{% if m.is_staff_reply %}{% trans "Équipe Batch Code IA" %}{% else %}{{ m.author|default:"—" }}{% endif %} · {{ m.created_at|date:"j M H:i" }}</span>
+{{ m.body }}</div>{% endfor %}
+</div>
+{% if ticket.status != "closed" %}
+  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Répondre" %}</button></form>
+  <form method="post" action="{% url 'support:close' ticket.pk %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% trans "Fermer le ticket" %}</button></form>
+{% else %}<p class="muted">{% trans "Ce ticket est fermé. Ouvrez un nouveau ticket si besoin." %}</p>{% endif %}
+{% endblock %}

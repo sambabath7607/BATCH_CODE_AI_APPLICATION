@@ -77,6 +77,10 @@ LIMITS = {
     "contact": (settings.CONTACT_LIMIT_PER_HOUR, 60),
     "newsletter": (settings.NEWSLETTER_LIMIT_PER_HOUR, 60),
     "verify-email": (settings.VERIFY_EMAIL_LIMIT_PER_HOUR, 60),
+    "quote": (getattr(settings, "QUOTE_LIMIT_PER_HOUR", 5), 60),        # demandes de devis par adresse IP
+    "ticket": (getattr(settings, "TICKET_LIMIT_PER_HOUR", 10), 60),     # tickets de support par compte
+    "ai-message": (getattr(settings, "AI_MESSAGES_PER_MINUTE", 6), 1),  # messages à un agent IA par minute
+    "workflow-hook": (getattr(settings, "WORKFLOW_HOOK_LIMIT_PER_MINUTE", 60), 1),  # appels webhook par workflow
 }
 
 

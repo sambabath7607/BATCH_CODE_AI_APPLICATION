@@ -10,7 +10,8 @@ from courses.models import Category, Course, Lesson, Module
 from learning.models import Choice, Question, Quiz
 
 SUITE = DEBUT + SUITE_1 + SUITE_2
-TITLE = "Python : les bases (extrait du cours complet)"
+TITLE = "Python : les bases · Cours complet de Python"
+ANCIENS_TITRES = ["Python : les bases (extrait du cours complet)"]  # un cours déjà créé sous ce nom est renommé
 DESCRIPTION = ("Le cours complet de Python, chapitre par chapitre : introduction, données et variables, print et input, "
                "conditions, boucles, fonctions et arguments, listes et matrices, tuples, ensembles et dictionnaires. "
                "Chaque notion suit le même plan : définition, syntaxe, exemples. "
@@ -43,10 +44,12 @@ def _add_suite(course, suite=SUITE):
                 previous = Lesson.objects.create(module=module, title=titre, kind=Lesson.Kind.TEXT, order=order,
                                                  prerequisite=previous, content=contenu)
             else:
-                _, titre, consigne, depart, attendu = lecon
+                # facultatif après « attendu » : le langage (python par défaut) et le contexte (page HTML d'un exercice CSS)
+                _, titre, consigne, depart, attendu, *reste = lecon
+                langage, contexte = (list(reste) + ["python", ""][len(reste):])[:2]
                 previous = Lesson.objects.create(module=module, title=titre, kind=Lesson.Kind.CODE, order=order,
-                                                 prerequisite=previous, code_language="python", content=consigne,
-                                                 starter_code=depart, expected_output=attendu)
+                                                 prerequisite=previous, code_language=langage, content=consigne,
+                                                 starter_code=depart, expected_output=attendu, code_context=contexte)
         if chapitre.get("quiz"):  # facultatif : un support sans quiz (ex. cours Django) n'en reçoit pas d'inventé
             order += 1
             titre_quiz = chapitre.get("titre_quiz") or f"Quiz : {chapitre['titre'][0].lower()}{chapitre['titre'][1:]}"
@@ -80,6 +83,12 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         course = Course.objects.filter(title=TITLE).first()
+        if course is None:
+            course = Course.objects.filter(title__in=ANCIENS_TITRES).first()
+            if course is not None:  # même cours, nouveau titre (l'adresse de la page ne change pas)
+                course.title = TITLE
+                course.save(update_fields=["title"])
+                self.stdout.write(f"Cours renommé en « {TITLE} ».")
         if course is None:
             if options["owner"]:
                 owner = User.objects.get(username=options["owner"])

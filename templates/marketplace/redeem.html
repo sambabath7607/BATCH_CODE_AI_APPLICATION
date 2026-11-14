@@ -11,7 +11,7 @@
   {% if message %}<blockquote>{{ message }}</blockquote>{% endif %}
   {% if kind == "seat" %}<p class="small muted">{% trans "En activant cette place, votre progression dans cette formation (avancement, dernière activité) est visible par le responsable de l'équipe. Vos réponses, devoirs et messages restent privés." %}</p>{% endif %}
   {% if state == "open" %}
-    <form method="post">{% csrf_token %}<button class="btn warm large" type="submit">{% trans "Activer la formation" %}</button></form>
+    <form method="post">{% csrf_token %}<button class="btn large" type="submit">{% trans "Activer la formation" %}</button></form>
   {% elif state == "used" %}
     <div class="notice">{% trans "Cette invitation a déjà été utilisée." %}</div>
   {% else %}

@@ -1,7 +1,57 @@
-# Batch Code IA
+# BATCH CODE IA
 
-Plateforme de formations en programmation et en IA : marketplace, apprentissage (LMS), éditeur de code intégré et assistant IA.
-Django + Django REST Framework. Paiement par **Stripe (mode test)**, assistance par l'**API Claude**.
+**AI • SOFTWARE • AUTOMATION • EDUCATION** — plateforme technologique regroupant quatre divisions :
+
+| Division | Adresse | Ce qu'on y trouve |
+|---|---|---|
+| **Batch AI** | `/ai/` | Agents, copilotes et assistants IA (Claude, OpenAI ou compatible), conversations, quotas et coûts |
+| **Batch Software** | `/software/` | Catalogue de logiciels : SaaS, applications web, API, outils pour développeurs |
+| **Batch Automation** | `/automation/` | Workflows (déclencheurs, conditions, actions, nouvelles tentatives) et intégrations |
+| **Batch Academy** | `/academy/` | Formations, parcours, sessions, certificats (la plateforme de formation existante) |
+
+Plus : forfaits de services et devis (`/solutions/`), tarifs (`/pricing/`), espaces utilisateur et client
+(`/dashboard/`, `/client/`), support par tickets, blog (`/blog/`), documentation (`/docs/`), API REST v1 (`/api/v1/`),
+administration complète avec tableau **Revenus et analytics** (objectif : 10 000 $ par mois).
+
+Django 5.2 + Django REST Framework · PostgreSQL (SQLite en local) · Celery + Redis (facultatifs) · Stripe · Docker · GitHub Actions.
+
+**Documentation technique :** [architecture](docs/architecture.md) · [base de données](docs/database.md) ·
+[décisions](docs/decisions.md) · [authentification](docs/authentication.md) · [API](docs/api.md) · [IA](docs/ai.md) ·
+[automatisation](docs/automation.md) · [Academy](docs/academy.md) · [paiements](docs/payments.md) ·
+[déploiement](docs/deployment.md) · [sécurité](docs/security.md) · [observabilité](docs/observability.md) ·
+[tests](docs/rapport_tests.md) · [cahier des charges](docs/CAHIER_DES_CHARGES.md) · [suivi du chantier](SUIVI.md)
+
+## Installation et lancement local
+
+**Option 1 — Python (le plus simple, aucun service à installer)**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate            # Windows   (Linux/macOS : source .venv/bin/activate)
+pip install -r requirements.txt
+copy .env.example .env             # Linux/macOS : cp .env.example .env — puis renseignez vos clés de test
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py seed_plateforme --demo   # contenu de départ ; --demo = agents IA sans clé d'API
+python manage.py runserver
+```
+
+Ouvrez http://localhost:8000 (administration : http://localhost:8000/admin/). Sans `REDIS_URL`, les tâches de fond
+(courriels, factures, IA, workflows) s'exécutent tout de suite : rien d'autre à lancer.
+
+**Option 2 — Docker (PostgreSQL, Redis, worker et beat inclus)**
+
+```bash
+docker compose up --build
+docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py seed_plateforme --demo
+```
+
+**Tests :** `DJANGO_TESTING=1 python manage.py test` (PowerShell : `$env:DJANGO_TESTING=1; python manage.py test`).
+
+---
+
+## Plateforme de formation (Batch Academy) — détails
 
 ## Sommaire
 1. [Démarrage](#démarrage)
@@ -180,21 +230,27 @@ npm run build          # sources : hero3d.src.js, codelab.src.js
 ## Arborescence
 
 ```
-config/        réglages Django, URL racine
-accounts/      utilisateurs, rôles, inscription, tableau de bord étudiant, seed_demo
+config/        réglages (environnements), URL racine, Celery (tâches planifiées)
+core/          marque et divisions, design system, journal d'audit, santé, métriques, SEO, tâches communes, validateurs
+accounts/      utilisateurs, profil, rôles extensibles, authentification, 2FA
+catalog/       Batch Software : produits, catégories, fonctionnalités, versions, images
+academy/       Batch Academy : pages de la division, pistes, espace étudiant, certificats
 courses/       cours, modules, leçons, avis ; espace professeur
-learning/      inscriptions, progression, quiz, certificats
-marketplace/   commandes, Stripe, factures
-ai_engine/     fonctions IA (API Claude)
-analytics/     journal d'activité, tableau de bord administrateur
-notifications/ notifications, courriels, rappels
-api/           API REST et jetons de l'application mobile
-mobile/        application Expo / React Native
-pages/         accueil, atelier, projets, ressources, à propos, légal, FAQ, contact, infolettre, SEO
-templates/     gabarits HTML (un dossier par application)
-static/        css, polices, images, js générés, vendor/sqljs
-frontend/      sources JavaScript (scène 3D, éditeur) et script du logo
-tests/         tests automatiques
+learning/      inscriptions, progression, quiz, devoirs, parcours, certificats
+marketplace/   achat des formations, Stripe, mensualités, abonnement « Notions de base », cadeaux, licences
+billing/       commerce de la plateforme : commandes, registre des paiements, factures, plans, abonnements, revenus
+solutions/     forfaits de services, demandes de devis, pages Solutions et Tarifs
+agents/        Batch AI : fournisseurs (providers/), modèles, agents, outils, conversations, consommation
+automation/    Batch Automation : workflows, moteur, intégrations (integrations/), exécutions, webhooks
+dashboard/     espaces /dashboard/ et /client/
+support/       tickets de support
+content/       blog et documentation (Markdown sûr)
+ai_engine/     assistant des leçons (API Claude)
+analytics/ notifications/ chat/ live/ cohortes/ pages/   modules existants
+api/           ancienne API (application mobile) et api/v1/ (API REST versionnée)
+docs/          documentation technique
+docker/ Dockerfile docker-compose.yml .github/workflows/   conteneurs et CI/CD
+templates/ static/ frontend/ mobile/ tests/ tools/
 ```
 
 ## Ce qui n'est pas inclus (volontairement ou faute de pouvoir le tester ici)
@@ -208,5 +264,5 @@ tests/         tests automatiques
 - **Hors ligne (mobile)** : lecture des leçons téléchargées ; marquage « terminé », réponses aux quiz et devoirs sont mis en attente puis envoyés au retour du réseau (la note du quiz arrive alors). Jamais testé sur un appareil réel.
 - **Stripe réel** : Connect, mensualités, abonnement, cadeaux et licences sont testés avec des simulations seulement ; faites un parcours complet en mode test (avec `stripe listen`) avant le lancement. Les taxes sur les virements aux professeurs, les contrats avec les professeurs et la fiscalité sont à voir avec votre comptable.
 - **Application mobile** : testée dans le navigateur contre l'API ; **jamais sur un appareil réel**. La publication sur l'App Store et Google Play demande vos comptes développeur (Apple : 99 $/an, Google : 25 $ une fois) et une revue des magasins.
-- **Stockage cloud (S3)** des fichiers, **suivi des erreurs** (Sentry) : à ajouter selon votre hébergeur.
+- **Stockage cloud (S3)** des fichiers et un service externe de suivi des erreurs : à ajouter selon votre hébergeur (les erreurs sont déjà envoyées par courriel aux administrateurs, voir `docs/observability.md`).
 - **Paiement réel** : Stripe n'a été testé qu'avec des simulations ; faites un achat en mode test avec vos clés avant le lancement.

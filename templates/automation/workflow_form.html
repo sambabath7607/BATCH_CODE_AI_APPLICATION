@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="automation"{% endblock %}
+{% block title %}{% if workflow.pk %}{{ workflow.name }}{% else %}{% trans "Nouveau workflow" %}{% endif %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'automation:workflows' %}">Workflows</a></li><li aria-current="page">{% if workflow.pk %}{{ workflow.name }}{% else %}{% trans "Nouveau" %}{% endif %}</li></ol></nav>
+<h1>{% if workflow.pk %}{% trans "Modifier le workflow" %}{% else %}{% trans "Nouveau workflow" %}{% endif %}</h1>
+<form method="post" class="stack">{% csrf_token %}
+  <div class="card form-grid">{{ form.non_field_errors }}
+    {% for field in form %}<p class="{% if field.name == 'description' %}full{% endif %}">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}</p>{% endfor %}
+  </div>
+  <h2>{% trans "Étapes" %}</h2>
+  <p class="muted small">{% trans "Les étapes s'exécutent dans l'ordre. Dans les paramètres JSON, utilisez {{ payload.champ }} pour les données du déclencheur." %}</p>
+  {{ formset.management_form }}{{ formset.non_form_errors }}
+  {% for f in formset %}
+    <fieldset class="card form-grid">{{ f.id }}{{ f.non_field_errors }}
+      <legend class="small muted">{% trans "Étape" %} {{ forloop.counter }}</legend>
+      {% for field in f.visible_fields %}<p class="{% if field.name == 'config' %}full{% endif %}">{{ field.label_tag }}{{ field }}{{ field.errors }}</p>{% endfor %}
+    </fieldset>
+  {% endfor %}
+  <div class="cluster"><button class="btn" type="submit">{% trans "Enregistrer" %}</button>
+    <a class="btn secondary" href="{% if workflow.pk %}{{ workflow.get_absolute_url }}{% else %}{% url 'automation:workflows' %}{% endif %}">{% trans "Annuler" %}</a></div>
+</form>
+{% endblock %}

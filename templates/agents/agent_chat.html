@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="ai"{% endblock %}
+{% block title %}{{ conversation }} · {{ agent.name }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'agents:home' %}">Batch AI</a></li><li><a href="{{ agent.get_absolute_url }}">{{ agent.name }}</a></li><li aria-current="page">{{ conversation }}</li></ol></nav>
+<div class="dash">
+  <nav class="dash-nav" aria-label="{% trans "Conversations" %}">
+    <h4>{% trans "Conversations" %}</h4>
+    {% for c in conversations %}<a href="{{ c.get_absolute_url }}" {% if c.pk == conversation.pk %}aria-current="page"{% endif %}>{{ c|truncatechars:34 }}</a>{% endfor %}
+    <form method="post" action="{% url 'agents:start' agent.slug %}">{% csrf_token %}<button class="btn secondary small block" type="submit" style="margin-top:8px">+ {% trans "Nouvelle conversation" %}</button></form>
+  </nav>
+  <div class="stack">
+    <div class="row between"><h1 style="margin:0;font-size:1.4rem">{{ agent.name }}</h1>
+      <form method="post" action="{% url 'agents:delete' agent.slug conversation.pk %}" onsubmit="return confirm('{% trans "Supprimer cette conversation ?" %}')">{% csrf_token %}<button class="btn ghost small" type="submit">{% trans "Supprimer" %}</button></form></div>
+    <div class="chat-box" id="chat-box" aria-live="polite">
+      {% for m in chat_messages %}
+        <div class="chat-msg {{ m.role }}" data-id="{{ m.pk }}" data-status="{{ m.status }}">{% if m.status == "pending" %}<em>{% trans "L'agent réfléchit…" %}</em>{% else %}{{ m.content }}{% endif %}</div>
+      {% empty %}
+        <p class="muted" id="chat-empty">{% trans "Posez votre première question." %}</p>
+      {% endfor %}
+    </div>
+    <form method="post" action="{% url 'agents:send' agent.slug conversation.pk %}" id="chat-form" class="stack">{% csrf_token %}
+      <label for="chat-input" class="sr-only">{% trans "Votre message" %}</label>
+      <textarea id="chat-input" name="message" rows="3" maxlength="4000" required placeholder="{% trans "Écrivez votre message…" %}"></textarea>
+      <div class="row between"><span class="muted small">{% if remaining is not None %}{% blocktrans count n=remaining %}{{ n }} message restant{% plural %}{{ n }} messages restants{% endblocktrans %}{% endif %}</span>
+        <button class="btn" type="submit" id="chat-send">{% trans "Envoyer" %}</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var box = document.getElementById("chat-box"), form = document.getElementById("chat-form");
+  var input = document.getElementById("chat-input"), sendBtn = document.getElementById("chat-send");
+  var statusUrl = "{% url 'agents:status' agent.slug conversation.pk %}";
+  var thinking = "{% trans "L'agent réfléchit…" %}";
+  function bottom() { box.scrollTop = box.scrollHeight; }
+  function bubble(role, text, id) {
+    var empty = document.getElementById("chat-empty"); if (empty) empty.remove();
+    var div = document.createElement("div"); div.className = "chat-msg " + role; div.textContent = text;
+    if (id) div.dataset.id = id; box.appendChild(div); bottom(); return div;
+  }
+  function poll(id, div, tries) {
+    fetch(statusUrl + "?message=" + id, {headers: {"Accept": "application/json"}}).then(function (r) { return r.json(); }).then(function (m) {
+      if (m.status === "pending" && tries < 90) { setTimeout(function () { poll(id, div, tries + 1); }, 1500); return; }
+      div.className = "chat-msg " + m.role; div.textContent = m.content || thinking; bottom(); sendBtn.disabled = false;
+    }).catch(function () { setTimeout(function () { poll(id, div, tries + 1); }, 3000); });
+  }
+  document.querySelectorAll('.chat-msg[data-status="pending"]').forEach(function (d) { poll(d.dataset.id, d, 0); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var text = input.value.trim(); if (!text) return;
+    sendBtn.disabled = true; bubble("user", text);
+    var data = new FormData(form); input.value = "";
+    fetch(form.action, {method: "POST", body: data, headers: {"Accept": "application/json"}}).then(function (r) { return r.json(); }).then(function (m) {
+      if (m.error) { bubble("error", m.error); sendBtn.disabled = false; return; }
+      var div = bubble(m.role, m.status === "pending" ? thinking : m.content, m.id);
+      if (m.status === "pending") poll(m.id, div, 0); else sendBtn.disabled = false;
+    }).catch(function () { form.submit(); });
+  });
+  bottom();
+})();
+</script>
+{% endblock %}

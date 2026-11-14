@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="automation"{% endblock %}
+{% block title %}{{ workflow.name }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'automation:workflows' %}">Workflows</a></li><li aria-current="page">{{ workflow.name }}</li></ol></nav>
+<div class="section-head"><div><h1 style="margin:0">{{ workflow.name }}</h1>
+  <p class="muted" style="margin:4px 0 0">{{ workflow.get_trigger_type_display }}{% if workflow.event_name %} · {{ workflow.get_event_name_display }}{% endif %}{% if workflow.schedule_minutes %} · {% blocktrans with n=workflow.schedule_minutes %}toutes les {{ n }} minutes{% endblocktrans %}{% endif %}</p></div>
+  <div class="cluster">
+    {% if workflow.status == "active" %}<span class="pill success">{{ workflow.get_status_display }}</span>{% else %}<span class="pill muted">{{ workflow.get_status_display }}</span>{% endif %}
+    <form method="post" action="{% url 'automation:workflow_toggle' workflow.pk %}">{% csrf_token %}<button class="btn secondary small" type="submit">{% if workflow.status == "active" %}{% trans "Mettre en pause" %}{% else %}{% trans "Activer" %}{% endif %}</button></form>
+    <a class="btn secondary small" href="{% url 'automation:workflow_edit' workflow.pk %}">{% trans "Modifier" %}</a>
+  </div></div>
+{% if workflow.description %}<p>{{ workflow.description }}</p>{% endif %}
+
+{% if workflow.trigger_type == "webhook" %}
+<div class="card stack" style="margin-bottom:24px"><h2 style="margin:0">{% trans "Adresse du webhook" %}</h2>
+  <code style="overflow-wrap:anywhere">{{ workflow.webhook_url }}</code>
+  <p class="muted small" style="margin:0">{% trans "Envoyez une requête POST avec un corps JSON. Signature facultative (obligatoire si cochée) : en-tête X-Batch-Signature = « sha256= » + HMAC-SHA256 du corps avec votre secret." %}</p>
+  <details><summary class="small">{% trans "Afficher le secret de signature" %}</summary><code style="overflow-wrap:anywhere">{{ workflow.webhook_secret }}</code></details>
+</div>
+{% endif %}
+
+<div class="grid-2">
+  <section class="card stack"><h2 style="margin:0">{% trans "Étapes" %}</h2>
+    {% for s in steps %}<div><strong>{{ forloop.counter }}. {{ s }}</strong> <span class="pill muted">{{ s.get_kind_display }}</span><br>
+      <span class="muted small">{% if s.kind == "condition" %}{{ s.condition_field }} {{ s.get_condition_operator_display }} {{ s.condition_value }} → {{ s.get_on_false_display }}{% else %}{{ s.action }}{% if s.integration %} · {{ s.integration }}{% endif %}{% endif %}</span></div>
+    {% empty %}<p class="muted">{% trans "Aucune étape." %}</p>{% endfor %}
+  </section>
+  <section class="card stack"><h2 style="margin:0">{% trans "Lancer un test" %}</h2>
+    <form method="post" action="{% url 'automation:workflow_run' workflow.pk %}" class="stack">{% csrf_token %}
+      <label for="payload">{% trans "Données (JSON)" %}</label><textarea id="payload" name="payload" rows="4" spellcheck="false">{"total": 120}</textarea>
+      <button class="btn" type="submit">{% trans "Lancer maintenant" %}</button></form>
+    {% if remaining is not None %}<p class="muted small" style="margin:0">{% blocktrans count n=remaining %}{{ n }} exécution restante ce mois-ci{% plural %}{{ n }} exécutions restantes ce mois-ci{% endblocktrans %}</p>{% endif %}
+  </section>
+</div>
+
+<h2 style="margin-top:32px">{% trans "Historique des exécutions" %}</h2>
+{% if executions %}
+<div class="table-wrap"><table class="responsive">
+  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Déclenchée par" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Tentatives" %}</th></tr></thead>
+  <tbody>{% for e in executions %}<tr>
+    <td data-label="{% trans "Date" %}"><a href="{% url 'automation:execution' e.pk %}">{{ e.created_at|date:"Y-m-d H:i" }}</a></td>
+    <td data-label="{% trans "Déclenchée par" %}">{{ e.trigger }}</td>
+    <td data-label="{% trans "Statut" %}">{% if e.status == "succeeded" %}<span class="pill success">{% elif e.status == "failed" %}<span class="pill danger">{% elif e.status == "retrying" %}<span class="pill warning">{% else %}<span class="pill muted">{% endif %}{{ e.get_status_display }}</span></td>
+    <td data-label="{% trans "Tentatives" %}">{{ e.attempts }}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">{% trans "Aucune exécution pour le moment." %}</p>{% endif %}
+
+<form method="post" action="{% url 'automation:workflow_delete' workflow.pk %}" style="margin-top:32px" onsubmit="return confirm('{% trans "Supprimer ce workflow et son historique ?" %}')">{% csrf_token %}<button class="btn danger small" type="submit">{% trans "Supprimer le workflow" %}</button></form>
+{% endblock %}

@@ -85,6 +85,18 @@ class CatalogTests(Base):
         self.assertContains(self.client.get(reverse("courses:list")), "Python pour débutants")
         self.assertContains(self.client.get(self.course.get_absolute_url()), "Acheter cette formation")
 
+    def test_catalog_shows_three_courses_per_page_and_keeps_filters(self):
+        for n in range(4):  # avec le cours de Base : 5 formations publiées → 2 pages
+            course, *_ = make_course(self.teacher)
+            course.title = f"Formation {n}"
+            course.save()
+        page1 = self.client.get(reverse("courses:list") + "?tri=recent")
+        self.assertEqual(len(page1.context["page"].object_list), 3)
+        self.assertEqual(page1.context["page"].paginator.num_pages, 2)
+        self.assertContains(page1, "tri=recent&amp;page=2")  # le lien « Suivant » garde le tri choisi
+        page2 = self.client.get(reverse("courses:list") + "?tri=recent&page=2")
+        self.assertEqual(len(page2.context["page"].object_list), 2)
+
 
 class PurchaseTests(Base):
     def _buy(self):

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="automation"{% endblock %}
+{% block title %}{% trans "Intégrations" %} · Batch Automation{% endblock %}
+{% block meta_description %}{% trans "Connectez vos services : courriel, webhooks, Slack, Discord, Google, Microsoft, CRM et toute API." %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'automation:home' %}">Batch Automation</a></li><li aria-current="page">{% trans "Intégrations" %}</li></ol></nav>
+<div class="section-head"><div><span class="eyebrow">Batch Automation</span><h1 style="margin:6px 0 0">{% trans "Intégrations" %}</h1></div>
+  {% if user.is_authenticated %}<a class="btn" href="{% url 'automation:integration_new' %}">+ {% trans "Nouvelle intégration" %}</a>{% endif %}</div>
+<div class="grid-4">{% for i in catalog %}<div class="card division-card"><h3 style="margin:0">{{ i.name }}</h3><p class="muted small" style="margin:0">{{ i.actions }}</p></div>{% endfor %}</div>
+{% if user.is_authenticated %}
+<h2 style="margin-top:40px">{% trans "Mes intégrations" %}</h2>
+{% if integrations %}
+<div class="table-wrap"><table class="responsive"><thead><tr><th>{% trans "Nom" %}</th><th>{% trans "Type" %}</th><th>{% trans "Secret" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+  <tbody>{% for i in integrations %}<tr>
+    <td data-label="{% trans "Nom" %}"><a href="{% url 'automation:integration_edit' i.pk %}">{{ i.name }}</a></td><td data-label="{% trans "Type" %}">{{ i.get_kind_display }}</td>
+    <td data-label="{% trans "Secret" %}">{% if i.has_secret %}<span class="pill success">{% trans "enregistré" %}</span>{% else %}—{% endif %}</td>
+    <td data-label="{% trans "Statut" %}">{% if i.is_active %}<span class="pill success">{% trans "Active" %}</span>{% else %}<span class="pill muted">{% trans "Inactive" %}</span>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="muted">{% trans "Aucune intégration pour le moment." %}</p>{% endif %}
+{% endif %}
+{% endblock %}

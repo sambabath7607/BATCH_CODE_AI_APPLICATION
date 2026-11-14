@@ -8,7 +8,7 @@
 {% if session.cancelled %}
   <div class="notice">{% trans "Cette séance a été annulée." %}</div>
 {% elif open %}
-  <iframe src="{{ url }}" title="{% trans 'Salle' %} {{ session.title }}" allow="camera; microphone; display-capture; fullscreen; autoplay" style="width:100%;height:70vh;border:1px solid var(--border,#26304f);border-radius:10px"></iframe>
+  <iframe src="{{ url }}" title="{% trans 'Salle' %} {{ session.title }}" allow="camera; microphone; display-capture; fullscreen; autoplay" style="width:100%;height:70vh;border:1px solid var(--border);border-radius:10px"></iframe>
   <p class="small muted">{% trans "Si la salle ne s'affiche pas," %} <a href="{{ url }}" target="_blank" rel="noopener noreferrer">{% trans "ouvrez-la dans un nouvel onglet" %}</a>{% trans ". Ne partagez pas ce lien : il donne accès à la salle." %}</p>
 {% else %}
   <div class="notice">{% trans "La salle ouvre 15 minutes avant le début." %}</div>

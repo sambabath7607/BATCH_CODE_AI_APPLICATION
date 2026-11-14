@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% comment %}
+Gabarit commun des pages de division (Batch AI, Software, Automation, Academy) : même structure, contenu propre à chacune.
+Contexte : `division` (core.divisions.DivisionInfo). Blocs : hero_title, hero_lead, hero_actions, hero_visual, division_content, division_cta.
+{% endcomment %}
+{% block body_attrs %} data-division="{{ division.code }}"{% endblock %}
+{% block title %}{{ division.name }}{% endblock %}
+{% block meta_description %}{{ division.description }}{% endblock %}
+{% block og_title %}{{ division.name }} · {{ BRAND_NAME }}{% endblock %}
+{% block og_description %}{{ division.tagline }}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb">
+  <li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li>
+  {% block breadcrumb %}<li aria-current="page">{{ division.name }}</li>{% endblock %}
+</ol></nav>
+
+<section class="division-hero">
+  <div>
+    <span class="eyebrow">{{ division.name }}</span>
+    <h1>{% block hero_title %}{{ division.tagline }}{% endblock %}</h1>
+    <p class="lead">{% block hero_lead %}{{ division.description }}{% endblock %}</p>
+    <div class="cluster">{% block hero_actions %}
+      <a class="btn large" href="{% url 'solutions:quote' %}?division={{ division.code }}">{% trans "Demander un devis" %}</a>
+      <a class="btn secondary large" href="{% url 'solutions:pricing' %}#{{ division.code }}">{% trans "Voir les tarifs" %}</a>
+    {% endblock %}</div>
+  </div>
+  <div class="hero-visual">{% block hero_visual %}
+    <ul class="feature-list">
+      {% for item in division.menu %}<li>{% include "components/icon.html" with name=item.icon %}<div><b>{{ item.label }}</b><span>{{ item.description }}</span></div></li>{% endfor %}
+    </ul>
+  {% endblock %}</div>
+</section>
+
+{% block division_content %}{% endblock %}
+
+{% block division_offers %}
+<section class="section reveal" aria-labelledby="offers-title">
+  <div class="section-head"><div><span class="eyebrow">{{ division.name }}</span><h2 id="offers-title">{% trans "Ce que nous proposons" %}</h2></div></div>
+  <ul class="checks grid-2" style="gap:12px 32px">{% for offer in division.offers %}<li>{{ offer }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}
+
+{% block division_cta %}
+<section class="cta-band reveal">
+  <div><h2>{% trans "Un projet en tête ?" %}</h2><p>{% trans "Décrivez votre besoin : nous répondons avec une proposition claire, un prix et un délai." %}</p></div>
+  <a class="btn large" href="{% url 'solutions:quote' %}?division={{ division.code }}">{% trans "Demander un devis" %}</a>
+</section>
+{% endblock %}
+{% endblock %}

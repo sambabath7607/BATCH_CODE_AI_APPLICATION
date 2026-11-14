@@ -1,0 +1,1 @@
+{% load i18n platform_ui %}{% student_menu as items %}{% trans "Espace étudiant" as title %}{% include "components/sidebar.html" with items=items title=title current=request.resolver_match.view_name %}

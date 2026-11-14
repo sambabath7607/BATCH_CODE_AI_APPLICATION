@@ -23,3 +23,17 @@ def video_embed_url(url):
     else:
         return None
     return f"https://www.youtube-nocookie.com/embed/{video_id}" if _YOUTUBE_ID.match(video_id) else None
+
+
+
+
+def lesson_count():
+    """Expression « nombre de leçons d'une formation » (sous-requête : aucune jointure qui fausserait les autres totaux).
+    Usage : Course.objects.annotate(n_lessons=lesson_count())."""
+    from django.db.models import Count, IntegerField, OuterRef, Subquery
+    from django.db.models.functions import Coalesce
+
+    from .models import Lesson
+
+    return Coalesce(Subquery(Lesson.objects.filter(module__course=OuterRef("pk")).order_by().values("module__course")
+                             .annotate(n=Count("id")).values("n"), output_field=IntegerField()), 0)

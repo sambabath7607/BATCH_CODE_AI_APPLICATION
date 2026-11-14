@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load i18n platform_ui %}
+{% block title %}Design system{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">{{ BRAND_NAME }}</span>
+  <h1>Design system</h1>
+  <p>{% trans "Les composants réutilisables de la plateforme. Toutes les pages utilisent ces mêmes composants et ces mêmes variables (docs/design.md)." %}</p>
+</div>
+
+<section class="section" style="margin-top:32px" aria-labelledby="ds-palette">
+  <h2 id="ds-palette">{% trans "Palette" %}</h2>
+  <div class="grid-4">
+    {% for name in ds_colors %}<div class="card" style="padding:12px"><div style="height:56px;border-radius:8px;border:1px solid var(--border);background:var(--{{ name }})"></div><code class="small">--{{ name }}</code></div>{% endfor %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-type">
+  <h2 id="ds-type">{% trans "Typographie" %}</h2>
+  <div class="card stack">
+    <span class="eyebrow">Eyebrow · {{ BRAND_POSITIONING }}</span>
+    <p style="font-size:var(--h1);font-weight:600;letter-spacing:-.035em;line-height:1.05;margin:0">H1 · Inter 600</p>
+    <p style="font-size:var(--h2);font-weight:600;letter-spacing:-.025em;margin:0">H2 · {% trans "Titre de section" %}</p>
+    <p style="font-size:var(--h3);font-weight:600;margin:0">H3 · {% trans "Titre de carte" %}</p>
+    <p style="margin:0">{% trans "Corps de texte · Inter 400, 16 px, interligne 1,6." %}</p>
+    <p class="small muted" style="margin:0">{% trans "Texte secondaire" %}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-buttons">
+  <h2 id="ds-buttons">Button · Badge</h2>
+  <div class="cluster">
+    <button class="btn" type="button">{% trans "Principal" %}</button>
+    <button class="btn secondary" type="button">{% trans "Secondaire" %}</button>
+    <button class="btn ghost" type="button">{% trans "Discret" %}</button>
+    <button class="btn danger" type="button">{% trans "Danger" %}</button>
+    <button class="btn large" type="button">{% trans "Grand" %}</button>
+    <button class="btn small" type="button">{% trans "Petit" %}</button>
+    <button class="btn" type="button" disabled>{% trans "Désactivé" %}</button>
+  </div>
+  <div class="cluster" style="margin-top:16px">
+    <span class="badge">3</span><span class="badge neutral">12</span>
+    <span class="pill success">{% trans "Actif" %}</span><span class="pill warning">{% trans "En attente" %}</span>
+    <span class="pill danger">{% trans "Échec" %}</span><span class="pill info">{% trans "Information" %}</span><span class="pill">{% trans "Brouillon" %}</span>
+    <span class="pill accent">{% trans "Nouveau" %}</span>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-cards">
+  <h2 id="ds-cards">Card · DivisionCard · ProductCard · AgentCard · CourseCard · WorkflowCard</h2>
+  <div class="grid-4">{% for d in DIVISIONS %}{% include "components/division_card.html" %}{% endfor %}</div>
+  <div class="grid-3" style="margin-top:24px">
+    {% if ds_product %}{% with product=ds_product %}{% include "components/product_card.html" %}{% endwith %}{% endif %}
+    {% if ds_agent %}{% with agent=ds_agent %}{% include "components/agent_card.html" %}{% endwith %}{% endif %}
+    {% if ds_course %}{% with course=ds_course percent=40 %}{% include "components/course_card.html" %}{% endwith %}{% endif %}
+    {% with example=ds_workflow %}{% include "components/workflow_card.html" %}{% endwith %}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-pricing">
+  <h2 id="ds-pricing">PricingCard</h2>
+  <div class="pricing">
+    <div class="card price-card"><h3>Starter</h3><p class="amount">29 $ <small>/ {% trans "mois" %}</small></p><ul class="checks"><li>{% trans "Fonction incluse" %}</li></ul><a class="btn secondary block" href="#">{% trans "Choisir" %}</a></div>
+    <div class="card price-card featured"><span class="pill ribbon">{% trans "Populaire" %}</span><h3>Pro</h3><p class="amount">79 $ <small>/ {% trans "mois" %}</small></p><ul class="checks"><li>{% trans "Fonction incluse" %}</li><li>{% trans "Fonction incluse" %}</li></ul><a class="btn block" href="#">{% trans "Choisir" %}</a></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-forms">
+  <h2 id="ds-forms">Input · Select</h2>
+  <form class="card form-grid" onsubmit="return false">
+    <p><label for="ds-name">{% trans "Nom" %}</label><input id="ds-name" type="text" placeholder="Ada Lovelace"></p>
+    <p><label for="ds-email">{% trans "Courriel" %}</label><input id="ds-email" type="email" placeholder="ada@exemple.com"><span class="field-hint">{% trans "Nous ne partageons jamais votre courriel." %}</span></p>
+    <p><label for="ds-select">{% trans "Division" %}</label><select id="ds-select">{% for d in DIVISIONS %}<option>{{ d.name }}</option>{% endfor %}</select></p>
+    <p class="full"><label for="ds-msg">{% trans "Message" %}</label><textarea id="ds-msg" rows="3"></textarea></p>
+    <p class="full"><label><input type="checkbox"> {% trans "J'accepte d'être recontacté" %}</label></p>
+  </form>
+</section>
+
+<section class="section" aria-labelledby="ds-nav">
+  <h2 id="ds-nav">Navbar · Dropdown · Sidebar · Footer</h2>
+  <p class="muted">{% trans "La barre de navigation (avec ses menus déroulants) et le pied de page sont ceux de cette page. Barre latérale des espaces :" %}</p>
+  <div style="max-width:280px">{% student_menu as items %}{% trans "Espace étudiant" as sb_title %}{% include "components/sidebar.html" with items=items title=sb_title current="academy:dashboard" %}</div>
+</section>
+
+<section class="section" aria-labelledby="ds-tabs">
+  <h2 id="ds-tabs">Tabs · Accordion</h2>
+  <div class="tabs card" data-tabs>
+    <div role="tablist" aria-label="{% trans "Exemple d'onglets" %}">
+      <button role="tab" id="t1" aria-selected="true" aria-controls="p1">{% trans "Aperçu" %}</button>
+      <button role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">{% trans "Détails" %}</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1"><p style="margin:0">{% trans "Contenu du premier onglet." %}</p></div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden><p style="margin:0">{% trans "Contenu du second onglet." %}</p></div>
+  </div>
+  <div style="margin-top:16px">
+    <details class="accordion"><summary>{% trans "Puis-je annuler mon abonnement ?" %}</summary><div>{% trans "Oui, à tout moment depuis votre espace client. Il reste actif jusqu'à la fin de la période payée." %}</div></details>
+    <details class="accordion"><summary>{% trans "Le paiement est-il sécurisé ?" %}</summary><div>{% trans "Oui : le paiement se fait sur la page sécurisée de Stripe. Nous ne voyons ni ne gardons jamais votre numéro de carte." %}</div></details>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="ds-table">
+  <h2 id="ds-table">Table · Pagination</h2>
+  <div class="table-wrap"><table class="responsive">
+    <thead><tr><th>{% trans "Commande" %}</th><th>{% trans "Statut" %}</th><th class="num">{% trans "Montant" %}</th></tr></thead>
+    <tbody>
+      <tr><td data-label="{% trans "Commande" %}">BCI-000123</td><td data-label="{% trans "Statut" %}"><span class="pill success">{% trans "Payée" %}</span></td><td class="num" data-label="{% trans "Montant" %}">1 500,00 $</td></tr>
+      <tr><td data-label="{% trans "Commande" %}">BCI-000124</td><td data-label="{% trans "Statut" %}"><span class="pill warning">{% trans "En attente" %}</span></td><td class="num" data-label="{% trans "Montant" %}">79,00 $</td></tr>
+    </tbody>
+  </table></div>
+  <nav class="pager" aria-label="{% trans "Pagination" %}"><a href="#" rel="prev">← {% trans "Précédent" %}</a><span class="muted">2 / 5</span><a href="#" rel="next">{% trans "Suivant" %} →</a></nav>
+</section>
+
+<section class="section" aria-labelledby="ds-feedback">
+  <h2 id="ds-feedback">Modal · Toast · Alert</h2>
+  <div class="cluster">
+    <button class="btn secondary" type="button" onclick="document.getElementById('ds-modal').showModal()">{% trans "Ouvrir une modale" %}</button>
+    <button class="btn secondary" type="button" id="ds-toast">{% trans "Afficher une notification" %}</button>
+  </div>
+  <div class="stack" style="margin-top:16px">
+    <div class="alert">{% trans "Information : votre profil est à jour." %}</div>
+    <div class="alert success">{% trans "Paiement reçu. Merci !" %}</div>
+    <div class="alert warning">{% trans "Votre abonnement se termine dans 3 jours." %}</div>
+    <div class="alert error">{% trans "Le workflow a échoué : une nouvelle tentative est prévue." %}</div>
+  </div>
+  <dialog class="modal" id="ds-modal" aria-labelledby="ds-modal-title">
+    <div class="modal-head"><h3 id="ds-modal-title" style="margin:0">{% trans "Confirmer" %}</h3><button class="icon-btn" type="button" onclick="this.closest('dialog').close()" aria-label="{% trans "Fermer" %}">{% include "components/icon.html" with name="close" %}</button></div>
+    <div class="modal-body"><p style="margin:0">{% trans "Voulez-vous vraiment annuler cet abonnement ?" %}</p></div>
+    <div class="modal-foot"><button class="btn secondary" type="button" onclick="this.closest('dialog').close()">{% trans "Retour" %}</button><button class="btn danger" type="button" onclick="this.closest('dialog').close()">{% trans "Annuler l'abonnement" %}</button></div>
+  </dialog>
+</section>
+{% endblock %}
+{% block scripts %}
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+  document.getElementById("ds-toast").addEventListener("click", function () {
+    var t = document.createElement("div");
+    t.className = "toast";
+    t.innerHTML = '<span>{% trans "Enregistré." %}</span><button type="button" aria-label="{% trans "Fermer" %}">✕</button>';
+    t.querySelector("button").onclick = function () { t.remove(); };
+    document.getElementById("toasts").appendChild(t);
+    setTimeout(function () { t.remove(); }, 5000);
+  });
+  // Onglets accessibles : clic et flèches gauche/droite
+  document.querySelectorAll("[data-tabs]").forEach(function (box) {
+    var tabs = [].slice.call(box.querySelectorAll("[role=tab]"));
+    function select(tab) {
+      tabs.forEach(function (t) {
+        var on = t === tab; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") select(tabs[(i + 1) % tabs.length]);
+        if (e.key === "ArrowLeft") select(tabs[(i - 1 + tabs.length) % tabs.length]);
+      });
+    });
+  });
+</script>
+{% endblock %}

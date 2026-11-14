@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes sessions" %}{% endblock %}
+{% block content %}
+<h1>{% trans "Mes sessions" %}</h1>
+
+{% if reservations %}
+<div class="table-wrap"><table>
+  <thead><tr><th>{% trans "Session" %}</th><th>{% trans "Début" %}</th><th></th></tr></thead>
+  <tbody>{% for r in reservations %}<tr>
+    <td>{{ r.session.titre }}</td><td>{{ r.session.date_debut|date:"j F Y" }}</td>
+    <td><a class="btn small" href="{% url 'cohortes:espace' r.session.slug %}">{% trans "Mon espace" %}</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<div class="notice">{% trans "Vous n'avez pas encore de place réservée." %} <a href="{% url 'cohortes:liste' %}">{% trans "Voir les sessions" %}</a></div>
+{% endif %}
+
+{% if attentes %}
+<h2 style="margin-top:32px">{% trans "Liste d'attente" %}</h2>
+<ul>{% for a in attentes %}<li><a href="{{ a.session.get_absolute_url }}">{{ a.session.titre }}</a>{% if a.offre_active %} — <strong>{% trans "une place vous est gardée : payez-la vite !" %}</strong>{% endif %}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

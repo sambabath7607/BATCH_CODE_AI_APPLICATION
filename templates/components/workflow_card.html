@@ -1,0 +1,6 @@
+{% load i18n %}{% comment %}WorkflowCard : schéma vertical d'un workflow. « example » = {title, description, steps: [(icône, type, libellé)]}.{% endcomment %}<article class="card workflow-card" style="display:flex;flex-direction:column;gap:16px">
+  <div><h3 style="font-size:1.05rem">{{ example.title }}</h3>{% if example.description %}<p class="small muted" style="margin:6px 0 0">{{ example.description }}</p>{% endif %}</div>
+  <ol class="workflow" aria-label="{% trans "Étapes du workflow" %}">
+    {% for icon, kind, label in example.steps %}<li>{% include "components/icon.html" with name=icon %}<span><b>{{ kind }}</b> · {{ label }}</span></li>{% endfor %}
+  </ol>
+</article>

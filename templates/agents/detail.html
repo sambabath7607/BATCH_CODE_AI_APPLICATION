@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="ai"{% endblock %}
+{% block title %}{{ agent.name }} · Batch AI{% endblock %}
+{% block meta_description %}{{ agent.tagline|default:agent.description|truncatechars:155 }}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'agents:home' %}">Batch AI</a></li><li><a href="{% url 'agents:list' agent.category %}">{{ agent.get_category_display }}</a></li><li aria-current="page">{{ agent.name }}</li></ol></nav>
+<div class="split">
+  <div class="stack">
+    <span class="eyebrow">{{ agent.get_category_display }}</span>
+    <h1>{{ agent.name }}</h1>
+    {% if agent.tagline %}<p class="lead muted">{{ agent.tagline }}</p>{% endif %}
+    {% if agent.description %}<div class="prose">{{ agent.description|linebreaks }}</div>{% endif %}
+    {% if agent.tools.all %}<h2>{% trans "Ce que l'agent peut faire" %}</h2><ul class="checks">{% for t in agent.tools.all %}<li>{{ t.name }}</li>{% endfor %}</ul>{% endif %}
+    {% if plans %}<h2>{% trans "Abonnements" %}</h2><div class="pricing">{% for plan in plans %}{% include "billing/_plan_card.html" %}{% endfor %}</div>{% endif %}
+  </div>
+  <aside class="card stack" id="essayer">
+    {% if user.is_authenticated %}
+      {% if can_chat %}
+        <form method="post" action="{% url 'agents:start' agent.slug %}" class="stack">{% csrf_token %}
+          <label for="first-message">{% trans "Votre première question" %}</label>
+          <textarea id="first-message" name="message" rows="4" maxlength="4000" required placeholder="{{ agent.starter_prompts.0|default:'' }}"></textarea>
+          <button class="btn block" type="submit">{% trans "Démarrer la conversation" %}</button>
+        </form>
+        {% if remaining is not None %}<p class="muted small" style="margin:0">{% blocktrans count n=remaining %}{{ n }} message restant{% plural %}{{ n }} messages restants{% endblocktrans %}</p>{% endif %}
+        {% if agent.starter_prompts %}<div><span class="small muted">{% trans "Exemples" %} :</span><ul class="small">{% for p in agent.starter_prompts %}<li>{{ p }}</li>{% endfor %}</ul></div>{% endif %}
+      {% else %}
+        <p class="alert warning" style="margin:0">{{ access_message }}</p>
+        <a class="btn block" href="{% url 'solutions:pricing' %}#ai">{% trans "Voir les abonnements" %}</a>
+      {% endif %}
+      {% if conversations %}<h3 style="margin:8px 0 0">{% trans "Vos conversations" %}</h3>
+        <ul class="small">{% for c in conversations %}<li><a href="{{ c.get_absolute_url }}">{{ c }}</a></li>{% endfor %}</ul>{% endif %}
+    {% else %}
+      <p style="margin:0">{% trans "Connectez-vous pour discuter avec cet agent. Les premiers messages sont gratuits." %}</p>
+      <a class="btn block" href="{% url 'login' %}?next={{ request.path|urlencode }}">{% trans "Se connecter" %}</a>
+      <a class="btn secondary block" href="{% url 'accounts:signup' %}">{% trans "Créer un compte" %}</a>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

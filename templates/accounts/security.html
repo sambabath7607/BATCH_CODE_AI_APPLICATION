@@ -28,6 +28,11 @@
   </div>
   {% endif %}
   <div class="card stack">
+    <h2>{% trans "Mot de passe" %}</h2>
+    <p class="muted" style="margin:0">{% trans "Changez votre mot de passe ; les autres appareils restent connectés jusqu'à leur prochaine connexion." %}</p>
+    <a class="btn secondary" href="{% url 'password_change' %}">{% trans "Changer mon mot de passe" %}</a>
+  </div>
+  <div class="card stack">
     <h2>{% trans "Courriel" %}</h2>
     {% if user.email_verified %}<p class="ok" style="margin:0">{% blocktrans with email=user.email trimmed %}{{ email }} est confirmé.{% endblocktrans %}</p>
     {% else %}<p style="margin:0">{% blocktrans with email=user.email trimmed %}{{ email }} n'est pas encore confirmé.{% endblocktrans %}</p>

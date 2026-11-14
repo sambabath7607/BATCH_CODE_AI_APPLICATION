@@ -5,8 +5,19 @@ la logique que Django applique (validation, cleaned_data, slug, filtrage, redire
 Clés = numéro du chapitre dans la formation (0 = chapitre 1). SOLUTIONS sert aux tests, pas aux étudiants."""
 
 EXERCICES = {
+    0: [
+        ("code", "Code : lire le fichier requirements.txt",
+         "Chaque ligne de requirements.txt a la forme nom==version.\n"
+         "Complétez lire_requirements(texte) : elle renvoie un dictionnaire {nom: version}, en ignorant les lignes vides. "
+         "Le programme affiche ensuite la version de Django.",
+         "def lire_requirements(texte):\n    paquets = {}\n    for ligne in texte.splitlines():\n"
+         "        # ignorez les lignes vides, puis coupez la ligne autour de \"==\"\n        pass\n    return paquets\n\n\n"
+         "texte = \"asgiref==3.8.1\\nDjango==5.2.7\\n\\nsqlparse==0.5.1\\n\"\n"
+         "paquets = lire_requirements(texte)\nprint(paquets)\nprint(\"Django\", paquets.get(\"Django\"))\n",
+         "{'asgiref': '3.8.1', 'Django': '5.2.7', 'sqlparse': '0.5.1'}\nDjango 5.2.7"),
+    ],
     1: [
-        ("code", "Exercice : simuler APPEND_SLASH",
+        ("code", "Code : simuler APPEND_SLASH",
          "Le paramètre APPEND_SLASH ajoute le slash final quand il manque à une URL.\n"
          "Complétez la fonction ajouter_slash(url) : si l'URL ne se termine pas par « / », elle renvoie l'URL suivie de « / » ; "
          "sinon elle la renvoie telle quelle.",
@@ -15,7 +26,7 @@ EXERCICES = {
          "/articles/\n/contact/"),
     ],
     2: [
-        ("code", "Exercice : la validation manuelle",
+        ("code", "Code : la validation manuelle",
          "Comme dans la vue d'un formulaire HTML classique, complétez valider(nom, email, message). Elle renvoie le dictionnaire erreurs :\n"
          "• nom vide → erreurs[\"nom\"] = \"Le nom est obligatoire.\"\n"
          "• email sans « @ » → erreurs[\"email\"] = \"Adresse email invalide.\"\n"
@@ -26,7 +37,7 @@ EXERCICES = {
          "{'nom': 'Le nom est obligatoire.', 'email': 'Adresse email invalide.', 'message': 'Le message est trop court.'}\n{}"),
     ],
     3: [
-        ("code", "Exercice : nettoyer les données (cleaned_data)",
+        ("code", "Code : nettoyer les données (cleaned_data)",
          "Après form.is_valid(), Django range des valeurs nettoyées dans cleaned_data.\n"
          "Complétez nettoyer(donnees) : chaque valeur doit être sans espaces au début et à la fin, et l'email doit être en minuscules.",
          "def nettoyer(donnees):\n    propres = {}\n    for champ, valeur in donnees.items():\n"
@@ -34,8 +45,21 @@ EXERCICES = {
          "print(nettoyer({\"nom\": \"  Samba \", \"email\": \" Samba@Exemple.COM \", \"message\": \" Bonjour \"}))\n",
          "{'nom': 'Samba', 'email': 'samba@exemple.com', 'message': 'Bonjour'}"),
     ],
+    4: [
+        ("code", "Code : fields et commit=False d'un ModelForm",
+         "Un ModelForm ne garde que les champs listés dans fields, et save(commit=False) permet de compléter l'objet "
+         "(par exemple avec l'auteur) avant de l'enregistrer.\n"
+         "Complétez enregistrer(donnees, auteur) : elle garde seulement les clés de FIELDS, ajoute la clé \"auteur\", "
+         "puis renvoie le dictionnaire obtenu. Le champ « est_admin » envoyé par un petit malin doit disparaître.",
+         "FIELDS = [\"titre\", \"contenu\"]\n\n\n"
+         "def enregistrer(donnees, auteur):\n    article = {}\n    # gardez seulement les champs de FIELDS (comme fields = [...])\n"
+         "    # puis ajoutez l'auteur (comme article.auteur = request.user)\n    return article\n\n\n"
+         "envoi = {\"titre\": \"Les vues\", \"contenu\": \"Une vue reçoit la requête.\", \"est_admin\": True}\n"
+         "print(enregistrer(envoi, \"awa\"))\n",
+         "{'titre': 'Les vues', 'contenu': 'Une vue reçoit la requête.', 'auteur': 'awa'}"),
+    ],
     5: [
-        ("code", "Exercice : les règles d'un DecimalField",
+        ("code", "Code : les règles d'un DecimalField",
          "Un DecimalField(max_digits=6, decimal_places=2) accepte au plus 2 chiffres après la virgule, "
          "et au plus 4 chiffres avant (6 − 2).\n"
          "Complétez accepte(valeur) : elle reçoit un texte comme \"1234.56\" et renvoie True si les deux règles sont respectées, sinon False.",
@@ -45,7 +69,7 @@ EXERCICES = {
          "1234.56 True\n12345.6 False\n12.345 False\n99.9 True"),
     ],
     6: [
-        ("code", "Exercice : fabriquer un slug",
+        ("code", "Code : fabriquer un slug",
          "slugify transforme un titre en slug pour les URL. Écrivez une version simple : "
          "le titre en minuscules, sans espaces au début et à la fin, et les espaces remplacés par des tirets.",
          "def faire_slug(titre):\n    # minuscules, strip(), puis remplacez \" \" par \"-\"\n    return titre\n\n\n"
@@ -53,7 +77,7 @@ EXERCICES = {
          "mon-premier-article-django"),
     ],
     7: [
-        ("code", "Exercice : filtrer et trier comme un QuerySet",
+        ("code", "Code : filtrer et trier comme un QuerySet",
          "Sans base de données, reproduisez Article.objects.filter(est_pub=True).order_by(\"-nbre_vues\") sur une liste de dictionnaires.\n"
          "Complétez publies_par_vues(articles) : elle garde les articles publiés et les trie du plus vu au moins vu. "
          "Le programme affiche les titres, puis le nombre de résultats (comme count()).",
@@ -65,8 +89,8 @@ EXERCICES = {
          "resultat = publies_par_vues(articles)\nfor a in resultat:\n    print(a[\"titre\"])\nprint(len(resultat))\n",
          "Les formulaires\nLes vues\nLes signaux\n3"),
     ],
-    9: [
-        ("code", "Exercice : la page après connexion",
+    10: [
+        ("code", "Code : la page après connexion",
          "LoginView choisit la page après connexion dans cet ordre : next (dans l'URL), puis next_page (dans la vue), "
          "puis LOGIN_REDIRECT_URL (dans settings.py).\n"
          "Complétez page_apres_connexion() : elle renvoie la première de ces valeurs qui n'est pas vide.",
@@ -76,8 +100,8 @@ EXERCICES = {
          "print(page_apres_connexion(\"\", None))\n",
          "/panier/\n/tableau-de-bord/\n/"),
     ],
-    10: [
-        ("code", "Exercice : vérifier deux mots de passe",
+    8: [
+        ("code", "Code : vérifier deux mots de passe",
          "UserCreationForm vérifie les deux mots de passe saisis à l'inscription. Complétez verifier(password1, password2), "
          "qui renvoie la liste des erreurs, dans cet ordre :\n"
          "1. « Les deux mots de passe ne correspondent pas. » s'ils sont différents ;\n"
@@ -89,8 +113,8 @@ EXERCICES = {
          "['Les deux mots de passe ne correspondent pas.', 'Ce mot de passe est trop court.']\n"
          "['Ce mot de passe est entièrement numérique.']\n[]"),
     ],
-    11: [
-        ("code", "Exercice : un décorateur comme login_required",
+    9: [
+        ("code", "Code : un décorateur comme login_required",
          "@login_required protège une vue : un visiteur non connecté est envoyé vers la page de connexion.\n"
          "Complétez le décorateur connexion_requise : si utilisateur[\"connecte\"] vaut False, la vue n'est pas appelée "
          "et le décorateur renvoie « Redirection vers /login/ ».",
@@ -100,29 +124,58 @@ EXERCICES = {
          "print(tableau_de_bord({\"nom\": \"Samba\", \"connecte\": True}))\nprint(tableau_de_bord({\"nom\": \"Visiteur\", \"connecte\": False}))\n",
          "Bienvenue Samba\nRedirection vers /login/"),
     ],
+    11: [
+        ("code", "Code : vérifier un mot de passe chiffré",
+         "Django n'enregistre jamais le mot de passe : il enregistre une empreinte (un hash). Pour vérifier un mot de passe, "
+         "il calcule l'empreinte de ce qu'on tape et la compare à celle enregistrée.\n"
+         "Complétez verifier(mot_de_passe, enregistre) : elle renvoie True si empreinte(mot_de_passe) est égale à enregistre.",
+         "import hashlib\n\n\n"
+         "def empreinte(mot_de_passe):\n    return hashlib.sha256(mot_de_passe.encode()).hexdigest()[:16]\n\n\n"
+         "def verifier(mot_de_passe, enregistre):\n    # comparez l'empreinte du mot de passe tapé à celle enregistrée\n    return False\n\n\n"
+         "enregistre = empreinte(\"Dakar-2026!\")\nprint(enregistre != \"Dakar-2026!\")\n"
+         "print(verifier(\"Dakar-2026!\", enregistre))\nprint(verifier(\"mauvais\", enregistre))\n",
+         "True\nTrue\nFalse"),
+    ],
 }
 
 SOLUTIONS = {
-    "Exercice : simuler APPEND_SLASH":
+    "Code : vérifier un mot de passe chiffré":
+        "import hashlib\n\n"
+        "def empreinte(mot_de_passe):\n    return hashlib.sha256(mot_de_passe.encode()).hexdigest()[:16]\n\n"
+        "def verifier(mot_de_passe, enregistre):\n    return empreinte(mot_de_passe) == enregistre\n\n"
+        "enregistre = empreinte(\"Dakar-2026!\")\nprint(enregistre != \"Dakar-2026!\")\n"
+        "print(verifier(\"Dakar-2026!\", enregistre))\nprint(verifier(\"mauvais\", enregistre))\n",
+    "Code : lire le fichier requirements.txt":
+        "def lire_requirements(texte):\n    paquets = {}\n    for ligne in texte.splitlines():\n        if ligne.strip():\n"
+        "            nom, version = ligne.split(\"==\")\n            paquets[nom] = version\n    return paquets\n\n"
+        "texte = \"asgiref==3.8.1\\nDjango==5.2.7\\n\\nsqlparse==0.5.1\\n\"\n"
+        "paquets = lire_requirements(texte)\nprint(paquets)\nprint(\"Django\", paquets.get(\"Django\"))\n",
+    "Code : simuler APPEND_SLASH":
         "def ajouter_slash(url):\n    return url if url.endswith(\"/\") else url + \"/\"\n\n"
         "print(ajouter_slash(\"/articles\"))\nprint(ajouter_slash(\"/contact/\"))\n",
-    "Exercice : la validation manuelle":
+    "Code : la validation manuelle":
         "def valider(nom, email, message):\n    erreurs = {}\n    if not nom:\n        erreurs[\"nom\"] = \"Le nom est obligatoire.\"\n"
         "    if \"@\" not in email:\n        erreurs[\"email\"] = \"Adresse email invalide.\"\n"
         "    if len(message) < 10:\n        erreurs[\"message\"] = \"Le message est trop court.\"\n    return erreurs\n\n"
         "print(valider(\"\", \"samba.com\", \"Bonjour\"))\nprint(valider(\"Samba\", \"samba@exemple.com\", \"Bonjour à toute l'équipe\"))\n",
-    "Exercice : nettoyer les données (cleaned_data)":
+    "Code : nettoyer les données (cleaned_data)":
         "def nettoyer(donnees):\n    propres = {}\n    for champ, valeur in donnees.items():\n        valeur = valeur.strip()\n"
         "        propres[champ] = valeur.lower() if champ == \"email\" else valeur\n    return propres\n\n"
         "print(nettoyer({\"nom\": \"  Samba \", \"email\": \" Samba@Exemple.COM \", \"message\": \" Bonjour \"}))\n",
-    "Exercice : les règles d'un DecimalField":
+    "Code : fields et commit=False d'un ModelForm":
+        "FIELDS = [\"titre\", \"contenu\"]\n\n"
+        "def enregistrer(donnees, auteur):\n    article = {cle: donnees[cle] for cle in FIELDS if cle in donnees}\n"
+        "    article[\"auteur\"] = auteur\n    return article\n\n"
+        "envoi = {\"titre\": \"Les vues\", \"contenu\": \"Une vue reçoit la requête.\", \"est_admin\": True}\n"
+        "print(enregistrer(envoi, \"awa\"))\n",
+    "Code : les règles d'un DecimalField":
         "def accepte(valeur, max_digits=6, decimal_places=2):\n    entier, _, decimales = valeur.partition(\".\")\n"
         "    return len(decimales) <= decimal_places and len(entier) <= max_digits - decimal_places\n\n"
         "for v in [\"1234.56\", \"12345.6\", \"12.345\", \"99.9\"]:\n    print(v, accepte(v))\n",
-    "Exercice : fabriquer un slug":
+    "Code : fabriquer un slug":
         "def faire_slug(titre):\n    return titre.strip().lower().replace(\" \", \"-\")\n\n"
         "print(faire_slug(\"  Mon Premier Article Django \"))\n",
-    "Exercice : filtrer et trier comme un QuerySet":
+    "Code : filtrer et trier comme un QuerySet":
         "articles = [\n    {\"titre\": \"Les vues\", \"est_pub\": True, \"nbre_vues\": 120},\n"
         "    {\"titre\": \"Les modèles\", \"est_pub\": False, \"nbre_vues\": 300},\n"
         "    {\"titre\": \"Les formulaires\", \"est_pub\": True, \"nbre_vues\": 450},\n"
@@ -130,18 +183,18 @@ SOLUTIONS = {
         "def publies_par_vues(articles):\n    publies = [a for a in articles if a[\"est_pub\"]]\n"
         "    return sorted(publies, key=lambda a: a[\"nbre_vues\"], reverse=True)\n\n"
         "resultat = publies_par_vues(articles)\nfor a in resultat:\n    print(a[\"titre\"])\nprint(len(resultat))\n",
-    "Exercice : la page après connexion":
+    "Code : la page après connexion":
         "LOGIN_REDIRECT_URL = \"/\"\n\ndef page_apres_connexion(next_url, next_page):\n"
         "    return next_url or next_page or LOGIN_REDIRECT_URL\n\n"
         "print(page_apres_connexion(\"/panier/\", \"/tableau-de-bord/\"))\nprint(page_apres_connexion(\"\", \"/tableau-de-bord/\"))\n"
         "print(page_apres_connexion(\"\", None))\n",
-    "Exercice : vérifier deux mots de passe":
+    "Code : vérifier deux mots de passe":
         "def verifier(password1, password2):\n    erreurs = []\n    if password1 != password2:\n"
         "        erreurs.append(\"Les deux mots de passe ne correspondent pas.\")\n    if len(password1) < 8:\n"
         "        erreurs.append(\"Ce mot de passe est trop court.\")\n    if password1.isdigit():\n"
         "        erreurs.append(\"Ce mot de passe est entièrement numérique.\")\n    return erreurs\n\n"
         "print(verifier(\"abc\", \"abd\"))\nprint(verifier(\"12345678\", \"12345678\"))\nprint(verifier(\"Django-2026\", \"Django-2026\"))\n",
-    "Exercice : un décorateur comme login_required":
+    "Code : un décorateur comme login_required":
         "def connexion_requise(vue):\n    def enveloppe(utilisateur):\n        if not utilisateur[\"connecte\"]:\n"
         "            return \"Redirection vers /login/\"\n        return vue(utilisateur)\n    return enveloppe\n\n"
         "@connexion_requise\ndef tableau_de_bord(utilisateur):\n    return \"Bienvenue \" + utilisateur[\"nom\"]\n\n"
@@ -189,7 +242,8 @@ DEVOIRS = {
          "Tout le monde peut lire les commentaires ; seuls les utilisateurs connectés autres que l'auteur de l'article "
          "peuvent commenter (vérifiez-le dans la vue, pas seulement dans le template).\n"
          "3. Profil : une page simple par utilisateur, avec son nom et la liste de ses articles (ListView filtrée par auteur).\n"
-         "4. Publiez le projet sur GitHub (git init, git add, git commit, git push), sans la base de données ni les secrets.\n\n"
-         "À rendre : le lien de votre dépôt GitHub et un court texte (5 à 10 lignes) qui explique comment vous empêchez "
-         "un utilisateur de commenter son propre article."),
+         "4. Écrivez au moins deux tests : la liste des articles s'affiche, et un visiteur est redirigé vers la connexion.\n\n"
+         "À rendre : le code de models.py, views.py et urls.py, et un court texte (5 à 10 lignes) qui explique comment "
+         "vous empêchez un utilisateur de commenter son propre article. (Le projet sera publié sur GitHub dans les "
+         "derniers chapitres.)"),
 }

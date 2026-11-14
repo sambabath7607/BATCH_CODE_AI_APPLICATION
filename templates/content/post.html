@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n seo_platform %}
+{% block body_attrs %}{% if post.division %} data-division="{{ post.division }}"{% endif %}{% endblock %}
+{% block title %}{{ post.seo_title|default:post.title }}{% endblock %}
+{% block meta_description %}{{ post.seo_description|default:post.excerpt }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt }}{% endblock %}
+{% block head %}{% blogposting_jsonld post %}{% if post.status != "published" %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'content:blog' %}">Blog</a></li><li aria-current="page">{{ post.title|truncatechars:50 }}</li></ol></nav>
+<article class="prose" style="margin:0 auto">
+  <span class="eyebrow">{% if post.division %}{{ post.get_division_display }} · {% endif %}{{ post.published_at|date:"j F Y" }}</span>
+  <h1>{{ post.title }}</h1>
+  {% if post.author %}<p class="muted">{% trans "Par" %} {{ post.author.get_full_name|default:post.author.username }}</p>{% endif %}
+  {% if post.cover %}<img src="{{ post.cover.url }}" alt="" style="width:100%;height:auto">{% endif %}
+  {{ body }}
+</article>
+{% if related %}<section class="section" style="margin-top:56px"><h2>{% trans "À lire aussi" %}</h2>
+  <ul class="checks">{% for r in related %}<li><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></li>{% endfor %}</ul></section>{% endif %}
+<section class="cta-band"><div><h2 style="margin:0 0 6px">{% trans "Un projet en tête ?" %}</h2><p class="muted" style="margin:0">{% trans "Décrivez votre besoin : nous répondons avec une proposition claire, un prix et un délai." %}</p></div>
+  <a class="btn large" href="{% url 'solutions:quote' %}{% if post.division %}?division={{ post.division }}{% endif %}">{% trans "Demander un devis" %}</a></section>
+{% endblock %}

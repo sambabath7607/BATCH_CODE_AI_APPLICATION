@@ -1,0 +1,4 @@
+# Outils de développement (lint et sécurité), utilisés par la CI
+ruff>=0.6
+bandit>=1.7
+pip-audit>=2.7

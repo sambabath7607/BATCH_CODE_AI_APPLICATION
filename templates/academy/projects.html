@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes projets" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% include "academy/_student_nav.html" %}
+  <div>
+    <div class="app-header"><h1>{% trans "Mes projets" %}</h1></div>
+    <section class="stack">
+      <h2 style="font-size:1.1rem">{% trans "À rendre" %}</h2>
+      {% if todo %}
+        <div class="table-wrap"><table class="responsive">
+          <thead><tr><th>{% trans "Projet" %}</th><th>{% trans "Formation" %}</th><th></th></tr></thead>
+          <tbody>{% for lesson in todo %}<tr>
+            <td data-label="{% trans "Projet" %}">{{ lesson.title }}</td><td data-label="{% trans "Formation" %}">{{ lesson.module.course.title }}</td>
+            <td><a class="btn small" href="{% url 'learning:lesson' lesson.module.course.slug lesson.pk %}">{% trans "Ouvrir" %}</a></td></tr>{% endfor %}</tbody>
+        </table></div>
+      {% else %}<p class="muted">{% trans "Aucun projet à rendre pour le moment." %}</p>{% endif %}
+    </section>
+    <section class="stack" style="margin-top:32px">
+      <h2 style="font-size:1.1rem">{% trans "Rendus" %}</h2>
+      {% if submissions %}
+        <div class="table-wrap"><table class="responsive">
+          <thead><tr><th>{% trans "Projet" %}</th><th>{% trans "Formation" %}</th><th>{% trans "Rendu le" %}</th><th>{% trans "Résultat" %}</th></tr></thead>
+          <tbody>{% for s in submissions %}<tr>
+            <td data-label="{% trans "Projet" %}"><a href="{% url 'learning:lesson' s.enrollment.course.slug s.lesson.pk %}">{{ s.lesson.title }}</a></td>
+            <td data-label="{% trans "Formation" %}">{{ s.enrollment.course.title }}</td>
+            <td data-label="{% trans "Rendu le" %}">{{ s.submitted_at|date:"j M Y" }}</td>
+            <td data-label="{% trans "Résultat" %}">{% if not s.is_graded %}<span class="pill info">{% trans "En correction" %}</span>{% elif s.is_passed %}<span class="pill success">{{ s.score }}/100</span>{% else %}<span class="pill danger">{{ s.score }}/100</span>{% endif %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      {% else %}<p class="muted">{% trans "Vous n'avez encore rendu aucun projet." %} <a href="{% url 'pages:projects' %}">{% trans "Voir les formations avec projets" %}</a></p>{% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

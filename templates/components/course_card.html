@@ -1,0 +1,14 @@
+{% load i18n %}{% comment %}CourseCard : couverture, catégorie, titre, professeur, niveau, nombre de leçons, progression (si « percent »), prix, appel à l'action.{% endcomment %}<a class="card card-link course-card" href="{% if percent is not None and percent != '' %}{% url 'learning:course_home' course.slug %}{% else %}{{ course.get_absolute_url }}{% endif %}">
+  {% include "courses/_cover.html" %}
+  <div class="card-meta">{% if course.category %}<span>{{ course.category }}</span>{% endif %}<span>{% include "components/icon.html" with name="level" %}{{ course.get_level_display }}</span>{% if course.n_lessons %}<span>{% include "components/icon.html" with name="clock" %}{% blocktrans count n=course.n_lessons %}{{ n }} leçon{% plural %}{{ n }} leçons{% endblocktrans %}</span>{% endif %}</div>
+  <h3>{{ course.title }}</h3>
+  {% if course.subtitle %}<p class="small muted" style="margin:0">{{ course.subtitle|truncatechars:110 }}</p>{% endif %}
+  <span class="card-meta"><span>{% include "components/icon.html" with name="user" %}{{ course.instructor }}</span>{% if course.avg_rating %}<span>★ {{ course.avg_rating|floatformat:1 }}</span>{% endif %}{% if course.n_students %}<span>{% blocktrans count n=course.n_students %}{{ n }} étudiant{% plural %}{{ n }} étudiants{% endblocktrans %}</span>{% endif %}</span>
+  {% if percent is not None and percent != '' %}
+    <div class="progress" role="progressbar" aria-valuenow="{{ percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{% trans "Progression" %}"><i style="width:{{ percent }}%"></i></div>
+  {% endif %}
+  <div class="card-footer">
+    <span class="price">{% if course.is_free %}{% trans "Gratuit" %}{% else %}{{ course.price|floatformat:2 }} ${% endif %}</span>
+    <span class="arrow-link">{% if percent is not None and percent != '' %}{% trans "Continuer" %}{% else %}{% trans "Voir la formation" %}{% endif %} {% include "components/icon.html" with name="arrow-right" %}</span>
+  </div>
+</a>

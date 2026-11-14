@@ -8,7 +8,7 @@
   <p><a href="{% url 'accounts:export_data' %}">{% trans "Télécharger d'abord mes données" %}</a></p>
   {% for b in blockers %}<div class="notice">{{ b }}</div>{% endfor %}
   {% if not blockers %}
-  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn warm" type="submit">{% trans "Supprimer définitivement mon compte" %}</button></form>
+  <form method="post" class="card stack">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Supprimer définitivement mon compte" %}</button></form>
   {% endif %}
 </div>
 {% endblock %}

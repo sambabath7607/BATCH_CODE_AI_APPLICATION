@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}Blog{% endblock %}
+{% block meta_description %}{% trans "Articles de Batch Code IA sur l'intelligence artificielle, le développement logiciel, l'automatisation et la formation." %}{% endblock %}
+{% block content %}
+<div class="page-head" style="max-width:none"><span class="eyebrow">{{ BRAND_NAME }}</span><h1>Blog</h1>
+  <nav class="cluster" aria-label="{% trans "Divisions" %}"><a class="pill{% if current_division %} muted{% endif %}" href="{% url 'content:blog' %}">{% trans "Tous" %}</a>
+    {% for d in DIVISIONS %}<a class="pill{% if d.code != current_division %} muted{% endif %}" data-division="{{ d.code }}" href="?division={{ d.code }}">{{ d.name }}</a>{% endfor %}</nav>
+</div>
+{% if page.object_list %}
+<div class="grid">{% for post in page.object_list %}
+  <a class="card division-card" {% if post.division %}data-division="{{ post.division }}"{% endif %} href="{{ post.get_absolute_url }}">
+    {% if post.cover %}<img src="{{ post.cover.url }}" alt="" loading="lazy" style="border-radius:10px;aspect-ratio:16/9;object-fit:cover;width:100%;height:auto">{% endif %}
+    <span class="small muted">{{ post.published_at|date:"j F Y" }}{% if post.division %} · {{ post.get_division_display }}{% endif %}</span>
+    <h2 style="margin:0;font-size:1.2rem">{{ post.title }}</h2>
+    {% if post.excerpt %}<p class="muted" style="margin:0">{{ post.excerpt }}</p>{% endif %}
+  </a>{% endfor %}
+</div>
+{% include "components/pagination.html" %}
+{% else %}<p class="muted">{% trans "Les premiers articles arrivent bientôt." %}</p>{% endif %}
+{% endblock %}

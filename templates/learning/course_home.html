@@ -6,7 +6,7 @@
   <div class="row between">
     <div><h1 style="margin:0">{{ course.title }}</h1><span class="muted">{% if enrollment.teacher %}{% blocktrans with teacher=enrollment.teacher trimmed %}Votre professeur : {{ teacher }}{% endblocktrans %}{% else %}{{ course.instructor }}{% endif %}</span></div>
     <div class="row">
-      {% if outline.complete or enrollment.is_completed %}<a class="btn warm" href="{% url 'learning:certificate' course.slug %}">{% trans "Mon certificat" %}</a>{% endif %}
+      {% if outline.complete or enrollment.is_completed %}<a class="btn" href="{% url 'learning:certificate' course.slug %}">{% trans "Mon certificat" %}</a>{% endif %}
       <a class="btn secondary" href="{% url 'learning:discussions' course.slug %}">{% trans "Questions et réponses" %}</a>
       <form method="post" action="{% url 'chat:start' course.pk %}" style="display:inline">{% csrf_token %}<button class="btn secondary" type="submit">{% trans "Écrire à mon professeur" %}</button></form>
       {% if outline.next_lesson %}<a class="btn" href="{{ outline.next_lesson.get_absolute_url }}">{% blocktrans with title=outline.next_lesson.title trimmed %}Continuer : {{ title }}{% endblocktrans %}</a>{% endif %}

@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Nouveau ticket" %}{% endblock %}
+{% block dash_content %}
+<h1>{% trans "Nouveau ticket" %}</h1>
+<form method="post" class="card" style="max-width:720px">{% csrf_token %}{{ form.as_p }}<button class="btn" type="submit">{% trans "Envoyer" %}</button></form>
+{% endblock %}

@@ -14,7 +14,10 @@ class ModuleInline(admin.TabularInline):
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
-    list_display = ("title", "instructor", "category", "price", "is_published", "review_status", "created_at")
+    list_display = ("position", "title", "instructor", "category", "price", "is_published", "review_status", "created_at")
+    list_display_links = ("title",)
+    list_editable = ("position",)  # changer un numéro : la formation qui l'avait prend l'ancien numéro (voir Course.save)
+    ordering = ("position", "-created_at")
     list_filter = ("review_status", "is_published", "in_subscription", "level", "category")
     search_fields = ("title", "instructor__username")
     inlines = [ModuleInline]

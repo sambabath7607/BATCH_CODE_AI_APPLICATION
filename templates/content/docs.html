@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Documentation" %}{% endblock %}
+{% block meta_description %}{% trans "Documentation de Batch Code IA : guides, API, agents IA, automatisations et formations." %}{% endblock %}
+{% block content %}
+<div class="page-head"><span class="eyebrow">{{ BRAND_NAME }}</span><h1>{% trans "Documentation" %}</h1>
+  <p class="muted">{% trans "Guides pour utiliser nos logiciels, nos agents IA, nos automatisations, l'API et l'Academy." %}</p></div>
+{% if sections %}
+<div class="grid-2">{% for section, pages in sections.items %}
+  <section class="card stack"><h2 style="margin:0;text-transform:capitalize">{{ section }}</h2>
+    <ul class="checks">{% for p in pages %}<li><a href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% if p.summary %}<br><span class="small muted">{{ p.summary }}</span>{% endif %}</li>{% endfor %}</ul>
+  </section>{% endfor %}
+</div>
+{% else %}<p class="muted">{% trans "La documentation arrive bientôt." %}</p>{% endif %}
+{% endblock %}

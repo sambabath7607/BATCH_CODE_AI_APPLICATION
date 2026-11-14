@@ -1,0 +1,6 @@
+{% load i18n %}{% comment %}DivisionCard : icône, titre, courte description, lien.{% endcomment %}{% url d.url_name as d_url %}<a class="card card-link division-card" href="{{ d_url }}">
+  <span class="icon-box">{% include "components/icon.html" with name=d.icon %}</span>
+  <h3>{{ d.name }}</h3>
+  <p>{{ d.tagline }}</p>
+  <span class="card-footer"><span class="arrow-link">{% trans "Découvrir" %} {% include "components/icon.html" with name="arrow-right" %}</span></span>
+</a>

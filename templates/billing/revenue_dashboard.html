@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .rv-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 16px 0 24px; }
+  .rv-card { border: 1px solid var(--hairline-color); border-radius: 10px; padding: 14px 16px; background: var(--body-bg); }
+  .rv-card b { display: block; font-size: 1.6rem; margin-top: 4px; }
+  .rv-card span { color: var(--body-quiet-color); font-size: .85rem; }
+  .rv-goal { height: 18px; border-radius: 9px; background: var(--darkened-bg); overflow: hidden; }
+  .rv-goal i { display: block; height: 100%; background: #2F5BEA; }
+  .rv-bars { display: flex; align-items: flex-end; gap: 6px; height: 160px; border-bottom: 1px solid var(--hairline-color); }
+  .rv-bars div { flex: 1; background: #2F5BEA; border-radius: 4px 4px 0 0; min-height: 2px; position: relative; }
+  .rv-labels { display: flex; gap: 6px; font-size: .75rem; color: var(--body-quiet-color); }
+  .rv-labels span { flex: 1; text-align: center; }
+  .rv-two { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .rv-ok { color: #1a8f4c; font-weight: 600; } .rv-warn { color: #b25e00; font-weight: 600; }
+</style>{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a> › Revenus et analytics</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <h2>Objectif du mois : {{ target|floatformat:0 }} $ — {{ now|date:"F Y" }}</h2>
+  <div class="rv-goal" role="progressbar" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ progress }}%"></i></div>
+  <p>{{ revenue|floatformat:2 }} $ encaissés ({{ progress }} %).
+    {% if gap > 0 %}Il manque <span class="rv-warn">{{ gap|floatformat:2 }} $</span>{% if packages_needed %}, soit environ <strong>{{ packages_needed }} forfait(s)</strong> au prix moyen de {{ avg_package_price|floatformat:0 }} ${% endif %}.
+    {% else %}<span class="rv-ok">Objectif atteint !</span>{% endif %}
+    Projection fin de mois au rythme actuel : <strong>{{ projection|floatformat:0 }} $</strong>.</p>
+
+  <div class="rv-grid">
+    <div class="rv-card"><span>Revenu récurrent mensuel (MRR)</span><b>{{ mrr|floatformat:2 }} $</b></div>
+    <div class="rv-card"><span>Abonnements actifs</span><b>{{ active_subscriptions }}</b></div>
+    <div class="rv-card"><span>Paiements ce mois-ci</span><b>{{ payments_count }}</b></div>
+    <div class="rv-card"><span>Clients payants ce mois-ci</span><b>{{ new_customers }}</b></div>
+    <div class="rv-card"><span>Remboursements ce mois-ci</span><b>{{ refunds|floatformat:2 }} $</b></div>
+    <div class="rv-card"><span>Devis en cours (valeur estimée)</span><b>{{ quotes_open }} · {{ pipeline|floatformat:0 }} $</b></div>
+    <div class="rv-card"><span>Devis reçus / gagnés ce mois-ci</span><b>{{ quotes_month }} / {{ quotes_won }}</b></div>
+    <div class="rv-card"><span>Coût IA (30 jours, {{ ai_calls }} appels)</span><b>{{ ai_cost|floatformat:2 }} $</b></div>
+    <div class="rv-card"><span>Automatisations (30 jours) / échecs</span><b>{{ executions.total }} / {{ executions.failed }}</b></div>
+    <div class="rv-card"><span>Tickets ouverts</span><b>{{ open_tickets }}</b></div>
+  </div>
+
+  <div class="rv-two">
+    <div class="module"><h2>Revenus par division (ce mois-ci)</h2>
+      <table style="width:100%">{% for d in divisions %}<tr><td>{{ d.name }}</td><td style="text-align:right">{{ d.amount|floatformat:2 }} $</td></tr>{% endfor %}</table></div>
+    <div class="module"><h2>Revenus par origine (ce mois-ci)</h2>
+      <table style="width:100%">{% for s in sources %}<tr><td>{{ s.name }}</td><td style="text-align:right">{{ s.amount|floatformat:2 }} $</td></tr>{% empty %}<tr><td>Aucun paiement ce mois-ci.</td></tr>{% endfor %}</table></div>
+  </div>
+
+  <div class="module" style="margin-top:24px"><h2>12 derniers mois</h2>
+    {% if history %}
+      <div class="rv-bars">{% for h in history %}<div style="height:{{ h.pct }}%" title="{{ h.m|date:'M Y' }} : {{ h.t|floatformat:2 }} $"></div>{% endfor %}</div>
+      <div class="rv-labels">{% for h in history %}<span>{{ h.m|date:"M" }}<br>{{ h.t|floatformat:0 }} $</span>{% endfor %}</div>
+    {% else %}<p>Pas encore de paiement enregistré.</p>{% endif %}
+  </div>
+
+  <div class="module" style="margin-top:24px"><h2>Derniers paiements</h2>
+    <table style="width:100%"><thead><tr><th>Date</th><th>Client</th><th>Origine</th><th>Description</th><th style="text-align:right">Montant</th></tr></thead>
+      <tbody>{% for p in recent %}<tr><td>{{ p.created_at|date:"Y-m-d H:i" }}</td><td>{{ p.user|default:"—" }}</td><td>{{ p.get_source_display }}</td><td>{{ p.description|truncatechars:50 }}</td><td style="text-align:right">{{ p.amount }} $</td></tr>{% empty %}<tr><td colspan="5">Aucun paiement.</td></tr>{% endfor %}</tbody></table>
+    <p><a href="{% url 'admin:billing_payment_changelist' %}">Tous les paiements</a> · <a href="{% url 'admin:solutions_quoterequest_changelist' %}">Demandes de devis</a> · <a href="{% url 'admin:billing_subscription_changelist' %}">Abonnements</a></p>
+  </div>
+</div>
+{% endblock %}

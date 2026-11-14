@@ -1,0 +1,27 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Paiements et factures" %}{% endblock %}
+{% block dash_content %}
+<h1>{% trans "Paiements et factures" %}</h1>
+<h2>{% trans "Factures" %}</h2>
+{% if invoices %}
+<div class="table-wrap"><table class="responsive">
+  <thead><tr><th>{% trans "Numéro" %}</th><th>{% trans "Date" %}</th><th>{% trans "Description" %}</th><th class="num">{% trans "Total" %}</th><th></th></tr></thead>
+  <tbody>{% for i in invoices %}<tr>
+    <td data-label="{% trans "Numéro" %}">{{ i.number }}</td><td data-label="{% trans "Date" %}">{{ i.issued_at|date:"Y-m-d" }}</td>
+    <td data-label="{% trans "Description" %}">{{ i.payment.description|truncatechars:60 }}</td>
+    <td class="num" data-label="{% trans "Total" %}">{{ i.total }} {{ i.currency|upper }}</td>
+    <td><a class="btn secondary small" href="{% url 'billing:invoice_pdf' i.number %}">PDF</a></td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">{% trans "Aucune facture." %}</p>{% endif %}
+<h2 style="margin-top:28px">{% trans "Historique des paiements" %}</h2>
+{% if payments %}
+<div class="table-wrap"><table class="responsive">
+  <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Description" %}</th><th>{% trans "Type" %}</th><th class="num">{% trans "Montant" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+  <tbody>{% for p in payments %}<tr>
+    <td data-label="{% trans "Date" %}">{{ p.created_at|date:"Y-m-d" }}</td><td data-label="{% trans "Description" %}">{{ p.description|truncatechars:60 }}</td>
+    <td data-label="{% trans "Type" %}">{{ p.get_kind_display }}</td><td class="num" data-label="{% trans "Montant" %}">{{ p.amount }} {{ p.currency|upper }}</td>
+    <td data-label="{% trans "Statut" %}">{{ p.get_status_display }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">{% trans "Aucun paiement." %}</p>{% endif %}
+{% endblock %}

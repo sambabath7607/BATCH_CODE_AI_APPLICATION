@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Support" %}{% endblock %}
+{% block dash_content %}
+<div class="row between"><h1 style="margin:0">{% trans "Support" %}</h1><a class="btn" href="{% url 'support:new' %}">+ {% trans "Nouveau ticket" %}</a></div>
+{% if tickets %}
+<div class="table-wrap"><table class="responsive">
+  <thead><tr><th>{% trans "Ticket" %}</th><th>{% trans "Sujet" %}</th><th>{% trans "Statut" %}</th><th>{% trans "Mis à jour" %}</th></tr></thead>
+  <tbody>{% for t in tickets %}<tr>
+    <td data-label="{% trans "Ticket" %}"><a href="{{ t.get_absolute_url }}">{{ t.number }}</a></td><td data-label="{% trans "Sujet" %}">{{ t.subject }}</td>
+    <td data-label="{% trans "Statut" %}">{% if t.status == "answered" %}<span class="pill success">{% elif t.status == "closed" %}<span class="pill muted">{% else %}<span class="pill info">{% endif %}{{ t.get_status_display }}</span></td>
+    <td data-label="{% trans "Mis à jour" %}">{{ t.updated_at|date:"Y-m-d H:i" }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">{% trans "Aucun ticket. Une question ? Ouvrez un ticket : nous répondons rapidement." %}</p>{% endif %}
+{% endblock %}

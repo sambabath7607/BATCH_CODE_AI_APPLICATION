@@ -1,0 +1,68 @@
+{% load i18n static platform_ui %}{% url_or_empty 'solutions:home' as u_solutions %}{% url_or_empty 'solutions:pricing' as u_pricing %}{% url_or_empty 'content:docs' as u_docs %}{% url_or_empty 'dashboard:home' as u_dash %}
+<header class="site-header" id="site-header">
+  <div class="container bar">
+    <a class="brand" href="{% url 'pages:home' %}" aria-label="{% trans "Batch Code IA, accueil" %}">
+      <img src="{% static 'img/favicon.svg' %}" alt="" width="28" height="28"><span>BATCH CODE IA</span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel" aria-label="{% trans "Menu" %}">
+      {% include "components/icon.html" with name="menu" %}
+    </button>
+    <div class="nav-panel" id="nav-panel">
+      <nav class="nav-main" aria-label="{% trans "Navigation principale" %}">
+        {% for d in DIVISIONS %}
+          <details class="nav-group">
+            <summary>{{ d.name|cut:"Batch " }} {% include "components/icon.html" with name="chevron-down" %}</summary>
+            <div class="mega">
+              {% for item in d.menu %}{% menu_url item as item_url %}
+                <a href="{{ item_url }}">{% include "components/icon.html" with name=item.icon %}<span><b>{{ item.label }}</b><small>{{ item.description }}</small></span></a>
+              {% endfor %}
+              {% url d.url_name as d_url %}
+              <a class="mega-foot" href="{{ d_url }}">{% include "components/icon.html" with name=d.icon %}<span><b>{% blocktrans with name=d.name %}Découvrir {{ name }}{% endblocktrans %}</b><small>{{ d.tagline }}</small></span></a>
+            </div>
+          </details>
+        {% endfor %}
+        {% if u_solutions %}<a class="nav-link" href="{{ u_solutions }}" {% if request.path == u_solutions %}aria-current="page"{% endif %}>Solutions</a>{% endif %}
+        {% if u_pricing %}<a class="nav-link" href="{{ u_pricing }}" {% if request.path == u_pricing %}aria-current="page"{% endif %}>{% trans "Tarifs" %}</a>{% endif %}
+      </nav>
+      <div class="nav-end">
+        {% if u_docs %}<a class="nav-link" href="{{ u_docs }}">{% trans "Documentation" %}</a>{% endif %}
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-pressed="false"
+                data-label-light="{% trans "Passer au mode clair" %}" data-label-dark="{% trans "Passer au mode sombre" %}">
+          <span class="icon-sun">{% include "components/icon.html" with name="sun" %}</span><span class="icon-moon">{% include "components/icon.html" with name="moon" %}</span>
+        </button>
+        {% if user.is_authenticated %}
+          <details class="account">
+            <summary class="icon-btn" aria-label="{% trans "Mon compte" %}"><span class="avatar">{{ user.username|slice:":2" }}</span>{% if unread_notifications %}<span class="badge">{{ unread_notifications }}</span>{% endif %}</summary>
+            <div class="menu">
+              <span class="small muted" style="padding:6px 12px">{{ user.get_full_name|default:user.username }}</span>
+              <a href="{{ u_dash }}">{% trans "Tableau de bord" %}</a>
+              <a href="{% url 'dashboard:client' %}">{% trans "Espace client" %}</a>
+              <a href="{% url 'academy:dashboard' %}">{% trans "Espace étudiant" %}</a>
+              {% if user.is_instructor %}<a href="{% url 'courses:instructor_dashboard' %}">{% trans "Espace professeur" %}</a>{% endif %}
+              {% if user.is_platform_admin %}
+                <hr>
+                <a href="{% url 'revenue_dashboard' %}">{% trans "Revenus et analytics" %}</a>
+                <a href="{% url 'analytics:admin_overview' %}">{% trans "Cours et professeurs" %}</a>
+                <a href="{% url 'analytics:admin_dashboard' %}">{% trans "Statistiques" %}</a>
+                <a href="{% url 'admin:index' %}">{% trans "Administration" %}</a>
+              {% endif %}
+              <hr>
+              <a href="{% url 'notifications:list' %}">{% trans "Notifications" %}{% if unread_notifications %} <span class="badge">{{ unread_notifications }}</span>{% endif %}</a>
+              <a href="{% url 'chat:inbox' %}">{% trans "Messages" %}</a>
+              <a href="{% url 'live:schedule' %}">{% trans "Séances en direct" %}</a>
+              <a href="{% url 'marketplace:wishlist' %}">{% trans "Mes favoris" %}</a>
+              <a href="{% url 'marketplace:orders' %}">{% trans "Mes achats" %}</a>
+              <a href="{% url 'marketplace:licenses' %}">{% trans "Mes licences" %}</a>
+              <a href="{% url 'accounts:profile' %}">{% trans "Mon profil" %}</a>
+              <form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link" type="submit">{% trans "Déconnexion" %}</button></form>
+            </div>
+          </details>
+          <a class="btn small" href="{{ u_dash }}">{% trans "Tableau de bord" %}</a>
+        {% else %}
+          <a class="nav-link" href="{% url 'login' %}">{% trans "Se connecter" %}</a>
+          <a class="btn small" href="{% url 'accounts:signup' %}">{% trans "Commencer" %}</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>

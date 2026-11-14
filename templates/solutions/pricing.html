@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Tarifs" %}{% endblock %}
+{% block meta_description %}{% trans "Les tarifs de Batch Code IA : abonnements aux logiciels, aux agents IA et à l'Academy, et forfaits de services (sites, applications, agents, automatisations)." %}{% endblock %}
+{% block content %}
+<div class="page-head" style="max-width:none">
+  <span class="eyebrow">{{ BRAND_POSITIONING }}</span>
+  <h1>{% trans "Tarifs" %}</h1>
+  <p class="muted">{% trans "Des prix clairs. Abonnez-vous à un logiciel, un agent IA ou à toute l'Academy, ou réservez un forfait de service avec un acompte." %}</p>
+  <nav class="cluster" aria-label="{% trans "Divisions" %}">{% for d in DIVISIONS %}<a class="btn secondary small" href="#{{ d.code }}">{{ d.name }}</a>{% endfor %}</nav>
+</div>
+
+{% for s in sections %}{% with d=s.division %}
+<section class="section" style="margin-top:64px" id="{{ d.code }}" data-division="{{ d.code }}" aria-labelledby="pricing-{{ d.code }}">
+  <div class="section-head"><div><span class="eyebrow">{{ d.name }}</span><h2 id="pricing-{{ d.code }}" style="margin:6px 0 0">{{ d.tagline }}</h2></div></div>
+  {% if s.plans %}
+    <h3>{% trans "Abonnements" %}</h3>
+    <div class="pricing">{% for plan in s.plans %}{% include "billing/_plan_card.html" %}{% endfor %}</div>
+  {% endif %}
+  {% if s.packages %}
+    <h3 style="margin-top:28px">{% trans "Forfaits de services" %}</h3>
+    <div class="pricing">{% for package in s.packages %}{% include "solutions/_package_card.html" %}{% endfor %}</div>
+  {% endif %}
+</section>
+{% endwith %}{% empty %}
+<p class="muted">{% trans "Les tarifs seront publiés très bientôt. Demandez un devis en attendant." %}</p>
+{% endfor %}
+
+<section class="section" style="margin-top:72px">
+  <h2>{% trans "Questions fréquentes" %}</h2>
+  <div class="grid-2">
+    <div class="card"><h3>{% trans "Puis-je annuler mon abonnement ?" %}</h3><p class="muted" style="margin:0">{% trans "Oui, à tout moment depuis votre espace client. Il reste actif jusqu'à la fin de la période payée." %}</p></div>
+    <div class="card"><h3>{% trans "Comment se passe un forfait ?" %}</h3><p class="muted" style="margin:0">{% trans "Vous payez l'acompte en ligne, nous vous contactons sous 2 jours ouvrables pour démarrer. Le solde est payable à la livraison." %}</p></div>
+    <div class="card"><h3>{% trans "Le paiement est-il sécurisé ?" %}</h3><p class="muted" style="margin:0">{% trans "Oui : le paiement se fait sur la page sécurisée de Stripe. Nous ne voyons ni ne gardons jamais votre numéro de carte." %}</p></div>
+    <div class="card"><h3>{% trans "Recevrai-je une facture ?" %}</h3><p class="muted" style="margin:0">{% trans "Oui, chaque paiement crée une facture téléchargeable en PDF dans votre espace client." %}</p></div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div><h2 style="margin:0 0 6px">{% trans "Un projet sur mesure ?" %}</h2><p class="muted" style="margin:0">{% trans "Décrivez votre besoin : nous répondons avec une proposition claire, un prix et un délai." %}</p></div>
+  <a class="btn large" href="{% url 'solutions:quote' %}">{% trans "Demander un devis" %}</a>
+</section>
+{% endblock %}

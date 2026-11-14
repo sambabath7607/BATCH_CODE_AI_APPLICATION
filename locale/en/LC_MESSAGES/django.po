@@ -3357,7 +3357,6 @@ msgstr "Loading SQLite…"
 msgid "Requête exécutée (rien à afficher)."
 msgstr "Query executed (nothing to display)."
 
-
 msgid "Administrateur"
 msgstr "Administrator"
 
@@ -3376,18 +3375,21 @@ msgstr "3 days in a row"
 msgid "Terminer 3 cours"
 msgstr "Complete 3 courses"
 
+#, python-format
 msgid "Sur chaque inscription, 80 % du prix revient au professeur choisi par l'étudiant ; 20 % reviennent à la plateforme."
 msgstr "On each enrolment, 80% of the price goes to the teacher the student chose; 20% goes to the platform."
 
 msgid "Votre cadeau a été activé"
 msgstr "Your gift has been redeemed"
 
+#, python-format
 msgid "%(user)s a activé « %(title)s »."
 msgstr "%(user)s redeemed “%(title)s”."
 
 msgid "Place activée"
 msgstr "Seat activated"
 
+#, python-format
 msgid "%(user)s a rejoint « %(title)s »."
 msgstr "%(user)s joined “%(title)s”."
 
@@ -3397,54 +3399,73 @@ msgstr "Share the gift link with the person of your choice."
 msgid "Votre licence d'équipe est active"
 msgstr "Your team licence is active"
 
+#, python-format
 msgid "%(seats)s places à distribuer pour « %(title)s »."
 msgstr "%(seats)s seats to hand out for “%(title)s”."
 
+#, python-format
 msgid "Pour l'activer : %(link)s"
 msgstr "To redeem it: %(link)s"
 
+#, python-format
 msgid "%(giver)s vous offre une formation"
 msgstr "%(giver)s is giving you a course"
 
+#, python-format
 msgid "%(owner)s vous invite à suivre une formation"
 msgstr "%(owner)s invites you to take a course"
 
-msgid "%(owner)s%(team)s vous invite à suivre « %(title)s » sur Batch Code IA.\n\nPour activer votre place : %(link)s"
-msgstr "%(owner)s%(team)s invites you to take “%(title)s” on Batch Code IA.\n\nTo activate your seat: %(link)s"
+#, python-format
+msgid ""
+"%(owner)s%(team)s vous invite à suivre « %(title)s » sur Batch Code IA.\n"
+"\n"
+"Pour activer votre place : %(link)s"
+msgstr ""
+"%(owner)s%(team)s invites you to take “%(title)s” on Batch Code IA.\n"
+"\n"
+"To activate your seat: %(link)s"
 
+#, python-format
 msgid "Commande %(number)s confirmée"
 msgstr "Order %(number)s confirmed"
 
 msgid "Vos cours sont disponibles dans « Mes cours »."
 msgstr "Your courses are available in “My courses”."
 
+#, python-format
 msgid "Remboursement de la commande %(number)s"
 msgstr "Refund for order %(number)s"
 
 msgid "Votre remboursement est accepté ; il apparaît sur votre carte sous quelques jours."
 msgstr "Your refund has been approved; it will appear on your card within a few days."
 
+#, python-format
 msgid "Demande de remboursement %(number)s refusée"
 msgstr "Refund request %(number)s declined"
 
 msgid "Voir nos conditions de remboursement."
 msgstr "See our refund policy."
 
+#, python-format
 msgid "Nouvelle vente : %(title)s"
 msgstr "New sale: %(title)s"
 
+#, python-format
 msgid "Vous gagnez %(amount)s $ sur cette vente."
 msgstr "You earn $%(amount)s on this sale."
 
+#, python-format
 msgid "Demande de remboursement %(number)s"
 msgstr "Refund request %(number)s"
 
+#, python-format
 msgid "Reprise de virement à faire : %(number)s"
 msgstr "Transfer reversal needed: %(number)s"
 
 msgid "Le virement au professeur n'a pas pu être annulé automatiquement : à régler dans Stripe."
 msgstr "The teacher's transfer could not be reversed automatically: handle it in Stripe."
 
+#, python-format
 msgid "Remboursement : %(title)s"
 msgstr "Refund: %(title)s"
 
@@ -3457,6 +3478,7 @@ msgstr "No reason given."
 msgid "Versement envoyé"
 msgstr "Payout sent"
 
+#, python-format
 msgid "%(due)s $ pour « %(title)s » (%(number)s)."
 msgstr "$%(due)s for “%(title)s” (%(number)s)."
 
@@ -3469,18 +3491,21 @@ msgstr "Your next sales will be paid out to your Stripe account."
 msgid "Accès suspendu"
 msgstr "Access suspended"
 
+#, python-format
 msgid "Les mensualités de %(number)s n'ont pas pu être prélevées. Contactez-nous pour régulariser."
 msgstr "The instalments for %(number)s could not be collected. Contact us to sort it out."
 
 msgid "Paiement terminé"
 msgstr "Payment complete"
 
+#, python-format
 msgid "Dernière mensualité reçue pour %(number)s. Merci!"
 msgstr "Final instalment received for %(number)s. Thank you!"
 
 msgid "Mensualité refusée"
 msgstr "Instalment declined"
 
+#, python-format
 msgid "Le paiement de %(number)s a échoué. Mettez à jour votre carte pour garder votre accès."
 msgstr "The payment for %(number)s failed. Update your card to keep your access."
 
@@ -3493,36 +3518,45 @@ msgstr "Your progress is kept if you subscribe again."
 msgid "Les cours « Notions de base » sont ouverts."
 msgstr "The “Basics” courses are now open."
 
+#, python-format
 msgid "Nouveau message de %(user)s"
 msgstr "New message from %(user)s"
 
+#, python-format
 msgid "Reprenez votre cours : %(title)s"
 msgstr "Pick up your course again: %(title)s"
 
 msgid "Quelques minutes aujourd'hui suffisent pour avancer."
 msgstr "A few minutes today is enough to make progress."
 
+#, python-format
 msgid "Cours à valider : %(title)s"
 msgstr "Course to review: %(title)s"
 
+#, python-format
 msgid "Proposé par %(user)s."
 msgstr "Submitted by %(user)s."
 
+#, python-format
 msgid "Candidature : %(user)s → %(title)s"
 msgstr "Application: %(user)s → %(title)s"
 
+#, python-format
 msgid "Devoir corrigé : %(title)s"
 msgstr "Assignment graded: %(title)s"
 
+#, python-format
 msgid "Note : %(score)s / 100"
 msgstr "Score: %(score)s / 100"
 
+#, python-format
 msgid "Cours validé : %(title)s"
 msgstr "Course approved: %(title)s"
 
 msgid "Votre cours est publié."
 msgstr "Your course is published."
 
+#, python-format
 msgid "Cours refusé : %(title)s"
 msgstr "Course declined: %(title)s"
 
@@ -3532,41 +3566,60 @@ msgstr "See the team's comments."
 msgid "Le responsable de la formation peut maintenant vous affecter des leçons."
 msgstr "The course lead can now assign you lessons."
 
+#, python-format
 msgid "Nouveau professeur : %(user)s"
 msgstr "New teacher: %(user)s"
 
+#, python-format
 msgid "Affectez-lui des leçons dans « %(title)s »."
 msgstr "Assign them lessons in “%(title)s”."
 
+#, python-format
 msgid "Candidature acceptée : %(title)s"
 msgstr "Application accepted: %(title)s"
 
+#, python-format
 msgid "Candidature refusée : %(title)s"
 msgstr "Application declined: %(title)s"
 
+#, python-format
 msgid "Analyse de vos résultats : %(title)s"
 msgstr "Analysis of your results: %(title)s"
 
+#, python-format
 msgid "Inscription : %(user)s"
 msgstr "Booking: %(user)s"
 
+#, python-format
 msgid "Nouvelle séance : %(title)s"
 msgstr "New session: %(title)s"
 
+#, python-format
 msgid "Séance annulée : %(title)s"
 msgstr "Session cancelled: %(title)s"
 
+#, python-format
 msgid "Votre séance commence bientôt : %(title)s"
 msgstr "Your session starts soon: %(title)s"
 
+#, python-format
 msgid "Séance dans moins d'une heure : %(title)s"
 msgstr "Session in less than an hour: %(title)s"
 
 msgid "Batch Code IA · confirmez votre courriel"
 msgstr "Batch Code IA · confirm your email"
 
-msgid "Bonjour %(user)s,\n\nConfirmez votre adresse courriel en ouvrant ce lien (valide 3 jours) :\n%(link)s\n"
-msgstr "Hello %(user)s,\n\nConfirm your email address by opening this link (valid for 3 days):\n%(link)s\n"
+#, python-format
+msgid ""
+"Bonjour %(user)s,\n"
+"\n"
+"Confirmez votre adresse courriel en ouvrant ce lien (valide 3 jours) :\n"
+"%(link)s\n"
+msgstr ""
+"Hello %(user)s,\n"
+"\n"
+"Confirm your email address by opening this link (valid for 3 days):\n"
+"%(link)s\n"
 
 msgid "Bienvenue sur Batch Code IA"
 msgstr "Welcome to Batch Code IA"
@@ -3574,30 +3627,38 @@ msgstr "Welcome to Batch Code IA"
 msgid "Votre compte est prêt."
 msgstr "Your account is ready."
 
+#, python-format
 msgid "Cours terminé : %(title)s"
 msgstr "Course completed: %(title)s"
 
 msgid "Bravo! Votre certificat est disponible."
 msgstr "Well done! Your certificate is available."
 
+#, python-format
 msgid "Nouveau devoir à corriger : %(title)s"
 msgstr "New assignment to grade: %(title)s"
 
+#, python-format
 msgid "%(user)s a rendu son devoir."
 msgstr "%(user)s submitted their assignment."
 
+#, python-format
 msgid "Nouveau badge : %(name)s"
 msgstr "New badge: %(name)s"
 
+#, python-format
 msgid "Réponse à votre question : %(title)s"
 msgstr "Reply to your question: %(title)s"
 
+#, python-format
 msgid "Nouvelle question : %(title)s"
 msgstr "New question: %(title)s"
 
+#, python-format
 msgid "Nouvelle réponse : %(title)s"
 msgstr "New reply: %(title)s"
 
+#, python-format
 msgid "Salle : %(url)s"
 msgstr "Room: %(url)s"
 
@@ -3616,6 +3677,7 @@ msgstr "In Google Calendar, Outlook or Apple Calendar, add a calendar by URL and
 msgid "Adresse de mon calendrier"
 msgstr "My calendar address"
 
+#, python-format
 msgid "Enregistrement disponible : %(title)s"
 msgstr "Recording available: %(title)s"
 
@@ -3736,9 +3798,11 @@ msgstr "Learn. Code. Innovate with AI."
 msgid "Formations en programmation et en intelligence artificielle : cours pratiques, quiz corrigés, éditeur de code intégré et assistant Batch AI."
 msgstr "Programming and artificial intelligence courses: hands-on lessons, instantly graded quizzes, a built-in code editor and the Batch AI assistant."
 
+#, python-format
 msgid "Sur chaque inscription, 80 %% du prix revient au professeur choisi par l'étudiant ; 20 %% reviennent à la plateforme."
 msgstr "On each enrolment, 80%% of the price goes to the teacher the student chose; 20%% goes to the platform."
 
+#, python-format
 msgid "Seuil de réussite (%%)"
 msgstr "Pass mark (%%)"
 
@@ -3775,6 +3839,7 @@ msgstr "courses on the platform"
 msgid "professeurs inscrits"
 msgstr "registered teachers"
 
+#, python-format
 msgid "professeurs en ligne (actifs depuis moins de %(m)s min)"
 msgstr "teachers online (active in the last %(m)s min)"
 
@@ -3787,9 +3852,11 @@ msgstr "Online"
 msgid "maintenant"
 msgstr "now"
 
+#, python-format
 msgid "il y a %(since)s"
 msgstr "%(since)s ago"
 
+#, python-format
 msgid "connexion il y a %(since)s"
 msgstr "signed in %(since)s ago"
 
@@ -3871,8 +3938,15 @@ msgstr "Send the link"
 msgid "Batch Code IA · réinitialisation du mot de passe"
 msgstr "Batch Code IA · password reset"
 
-msgid "Bonjour %(user)s,\n\nVous avez demandé à changer votre mot de passe sur Batch Code IA. Ouvrez ce lien pour en choisir un nouveau :"
-msgstr "Hello %(user)s,\n\nYou asked to change your password on Batch Code IA. Open this link to choose a new one:"
+#, python-format
+msgid ""
+"Bonjour %(user)s,\n"
+"\n"
+"Vous avez demandé à changer votre mot de passe sur Batch Code IA. Ouvrez ce lien pour en choisir un nouveau :"
+msgstr ""
+"Hello %(user)s,\n"
+"\n"
+"You asked to change your password on Batch Code IA. Open this link to choose a new one:"
 
 msgid "Votre certificat sera disponible quand tous vos devoirs auront été corrigés et réussis."
 msgstr "Your certificate will be available once all your assignments have been graded and passed."
@@ -3880,6 +3954,7 @@ msgstr "Your certificate will be available once all your assignments have been g
 msgid "Toutes vos leçons sont terminées. Votre certificat sera disponible quand ces devoirs auront été corrigés et réussis :"
 msgstr "All your lessons are complete. Your certificate will be available once these assignments have been graded and passed:"
 
+#, python-format
 msgid "Il faut au moins %(pass_mark)s / 100 pour réussir ce devoir. Corrigez votre réponse et renvoyez-la : votre professeur la corrigera de nouveau."
 msgstr "You need at least %(pass_mark)s / 100 to pass this assignment. Revise your answer and send it again: your teacher will grade it again."
 
@@ -3891,3 +3966,2677 @@ msgstr "Too many requests in a short time. Please try again in an hour."
 
 msgid "Programme du cours"
 msgstr "Course outline"
+
+msgid "Recommandés"
+msgstr "Recommended"
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Ordre d'affichage sur le site : 1 en premier. Si une autre formation a déjà ce numéro, elle prend l'ancien numéro de celle-ci (les deux s'échangent)."
+msgstr "Display order on the site: 1 comes first. If another course already has this number, it takes this course's former number (the two are swapped)."
+
+msgid "Identifiant"
+msgstr "Identifier"
+
+msgid "Nom"
+msgstr "Name"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Rôle système"
+msgstr "System role"
+
+msgid "rôle"
+msgstr "role"
+
+msgid "rôles"
+msgstr "roles"
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "Entreprise"
+msgstr "Company"
+
+msgid "Poste"
+msgstr "Job title"
+
+msgid "Téléphone"
+msgstr "Phone"
+
+msgid "Pays"
+msgstr "Country"
+
+msgid "Site web"
+msgstr "Website"
+
+msgid "Recevoir les nouveautés par courriel"
+msgstr "Receive news by email"
+
+msgid "profil"
+msgstr "profile"
+
+msgid "profils"
+msgstr "profiles"
+
+msgid "Utilisateur"
+msgstr "User"
+
+msgid "Client"
+msgstr "Customer"
+
+msgid "Super-administrateur"
+msgstr "Super administrator"
+
+msgid "Rôles supplémentaires"
+msgstr "Additional roles"
+
+msgid "Rôles ajoutés au rôle principal (ex. un étudiant qui devient client)."
+msgstr "Roles added to the main role (e.g. a student who becomes a customer)."
+
+msgid "Groupe de permissions"
+msgstr "Permission group"
+
+msgid "Vous n'avez pas accès à cette page."
+msgstr "You do not have access to this page."
+
+msgid "Agents, copilotes et solutions d'intelligence artificielle"
+msgstr "AI agents, copilots and solutions"
+
+msgid "Des agents IA spécialisés, des copilotes et des assistants intelligents qui travaillent pour votre entreprise."
+msgstr "Specialized AI agents, copilots and smart assistants that work for your business."
+
+msgid "SaaS, applications, outils et API"
+msgstr "SaaS, applications, tools and APIs"
+
+msgid "Des logiciels prêts à l'emploi et des applications sur mesure pour les entreprises et les développeurs."
+msgstr "Ready-to-use software and custom applications for businesses and developers."
+
+msgid "Workflows, intégrations et automatisation avec l'IA"
+msgstr "Workflows, integrations and AI automation"
+
+msgid "Automatisez les tâches répétitives et connectez vos services entre eux, avec ou sans IA."
+msgstr "Automate repetitive tasks and connect your services, with or without AI."
+
+msgid "Formations en programmation, IA, DevOps et automatisation"
+msgstr "Courses in programming, AI, DevOps and automation"
+
+msgid "Des formations pratiques, des parcours professionnels et des projets concrets pour apprendre à coder."
+msgstr "Hands-on courses, career paths and real projects to learn how to code."
+
+msgid "Agents d'intelligence artificielle"
+msgstr "Artificial intelligence agents"
+
+msgid "Copilotes IA"
+msgstr "AI copilots"
+
+msgid "Assistants intelligents"
+msgstr "Smart assistants"
+
+msgid "Agents spécialisés pour les entreprises"
+msgstr "Specialized agents for businesses"
+
+msgid "Solutions IA personnalisées"
+msgstr "Custom AI solutions"
+
+msgid "Applications web"
+msgstr "Web applications"
+
+msgid "SaaS"
+msgstr "SaaS"
+
+msgid "Outils pour entreprises"
+msgstr "Business tools"
+
+msgid "Outils pour développeurs"
+msgstr "Developer tools"
+
+msgid "APIs"
+msgstr "APIs"
+
+msgid "Produits logiciels"
+msgstr "Software products"
+
+msgid "Automatisation des processus"
+msgstr "Process automation"
+
+msgid "Workflows"
+msgstr "Workflows"
+
+msgid "Intégrations"
+msgstr "Integrations"
+
+msgid "Automatisation avec IA"
+msgstr "AI automation"
+
+msgid "Automatisation des tâches répétitives"
+msgstr "Automation of repetitive tasks"
+
+msgid "Connexion entre différents services"
+msgstr "Connecting different services"
+
+msgid "Formation Python"
+msgstr "Python course"
+
+msgid "Formation Django"
+msgstr "Django course"
+
+msgid "Formation IA"
+msgstr "AI course"
+
+msgid "Formation DevOps"
+msgstr "DevOps course"
+
+msgid "Formation automatisation"
+msgstr "Automation course"
+
+msgid "Formation programmation"
+msgstr "Programming course"
+
+msgid "Parcours professionnels"
+msgstr "Career paths"
+
+msgid "Projets pratiques"
+msgstr "Hands-on projects"
+
+msgid "Des agents autonomes qui exécutent des tâches complètes."
+msgstr "Autonomous agents that carry out complete tasks."
+
+msgid "Des copilotes qui assistent vos équipes au quotidien."
+msgstr "Copilots that help your teams every day."
+
+msgid "Des solutions IA conçues sur mesure pour votre métier."
+msgstr "AI solutions tailored to your business."
+
+msgid "Des logiciels en ligne par abonnement."
+msgstr "Online software by subscription."
+
+msgid "Des applications web conçues pour vos besoins."
+msgstr "Web applications built for your needs."
+
+msgid "Des outils qui accélèrent le travail des développeurs."
+msgstr "Tools that speed up developers' work."
+
+msgid "Des API fiables pour connecter vos services."
+msgstr "Reliable APIs to connect your services."
+
+msgid "Des enchaînements d'actions déclenchés automatiquement."
+msgstr "Sequences of actions triggered automatically."
+
+msgid "Vos processus d'entreprise, sans saisie manuelle."
+msgstr "Your business processes, without manual data entry."
+
+msgid "Des automatisations qui comprennent et décident grâce à l'IA."
+msgstr "Automations that understand and decide with AI."
+
+msgid "Les bases solides de la programmation."
+msgstr "Solid programming foundations."
+
+msgid "Le langage le plus utilisé en IA et en automatisation."
+msgstr "The most used language in AI and automation."
+
+msgid "Créer des applications web professionnelles."
+msgstr "Build professional web applications."
+
+msgid "Comprendre et utiliser l'intelligence artificielle."
+msgstr "Understand and use artificial intelligence."
+
+msgid "Déployer, automatiser et surveiller des applications."
+msgstr "Deploy, automate and monitor applications."
+
+msgid "Automatiser son travail avec du code."
+msgstr "Automate your work with code."
+
+msgid "Format d'image non accepté (JPG, PNG, WebP ou GIF)."
+msgstr "Image format not accepted (JPG, PNG, WebP or GIF)."
+
+msgid "Type de fichier non accepté."
+msgstr "File type not accepted."
+
+#, python-format
+msgid "Fichier trop lourd (%(max)s Mo au plus)."
+msgstr "File too large (%(max)s MB maximum)."
+
+msgid "Ce fichier n'est pas une image valide."
+msgstr "This file is not a valid image."
+
+msgid "Ce fichier n'est pas un PDF valide."
+msgstr "This file is not a valid PDF."
+
+msgid "Sessions"
+msgstr "Sessions"
+
+msgid "Sessions de formation"
+msgstr "Training sessions"
+
+msgid "Coordonnées"
+msgstr "Contact details"
+
+msgid "Changer mon mot de passe"
+msgstr "Change my password"
+
+msgid "Changez votre mot de passe ; les autres appareils restent connectés jusqu'à leur prochaine connexion."
+msgstr "Change your password; other devices stay signed in until their next sign-in."
+
+msgid "Fin"
+msgstr "End"
+
+msgid "Inscriptions jusqu'au"
+msgstr "Registration until"
+
+msgid "Votre place est réservée."
+msgstr "Your seat is reserved."
+
+msgid "Mon espace de la session"
+msgstr "My session space"
+
+msgid "Payer et réserver ma place"
+msgstr "Pay and reserve my seat"
+
+msgid "Réserver ma place"
+msgstr "Reserve my seat"
+
+msgid "Vous serez redirigé vers le paiement sécurisé. Votre place est retenue 30 minutes pendant le paiement."
+msgstr "You will be redirected to secure payment. Your seat is held for 30 minutes during payment."
+
+msgid "Se connecter pour réserver"
+msgstr "Sign in to reserve"
+
+msgid "Les inscriptions sont fermées."
+msgstr "Registration is closed."
+
+msgid "Vous êtes sur la liste d'attente. Si une place se libère, vous serez prévenu par courriel."
+msgstr "You are on the waiting list. If a seat opens up, you will be notified by email."
+
+msgid "Rejoindre la liste d'attente"
+msgstr "Join the waiting list"
+
+msgid "Se connecter pour rejoindre la liste d'attente"
+msgstr "Sign in to join the waiting list"
+
+msgid "Espace des participants"
+msgstr "Participants' space"
+
+msgid "Mes sessions"
+msgstr "My sessions"
+
+msgid "Messages du formateur"
+msgstr "Messages from the instructor"
+
+msgid "Aucun message pour le moment."
+msgstr "No messages yet."
+
+msgid "Documents"
+msgstr "Documents"
+
+msgid "Aucun document pour le moment."
+msgstr "No documents yet."
+
+msgid "Participants"
+msgstr "Participants"
+
+msgid "Payé le"
+msgstr "Paid on"
+
+msgid "Les prochaines sessions de formation en petit groupe, avec un formateur : places limitées, dates de début et inscriptions."
+msgstr "Upcoming small-group training sessions with an instructor: limited seats, start dates and registration."
+
+msgid "Des formations en petit groupe, avec un formateur, à places limitées. Réservez votre place en payant en ligne."
+msgstr "Small-group training with an instructor and limited seats. Reserve your seat by paying online."
+
+msgid "Inscriptions fermées"
+msgstr "Registration closed"
+
+msgid "Voir la session"
+msgstr "View the session"
+
+msgid "Aucune session prévue pour le moment. Revenez bientôt !"
+msgstr "No sessions scheduled yet. Check back soon!"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Mon espace"
+msgstr "My space"
+
+msgid "Vous n'avez pas encore de place réservée."
+msgstr "You have not reserved a seat yet."
+
+msgid "Voir les sessions"
+msgstr "View sessions"
+
+msgid "Liste d'attente"
+msgstr "Waiting list"
+
+msgid "une place vous est gardée : payez-la vite !"
+msgstr "a seat is being held for you: pay for it quickly!"
+
+msgid "Mot de passe changé"
+msgstr "Password changed"
+
+msgid "Votre nouveau mot de passe est enregistré."
+msgstr "Your new password has been saved."
+
+msgid "Retour à la sécurité du compte"
+msgstr "Back to account security"
+
+msgid "Entrez votre mot de passe actuel, puis le nouveau deux fois."
+msgstr "Enter your current password, then the new one twice."
+
+msgid "Changer le mot de passe"
+msgstr "Change password"
+
+msgid "Aller au contenu"
+msgstr "Skip to content"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Tous les produits"
+msgstr "All products"
+
+msgid "Solutions d'automatisation"
+msgstr "Automation solutions"
+
+msgid "Tarifs"
+msgstr "Pricing"
+
+msgid "Documentation"
+msgstr "Documentation"
+
+msgid "Espace client"
+msgstr "Client area"
+
+msgid "Mon apprentissage"
+msgstr "My learning"
+
+msgid "Les composants réutilisables de la plateforme : couleurs, typographie, boutons, cartes, formulaires, navigation, tableaux, badges, modales et notifications."
+msgstr "The platform's reusable components: colors, typography, buttons, cards, forms, navigation, tables, badges, modals and notifications."
+
+msgid "Couleurs des divisions"
+msgstr "Division colors"
+
+msgid "Typographie"
+msgstr "Typography"
+
+msgid "Texte courant · Inter 400. Les textes restent lisibles en mode clair et en mode sombre."
+msgstr "Body text · Inter 400. Text stays readable in light and dark mode."
+
+msgid "Texte secondaire"
+msgstr "Secondary text"
+
+msgid "Boutons"
+msgstr "Buttons"
+
+msgid "Principal"
+msgstr "Primary"
+
+msgid "Secondaire"
+msgstr "Secondary"
+
+msgid "Validation"
+msgstr "Confirm"
+
+msgid "Danger"
+msgstr "Danger"
+
+msgid "Discret"
+msgstr "Subtle"
+
+msgid "Petit"
+msgstr "Small"
+
+msgid "Grand"
+msgstr "Large"
+
+msgid "Désactivé"
+msgstr "Disabled"
+
+msgid "Badges"
+msgstr "Badges"
+
+msgid "Actif"
+msgstr "Active"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Cartes et prix"
+msgstr "Cards and pricing"
+
+msgid "mois"
+msgstr "month"
+
+msgid "Fonction incluse"
+msgstr "Included feature"
+
+msgid "Choisir"
+msgstr "Choose"
+
+msgid "Populaire"
+msgstr "Popular"
+
+msgid "Formulaires"
+msgstr "Forms"
+
+msgid "Nous ne partageons jamais votre courriel."
+msgstr "We never share your email."
+
+msgid "Division"
+msgstr "Division"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "J'accepte d'être recontacté"
+msgstr "I agree to be contacted"
+
+msgid "Tableaux"
+msgstr "Tables"
+
+msgid "Modales et notifications"
+msgstr "Modals and notifications"
+
+msgid "Ouvrir une modale"
+msgstr "Open a modal"
+
+msgid "Afficher une notification"
+msgstr "Show a notification"
+
+msgid "Paiement reçu. Merci !"
+msgstr "Payment received. Thank you!"
+
+msgid "Votre abonnement se termine dans 3 jours."
+msgstr "Your subscription ends in 3 days."
+
+msgid "Le workflow a échoué : une nouvelle tentative est prévue."
+msgstr "The workflow failed: a retry is scheduled."
+
+msgid "Confirmer"
+msgstr "Confirm"
+
+msgid "Fermer"
+msgstr "Close"
+
+msgid "Voulez-vous vraiment annuler cet abonnement ?"
+msgstr "Do you really want to cancel this subscription?"
+
+msgid "Annuler l'abonnement"
+msgstr "Cancel subscription"
+
+msgid "Enregistré."
+msgstr "Saved."
+
+msgid "Fil d'Ariane"
+msgstr "Breadcrumb"
+
+msgid "Demander un devis"
+msgstr "Request a quote"
+
+msgid "Voir les tarifs"
+msgstr "See pricing"
+
+msgid "Nos domaines"
+msgstr "Our areas"
+
+msgid "Ce que nous proposons"
+msgstr "What we offer"
+
+msgid "Un projet en tête ?"
+msgstr "Have a project in mind?"
+
+msgid "Décrivez votre besoin : nous répondons avec une proposition claire, un prix et un délai."
+msgstr "Describe your needs: we reply with a clear proposal, a price and a timeline."
+
+msgid "Une entreprise, quatre divisions"
+msgstr "One company, four divisions"
+
+msgid "domaines"
+msgstr "areas"
+
+msgid "catégorie de produits"
+msgstr "product category"
+
+msgid "catégories de produits"
+msgstr "product categories"
+
+msgid "Accroche"
+msgstr "Tagline"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Lien du produit"
+msgstr "Product link"
+
+msgid "Documentation externe"
+msgstr "External documentation"
+
+msgid "Prix à partir de"
+msgstr "Starting price"
+
+msgid "Précision sur le prix"
+msgstr "Price note"
+
+msgid "Version actuelle"
+msgstr "Current version"
+
+msgid "Mis en avant"
+msgstr "Featured"
+
+msgid "Titre SEO"
+msgstr "SEO title"
+
+msgid "Description SEO"
+msgstr "SEO description"
+
+msgid "produit"
+msgstr "product"
+
+msgid "produits"
+msgstr "products"
+
+msgid "Fonctionnalité"
+msgstr "Feature"
+
+msgid "Icône"
+msgstr "Icon"
+
+msgid "fonctionnalité"
+msgstr "feature"
+
+msgid "fonctionnalités"
+msgstr "features"
+
+msgid "Version"
+msgstr "Version"
+
+msgid "Nouveautés"
+msgstr "What's new"
+
+msgid "Date de sortie"
+msgstr "Release date"
+
+msgid "version"
+msgstr "version"
+
+msgid "versions"
+msgstr "versions"
+
+msgid "Image"
+msgstr "Image"
+
+msgid "Texte alternatif"
+msgstr "Alt text"
+
+msgid "image"
+msgstr "image"
+
+msgid "images"
+msgstr "images"
+
+msgid "Application web"
+msgstr "Web application"
+
+msgid "Outil pour développeurs"
+msgstr "Developer tool"
+
+msgid "Outil pour entreprises"
+msgstr "Business tool"
+
+msgid "Agent IA"
+msgstr "AI agent"
+
+msgid "Automatisation"
+msgstr "Automation"
+
+msgid "Bêta"
+msgstr "Beta"
+
+msgid "Disponible"
+msgstr "Available"
+
+msgid "Abandonné"
+msgstr "Discontinued"
+
+msgid "Facultatif : la documentation interne (/docs/) est reliée automatiquement."
+msgstr "Optional: internal documentation (/docs/) is linked automatically."
+
+msgid "Ex. « par mois », « sur devis », « gratuit en bêta »."
+msgstr "E.g. \"per month\", \"on quote\", \"free during beta\"."
+
+msgid "Un caractère ou un émoji."
+msgstr "One character or emoji."
+
+msgid "Voir les produits"
+msgstr "See products"
+
+msgid "Créer une application sur mesure"
+msgstr "Build a custom application"
+
+msgid "Nos produits"
+msgstr "Our products"
+
+msgid "Les premiers produits arrivent bientôt."
+msgstr "The first products are coming soon."
+
+msgid "Les logiciels de Batch Software : SaaS, applications web, API et outils pour développeurs et entreprises."
+msgstr "Batch Software products: SaaS, web applications, APIs and tools for developers and businesses."
+
+msgid "Produits"
+msgstr "Products"
+
+msgid "Aucun produit ne correspond à votre recherche."
+msgstr "No product matches your search."
+
+msgid "Voir les plans"
+msgstr "See plans"
+
+msgid "Ouvrir le produit"
+msgstr "Open the product"
+
+msgid "Nous contacter"
+msgstr "Contact us"
+
+msgid "Fonctionnalités"
+msgstr "Features"
+
+msgid "Captures d'écran"
+msgstr "Screenshots"
+
+msgid "Plans et tarifs"
+msgstr "Plans and pricing"
+
+msgid "Documentation complète"
+msgstr "Full documentation"
+
+msgid "Historique des versions"
+msgstr "Version history"
+
+#, python-format
+msgid "dès %(price)s $"
+msgstr "from $%(price)s"
+
+msgid "Sur devis"
+msgstr "On quote"
+
+msgid "Mes certificats"
+msgstr "My certificates"
+
+msgid "Obtenu le"
+msgstr "Earned on"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Lien de vérification"
+msgstr "Verification link"
+
+msgid "Terminez un cours pour obtenir votre premier certificat."
+msgstr "Complete a course to earn your first certificate."
+
+msgid "Espace étudiant"
+msgstr "Student area"
+
+msgid "cours terminés"
+msgstr "courses completed"
+
+msgid "Aucun cours en cours."
+msgstr "No courses in progress."
+
+msgid "Trouver une formation"
+msgstr "Find a course"
+
+msgid "Derniers certificats"
+msgstr "Latest certificates"
+
+msgid "formations gratuites"
+msgstr "free courses"
+
+msgid "formations payantes"
+msgstr "paid courses"
+
+msgid "pistes d'apprentissage"
+msgstr "learning tracks"
+
+msgid "Toutes les formations"
+msgstr "All courses"
+
+msgid "Sessions avec un formateur"
+msgstr "Sessions with an instructor"
+
+msgid "Nos professeurs"
+msgstr "Our instructors"
+
+msgid "Des développeurs qui enseignent ce qu'ils pratiquent."
+msgstr "Developers who teach what they practice."
+
+msgid "Les professeurs de Batch Academy et leurs formations."
+msgstr "Batch Academy instructors and their courses."
+
+msgid "Aucun professeur pour le moment."
+msgstr "No instructors yet."
+
+msgid "Ma progression"
+msgstr "My progress"
+
+msgid "Quiz réussis"
+msgstr "Quizzes passed"
+
+msgid "Les formations de cette piste arrivent bientôt."
+msgstr "Courses for this track are coming soon."
+
+msgid "Vue d'ensemble"
+msgstr "Overview"
+
+msgid "Certificats"
+msgstr "Certificates"
+
+#, python-format
+msgid "Bonjour %(name)s"
+msgstr "Hello %(name)s"
+
+#, python-format
+msgid "%(done)s leçons sur %(total)s"
+msgstr "%(done)s of %(total)s lessons"
+
+msgid "Devise"
+msgstr "Currency"
+
+msgid "Période"
+msgstr "Billing period"
+
+msgid "Jours d'essai"
+msgstr "Trial days"
+
+msgid "Avantages"
+msgstr "Benefits"
+
+msgid "Messages IA par mois"
+msgstr "AI messages per month"
+
+msgid "Exécutions d'automatisation par mois"
+msgstr "Automation runs per month"
+
+msgid "Donne accès à toute l'Academy"
+msgstr "Gives access to the whole Academy"
+
+msgid "Prix Stripe (facultatif)"
+msgstr "Stripe price (optional)"
+
+msgid "plan d'abonnement"
+msgstr "subscription plan"
+
+msgid "plans d'abonnement"
+msgstr "subscription plans"
+
+msgid "Fin de la période"
+msgstr "Period end"
+
+msgid "Annulation en fin de période"
+msgstr "Cancel at period end"
+
+msgid "Annulé le"
+msgstr "Canceled on"
+
+msgid "abonnement"
+msgstr "subscription"
+
+msgid "abonnements"
+msgstr "subscriptions"
+
+msgid "Sous-total"
+msgstr "Subtotal"
+
+msgid "Taxes"
+msgstr "Taxes"
+
+msgid "commande"
+msgstr "order"
+
+msgid "commandes"
+msgstr "orders"
+
+msgid "Prix unitaire"
+msgstr "Unit price"
+
+msgid "Quantité"
+msgstr "Quantity"
+
+msgid "ligne de commande"
+msgstr "order line"
+
+msgid "lignes de commande"
+msgstr "order lines"
+
+msgid "Origine"
+msgstr "Source"
+
+msgid "Remboursé"
+msgstr "Refunded"
+
+msgid "Référence Stripe"
+msgstr "Stripe reference"
+
+msgid "paiement"
+msgstr "payment"
+
+msgid "paiements"
+msgstr "payments"
+
+msgid "Numéro"
+msgstr "Number"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Émise le"
+msgstr "Issued on"
+
+msgid "facture"
+msgstr "invoice"
+
+msgid "factures"
+msgstr "invoices"
+
+msgid "Mensuel"
+msgstr "Monthly"
+
+msgid "Annuel"
+msgstr "Yearly"
+
+msgid "Produit"
+msgstr "Product"
+
+msgid "Vide pour un plan de plateforme (ex. Academy tout inclus)."
+msgstr "Empty for a platform plan (e.g. Academy all-access)."
+
+msgid "Liste de textes, un par avantage."
+msgstr "List of texts, one per benefit."
+
+msgid "Vide = illimité (dans la limite du raisonnable)."
+msgstr "Empty = unlimited (within reason)."
+
+msgid "Identifiant price_… créé dans Stripe. Vide : le prix ci-dessus est envoyé à Stripe."
+msgstr "price_… identifier created in Stripe. Empty: the price above is sent to Stripe."
+
+msgid "Incomplet"
+msgstr "Incomplete"
+
+msgid "Essai"
+msgstr "Trial"
+
+msgid "Paiement en retard"
+msgstr "Past due"
+
+msgid "Impayé"
+msgstr "Unpaid"
+
+msgid "Annulé"
+msgstr "Canceled"
+
+msgid "Plan"
+msgstr "Plan"
+
+msgid "Annulée"
+msgstr "Canceled"
+
+msgid "Paiement unique"
+msgstr "One-time payment"
+
+msgid "Acompte"
+msgstr "Deposit"
+
+msgid "Renouvellement"
+msgstr "Renewal"
+
+msgid "Remboursé en partie"
+msgstr "Partially refunded"
+
+msgid "Échoué"
+msgstr "Failed"
+
+msgid "Plateforme (logiciels, services, agents)"
+msgstr "Platform (software, services, agents)"
+
+msgid "Batch Academy (formations)"
+msgstr "Batch Academy (courses)"
+
+msgid "Abonnement « Notions de base »"
+msgstr "\"Basics\" subscription"
+
+msgid "Mensualités"
+msgstr "Installments"
+
+msgid "Paiement reçu"
+msgstr "Payment received"
+
+#, python-format
+msgid "Merci ! Votre commande %(number)s est confirmée : %(items)s."
+msgstr "Thank you! Your order %(number)s is confirmed: %(items)s."
+
+#, python-format
+msgid "Votre abonnement « %(plan)s » est actif."
+msgstr "Your \"%(plan)s\" subscription is active."
+
+msgid "Remboursement effectué"
+msgstr "Refund issued"
+
+#, python-format
+msgid "Un remboursement de %(amount)s $ a été effectué."
+msgstr "A refund of $%(amount)s has been issued."
+
+#, python-format
+msgid "Votre abonnement « %(plan)s » n'est plus actif."
+msgstr "Your \"%(plan)s\" subscription is no longer active."
+
+msgid "Merci ! Votre abonnement est en cours d'activation."
+msgstr "Thank you! Your subscription is being activated."
+
+msgid "Le paiement en ligne n'est pas encore configuré. Contactez-nous pour finaliser votre achat."
+msgstr "Online payment is not set up yet. Contact us to complete your purchase."
+
+msgid "Le paiement n'a pas pu démarrer. Réessayez dans un instant."
+msgstr "The payment could not start. Please try again in a moment."
+
+msgid "Votre abonnement prendra fin à la fin de la période payée."
+msgstr "Your subscription will end at the end of the paid period."
+
+msgid "Votre abonnement continue."
+msgstr "Your subscription continues."
+
+msgid "Abonnez-vous à Academy tout inclus pour ouvrir ce cours."
+msgstr "Subscribe to Academy all-access to open this course."
+
+msgid "Laissez ce champ vide"
+msgstr "Leave this field empty"
+
+msgid "Forfait"
+msgstr "Package"
+
+msgid "Projet sur mesure"
+msgstr "Custom project"
+
+msgid "Décrivez votre besoin en quelques phrases (20 caractères au moins)."
+msgstr "Describe your needs in a few sentences (at least 20 characters)."
+
+msgid "Demande refusée."
+msgstr "Request refused."
+
+msgid "Je ne sais pas"
+msgstr "I don't know"
+
+msgid "Résumé"
+msgstr "Summary"
+
+msgid "Livrables"
+msgstr "Deliverables"
+
+msgid "Prix « à partir de »"
+msgstr "\"Starting at\" price"
+
+msgid "Acompte (%)"
+msgstr "Deposit (%)"
+
+msgid "Délai (jours ouvrables)"
+msgstr "Lead time (business days)"
+
+msgid "forfait de service"
+msgstr "service package"
+
+msgid "forfaits de services"
+msgstr "service packages"
+
+msgid "Budget"
+msgstr "Budget"
+
+msgid "Votre besoin"
+msgstr "Your needs"
+
+msgid "Valeur estimée"
+msgstr "Estimated value"
+
+msgid "Note interne"
+msgstr "Internal note"
+
+msgid "Reçue le"
+msgstr "Received on"
+
+msgid "demande de devis"
+msgstr "quote request"
+
+msgid "demandes de devis"
+msgstr "quote requests"
+
+msgid "Liste de textes, un par livrable."
+msgstr "List of texts, one per deliverable."
+
+msgid "Part payée en ligne pour réserver. 0 = devis seulement."
+msgstr "Share paid online to book. 0 = quote only."
+
+msgid "Nouvelle"
+msgstr "New"
+
+msgid "Contactée"
+msgstr "Contacted"
+
+msgid "Proposition envoyée"
+msgstr "Proposal sent"
+
+msgid "Gagnée"
+msgstr "Won"
+
+msgid "Perdue"
+msgstr "Lost"
+
+msgid "Je ne sais pas encore"
+msgstr "I don't know yet"
+
+msgid "Moins de 2 000 $"
+msgstr "Under $2,000"
+
+msgid "2 000 à 5 000 $"
+msgstr "$2,000 to $5,000"
+
+msgid "5 000 à 15 000 $"
+msgstr "$5,000 to $15,000"
+
+msgid "Plus de 15 000 $"
+msgstr "Over $15,000"
+
+msgid "Le paiement en ligne n'est pas disponible pour le moment. Envoyez-nous une demande de devis."
+msgstr "Online payment is not available right now. Send us a quote request."
+
+msgid "Paiement"
+msgstr "Payment"
+
+msgid "Nous vous contactons sous 2 jours ouvrables pour démarrer votre projet."
+msgstr "We will contact you within 2 business days to start your project."
+
+msgid "Paiement en cours de confirmation"
+msgstr "Payment being confirmed"
+
+msgid "Stripe confirme votre paiement ; cela prend en général quelques secondes. Vous recevrez un courriel."
+msgstr "Stripe is confirming your payment; this usually takes a few seconds. You will receive an email."
+
+msgid "Voir mes commandes"
+msgstr "See my orders"
+
+msgid "Retour à l'accueil"
+msgstr "Back to home"
+
+msgid "an"
+msgstr "year"
+
+msgid "Suivre avec Academy tout inclus"
+msgstr "Take it with Academy all-access"
+
+msgid "Ce qui est inclus"
+msgstr "What's included"
+
+msgid "à partir de"
+msgstr "from"
+
+msgid "Réserver et payer l'acompte"
+msgstr "Book and pay the deposit"
+
+msgid "Paiement sécurisé par Stripe. Le solde est payable à la livraison."
+msgstr "Secure payment by Stripe. The balance is due on delivery."
+
+msgid "Poser une question / demander un devis"
+msgstr "Ask a question / request a quote"
+
+msgid "Les tarifs de Batch Code IA : abonnements aux logiciels, aux agents IA et à l'Academy, et forfaits de services (sites, applications, agents, automatisations)."
+msgstr "Batch Code IA pricing: subscriptions to software, AI agents and the Academy, and service packages (websites, applications, agents, automations)."
+
+msgid "Des prix clairs. Abonnez-vous à un logiciel, un agent IA ou à toute l'Academy, ou réservez un forfait de service avec un acompte."
+msgstr "Clear prices. Subscribe to software, an AI agent or the whole Academy, or book a service package with a deposit."
+
+msgid "Divisions"
+msgstr "Divisions"
+
+msgid "Abonnements"
+msgstr "Subscriptions"
+
+msgid "Forfaits de services"
+msgstr "Service packages"
+
+msgid "Les tarifs seront publiés très bientôt. Demandez un devis en attendant."
+msgstr "Pricing will be published very soon. Request a quote in the meantime."
+
+msgid "Puis-je annuler mon abonnement ?"
+msgstr "Can I cancel my subscription?"
+
+msgid "Oui, à tout moment depuis votre espace client. Il reste actif jusqu'à la fin de la période payée."
+msgstr "Yes, at any time from your client area. It stays active until the end of the paid period."
+
+msgid "Comment se passe un forfait ?"
+msgstr "How does a package work?"
+
+msgid "Vous payez l'acompte en ligne, nous vous contactons sous 2 jours ouvrables pour démarrer. Le solde est payable à la livraison."
+msgstr "You pay the deposit online and we contact you within 2 business days to start. The balance is due on delivery."
+
+msgid "Le paiement est-il sécurisé ?"
+msgstr "Is payment secure?"
+
+msgid "Oui : le paiement se fait sur la page sécurisée de Stripe. Nous ne voyons ni ne gardons jamais votre numéro de carte."
+msgstr "Yes: payment happens on Stripe's secure page. We never see or keep your card number."
+
+msgid "Recevrai-je une facture ?"
+msgstr "Will I get an invoice?"
+
+msgid "Oui, chaque paiement crée une facture téléchargeable en PDF dans votre espace client."
+msgstr "Yes, every payment creates an invoice you can download as a PDF in your client area."
+
+msgid "Un projet sur mesure ?"
+msgstr "A custom project?"
+
+msgid "Décrivez votre projet : site, application, agent IA ou automatisation. Réponse sous 2 jours ouvrables."
+msgstr "Describe your project: website, application, AI agent or automation. Reply within 2 business days."
+
+msgid "Décrivez votre besoin : nous répondons sous 2 jours ouvrables avec une proposition claire, un prix et un délai."
+msgstr "Describe your needs: we reply within 2 business days with a clear proposal, a price and a timeline."
+
+msgid "Envoyer ma demande"
+msgstr "Send my request"
+
+msgid "Vos informations servent uniquement à répondre à votre demande."
+msgstr "Your information is only used to answer your request."
+
+msgid "Ce que nous construisons"
+msgstr "What we build"
+
+msgid "Demande envoyée"
+msgstr "Request sent"
+
+msgid "Merci, votre demande est envoyée"
+msgstr "Thank you, your request has been sent"
+
+msgid "Nous vous répondons sous 2 jours ouvrables avec une proposition claire, un prix et un délai."
+msgstr "We will reply within 2 business days with a clear proposal, a price and a timeline."
+
+msgid "Sites web, applications, agents IA et automatisations construits pour votre entreprise par Batch Code IA."
+msgstr "Websites, applications, AI agents and automations built for your business by Batch Code IA."
+
+msgid "Des solutions construites pour votre entreprise"
+msgstr "Solutions built for your business"
+
+msgid "Applications web, agents IA, automatisations et formations d'équipe : choisissez un forfait clé en main ou demandez une solution sur mesure."
+msgstr "Web applications, AI agents, automations and team training: choose a turnkey package or ask for a custom solution."
+
+msgid "1. Vous choisissez"
+msgstr "1. You choose"
+
+msgid "Un forfait clé en main, ou une demande de devis pour un projet sur mesure."
+msgstr "A turnkey package, or a quote request for a custom project."
+
+msgid "2. Nous construisons"
+msgstr "2. We build"
+
+msgid "Un interlocuteur unique, des points d'étape réguliers, un délai annoncé à l'avance."
+msgstr "One point of contact, regular check-ins, a timeline announced up front."
+
+msgid "3. Vous l'utilisez"
+msgstr "3. You use it"
+
+msgid "Livraison, mise en ligne, formation de votre équipe et support."
+msgstr "Delivery, launch, training for your team and support."
+
+msgid "Vous ne trouvez pas votre besoin ?"
+msgstr "Can't find what you need?"
+
+msgid "Chaque entreprise est différente. Parlons de votre projet."
+msgstr "Every business is different. Let's talk about your project."
+
+msgid "Le plus choisi"
+msgstr "Most chosen"
+
+msgid "Voir le forfait"
+msgstr "See the package"
+
+#, python-format
+msgid "%(days)s jours d'essai gratuit"
+msgstr "%(days)s-day free trial"
+
+#, python-format
+msgid "Livré en %(days)s jours ouvrables"
+msgstr "Delivered in %(days)s business days"
+
+#, python-format
+msgid "Réservez aujourd'hui avec un acompte de <strong>%(amount)s $</strong> (%(percent)s %%)."
+msgstr "Book today with a deposit of <strong>$%(amount)s</strong> (%(percent)s%%)."
+
+#, python-format
+msgid "Forfait choisi : <strong>%(name)s</strong>"
+msgstr "Selected package: <strong>%(name)s</strong>"
+
+#, python-format
+msgid "Votre commande %(number)s est confirmée. Un courriel de confirmation vous a été envoyé."
+msgstr "Your order %(number)s is confirmed. A confirmation email has been sent to you."
+
+msgid "Adresse de l'API"
+msgstr "API URL"
+
+msgid "Variable d'environnement de la clé"
+msgstr "Key environment variable"
+
+msgid "fournisseur IA"
+msgstr "AI provider"
+
+msgid "fournisseurs IA"
+msgstr "AI providers"
+
+msgid "Identifiant du modèle"
+msgstr "Model identifier"
+
+msgid "Coût entrée ($ / million de tokens)"
+msgstr "Input cost ($ / million tokens)"
+
+msgid "Coût sortie ($ / million de tokens)"
+msgstr "Output cost ($ / million tokens)"
+
+msgid "Fenêtre de contexte (tokens)"
+msgstr "Context window (tokens)"
+
+msgid "Sortie maximale (tokens)"
+msgstr "Maximum output (tokens)"
+
+msgid "modèle IA"
+msgstr "AI model"
+
+msgid "modèles IA"
+msgstr "AI models"
+
+msgid "Description pour le modèle"
+msgstr "Description for the model"
+
+msgid "Fonction"
+msgstr "Function"
+
+msgid "Schéma des paramètres (JSON Schema)"
+msgstr "Parameter schema (JSON Schema)"
+
+msgid "outil d'agent"
+msgstr "agent tool"
+
+msgid "outils d'agents"
+msgstr "agent tools"
+
+msgid "Instructions (prompt système)"
+msgstr "Instructions (system prompt)"
+
+msgid "Accès"
+msgstr "Access"
+
+msgid "Messages gratuits par jour"
+msgstr "Free messages per day"
+
+msgid "Exemples de questions"
+msgstr "Example questions"
+
+msgid "agent IA"
+msgstr "AI agent"
+
+msgid "agents IA"
+msgstr "AI agents"
+
+msgid "Longueur maximale de réponse (tokens)"
+msgstr "Maximum reply length (tokens)"
+
+msgid "Effort de réflexion"
+msgstr "Reasoning effort"
+
+msgid "Température"
+msgstr "Temperature"
+
+msgid "Messages d'historique envoyés"
+msgstr "History messages sent"
+
+msgid "Appels d'outils maximum par réponse"
+msgstr "Maximum tool calls per reply"
+
+msgid "Réglages avancés"
+msgstr "Advanced settings"
+
+msgid "configuration"
+msgstr "configuration"
+
+msgid "configurations"
+msgstr "configurations"
+
+msgid "Contenu"
+msgstr "Content"
+
+msgid "connaissance"
+msgstr "knowledge item"
+
+msgid "connaissances"
+msgstr "knowledge"
+
+msgid "conversation IA"
+msgstr "AI conversation"
+
+msgid "conversations IA"
+msgstr "AI conversations"
+
+msgid "message IA"
+msgstr "AI message"
+
+msgid "messages IA"
+msgstr "AI messages"
+
+msgid "Coût ($)"
+msgstr "Cost ($)"
+
+msgid "consommation IA"
+msgstr "AI usage"
+
+msgid "Compatible OpenAI (autre fournisseur)"
+msgstr "OpenAI-compatible (other provider)"
+
+msgid "Factice (tests et développement)"
+msgstr "Fake (tests and development)"
+
+msgid "Seulement pour un fournisseur compatible OpenAI."
+msgstr "Only for an OpenAI-compatible provider."
+
+msgid "Le NOM de la variable (ex. ANTHROPIC_API_KEY), jamais la clé elle-même."
+msgstr "The NAME of the variable (e.g. ANTHROPIC_API_KEY), never the key itself."
+
+msgid "Fournisseur"
+msgstr "Provider"
+
+msgid "Clé du registre d'outils (agents/tools.py)."
+msgstr "Tool registry key (agents/tools.py)."
+
+msgid "Copilote IA"
+msgstr "AI copilot"
+
+msgid "Assistant"
+msgstr "Assistant"
+
+msgid "Solution IA"
+msgstr "AI solution"
+
+msgid "Archivé"
+msgstr "Archived"
+
+msgid "Tout compte connecté"
+msgstr "Any signed-in account"
+
+msgid "Abonnés seulement"
+msgstr "Subscribers only"
+
+msgid "Équipe seulement"
+msgstr "Team only"
+
+msgid "Modèle"
+msgstr "Model"
+
+msgid "Outils"
+msgstr "Tools"
+
+msgid "Produit (abonnement)"
+msgstr "Product (subscription)"
+
+msgid "Les abonnés d'un plan de ce produit ont accès à l'agent sans limite quotidienne."
+msgstr "Subscribers to a plan of this product get the agent without a daily limit."
+
+msgid "Vide = valeur par défaut (AI_FREE_MESSAGES_PER_DAY)."
+msgstr "Empty = default value (AI_FREE_MESSAGES_PER_DAY)."
+
+msgid "Faible (rapide, économique)"
+msgstr "Low (fast, economical)"
+
+msgid "Moyen"
+msgstr "Medium"
+
+msgid "Élevé (raisonnement poussé)"
+msgstr "High (deeper reasoning)"
+
+msgid "Utilisé par les modèles Claude récents."
+msgstr "Used by recent Claude models."
+
+msgid "Seulement pour les fournisseurs compatibles OpenAI ; ignorée par Claude."
+msgstr "Only for OpenAI-compatible providers; ignored by Claude."
+
+msgid "Agent"
+msgstr "Agent"
+
+msgid "Erreur"
+msgstr "Error"
+
+msgid "Conversation supprimée."
+msgstr "Conversation deleted."
+
+msgid "Conversations"
+msgstr "Conversations"
+
+msgid "Nouvelle conversation"
+msgstr "New conversation"
+
+msgid "Supprimer cette conversation ?"
+msgstr "Delete this conversation?"
+
+msgid "L'agent réfléchit…"
+msgstr "The agent is thinking…"
+
+msgid "Posez votre première question."
+msgstr "Ask your first question."
+
+msgid "Votre message"
+msgstr "Your message"
+
+msgid "Écrivez votre message…"
+msgstr "Write your message…"
+
+msgid "Ce que l'agent peut faire"
+msgstr "What the agent can do"
+
+msgid "Votre première question"
+msgstr "Your first question"
+
+msgid "Démarrer la conversation"
+msgstr "Start the conversation"
+
+msgid "Exemples"
+msgstr "Examples"
+
+msgid "Voir les abonnements"
+msgstr "See subscriptions"
+
+msgid "Vos conversations"
+msgstr "Your conversations"
+
+msgid "Connectez-vous pour discuter avec cet agent. Les premiers messages sont gratuits."
+msgstr "Sign in to chat with this agent. The first messages are free."
+
+msgid "Essayer nos agents"
+msgstr "Try our agents"
+
+msgid "Un agent sur mesure"
+msgstr "A custom agent"
+
+msgid "Nos agents et copilotes"
+msgstr "Our agents and copilots"
+
+msgid "Les premiers agents arrivent bientôt."
+msgstr "The first agents are coming soon."
+
+msgid "Plusieurs fournisseurs de modèles"
+msgstr "Several model providers"
+
+msgid "Nos agents fonctionnent avec Claude (Anthropic), OpenAI ou d'autres modèles compatibles : nous choisissons le meilleur pour chaque tâche."
+msgstr "Our agents run on Claude (Anthropic), OpenAI or other compatible models: we choose the best one for each task."
+
+msgid "Vos données restent protégées"
+msgstr "Your data stays protected"
+
+msgid "Les outils des agents s'exécutent sur nos serveurs, en lecture seule, et chaque conversation n'est visible que par vous."
+msgstr "Agent tools run on our servers, read-only, and each conversation is visible only to you."
+
+msgid "Catégories"
+msgstr "Categories"
+
+msgid "Aucun agent dans cette catégorie pour le moment."
+msgstr "No agents in this category yet."
+
+msgid "Demandez un agent sur mesure"
+msgstr "Ask for a custom agent"
+
+msgid "Abonnés"
+msgstr "Subscribers"
+
+msgid "Essai gratuit"
+msgstr "Free trial"
+
+msgid "Workflow en échec"
+msgstr "Workflow failed"
+
+#, python-format
+msgid "Le workflow « %(name)s » a échoué : %(error)s"
+msgstr "The workflow \"%(name)s\" failed: %(error)s"
+
+msgid "Action"
+msgstr "Action"
+
+msgid "Paramètres (JSON)"
+msgstr "Parameters (JSON)"
+
+msgid "Réglages (JSON)"
+msgstr "Settings (JSON)"
+
+msgid "Secret (jeton, URL de webhook…)"
+msgstr "Secret (token, webhook URL…)"
+
+msgid "Chiffré avant d'être enregistré. Laissez vide pour garder le secret actuel."
+msgstr "Encrypted before saving. Leave empty to keep the current secret."
+
+#, python-brace-format
+msgid "Un objet JSON est attendu, par exemple {\"cle\": \"valeur\"}."
+msgstr "A JSON object is expected, for example {\"key\": \"value\"}."
+
+msgid "Paramètres trop longs."
+msgstr "Parameters too long."
+
+msgid "Indiquez la fréquence en minutes."
+msgstr "Enter the frequency in minutes."
+
+msgid "5 minutes au minimum."
+msgstr "5 minutes minimum."
+
+msgid "Choisissez un événement."
+msgstr "Choose an event."
+
+msgid "5 nouvelles tentatives au maximum."
+msgstr "5 retries maximum."
+
+msgid "Choisissez une action."
+msgstr "Choose an action."
+
+msgid "Indiquez le champ et l'opérateur."
+msgstr "Enter the field and the operator."
+
+#, python-format
+msgid "JSON invalide : %(err)s"
+msgstr "Invalid JSON: %(err)s"
+
+msgid "Réglages"
+msgstr "Settings"
+
+msgid "Variable d'environnement du secret"
+msgstr "Secret environment variable"
+
+msgid "Active"
+msgstr "Active"
+
+msgid "intégration"
+msgstr "integration"
+
+msgid "intégrations"
+msgstr "integrations"
+
+msgid "Déclencheur"
+msgstr "Trigger"
+
+msgid "Toutes les N minutes"
+msgstr "Every N minutes"
+
+msgid "Prochaine exécution"
+msgstr "Next run"
+
+msgid "Événement"
+msgstr "Event"
+
+msgid "Signature HMAC obligatoire"
+msgstr "HMAC signature required"
+
+msgid "Nouvelles tentatives"
+msgstr "Retries"
+
+msgid "workflow"
+msgstr "workflow"
+
+msgid "workflows"
+msgstr "workflows"
+
+msgid "Ordre"
+msgstr "Order"
+
+msgid "Paramètres"
+msgstr "Parameters"
+
+msgid "Champ testé"
+msgstr "Tested field"
+
+msgid "Opérateur"
+msgstr "Operator"
+
+msgid "Valeur"
+msgstr "Value"
+
+msgid "Si la condition est fausse"
+msgstr "If the condition is false"
+
+msgid "étape"
+msgstr "step"
+
+msgid "étapes"
+msgstr "steps"
+
+msgid "Déclenchée par"
+msgstr "Triggered by"
+
+msgid "exécution"
+msgstr "run"
+
+msgid "exécutions"
+msgstr "runs"
+
+msgid "journal d'exécution"
+msgstr "run log"
+
+msgid "journaux d'exécution"
+msgstr "run logs"
+
+msgid "Webhook sortant"
+msgstr "Outgoing webhook"
+
+msgid "API externe (HTTP)"
+msgstr "External API (HTTP)"
+
+msgid "CRM"
+msgstr "CRM"
+
+#, python-brace-format
+msgid "Ex. {\"url\": \"https://…\"} ou {\"to\": \"equipe@exemple.com\"}. Aucun secret ici."
+msgstr "E.g. {\"url\": \"https://…\"} or {\"to\": \"team@example.com\"}. No secrets here."
+
+msgid "Intégrations de la plateforme : le NOM de la variable (ex. SLACK_WEBHOOK_URL)."
+msgstr "Platform integrations: the NAME of the variable (e.g. SLACK_WEBHOOK_URL)."
+
+msgid "Manuel"
+msgstr "Manual"
+
+msgid "Planifié"
+msgstr "Scheduled"
+
+msgid "Webhook entrant"
+msgstr "Incoming webhook"
+
+msgid "Événement de la plateforme"
+msgstr "Platform event"
+
+msgid "En pause"
+msgstr "Paused"
+
+msgid "Commande payée"
+msgstr "Order paid"
+
+msgid "Nouvel abonnement"
+msgstr "New subscription"
+
+msgid "Nouvelle demande de devis"
+msgstr "New quote request"
+
+msgid "Nouveau ticket de support"
+msgstr "New support ticket"
+
+msgid "Nouvelle inscription"
+msgstr "New sign-up"
+
+msgid "Condition"
+msgstr "Condition"
+
+msgid "est égal à"
+msgstr "equals"
+
+msgid "est différent de"
+msgstr "is different from"
+
+msgid "contient"
+msgstr "contains"
+
+msgid "est plus grand que"
+msgstr "is greater than"
+
+msgid "est plus petit que"
+msgstr "is less than"
+
+msgid "existe"
+msgstr "exists"
+
+msgid "n'existe pas"
+msgstr "does not exist"
+
+msgid "Arrêter le workflow"
+msgstr "Stop the workflow"
+
+msgid "Sauter l'étape suivante"
+msgstr "Skip the next step"
+
+msgid "Voir la liste des actions (automation/engine.py)."
+msgstr "See the list of actions (automation/engine.py)."
+
+msgid "Les valeurs peuvent utiliser {{ payload.champ }} ou {{ steps.1.resultat }}."
+msgstr "Values can use {{ payload.field }} or {{ steps.1.result }}."
+
+msgid "Ex. payload.total"
+msgstr "E.g. payload.total"
+
+msgid "Réussie"
+msgstr "Succeeded"
+
+msgid "Nouvelle tentative prévue"
+msgstr "Retry scheduled"
+
+msgid "Arrêtée par une condition"
+msgstr "Stopped by a condition"
+
+msgid "Avertissement"
+msgstr "Warning"
+
+msgid "Workflow lancé."
+msgstr "Workflow started."
+
+msgid "Workflow supprimé."
+msgstr "Workflow deleted."
+
+msgid "Workflow enregistré."
+msgstr "Workflow saved."
+
+msgid "Intégration enregistrée."
+msgstr "Integration saved."
+
+msgid "Données de test : un objet JSON est attendu."
+msgstr "Test data: a JSON object is expected."
+
+msgid "Exécution"
+msgstr "Run"
+
+msgid "Prochaine tentative"
+msgstr "Next attempt"
+
+msgid "Journal"
+msgstr "Log"
+
+msgid "Heure"
+msgstr "Time"
+
+msgid "Étape"
+msgstr "Step"
+
+msgid "Pas encore de journal."
+msgstr "No log yet."
+
+msgid "Données reçues"
+msgstr "Received data"
+
+msgid "Résultats"
+msgstr "Results"
+
+msgid "Créer un workflow"
+msgstr "Create a workflow"
+
+msgid "Automatiser mon entreprise"
+msgstr "Automate my business"
+
+msgid "Comment fonctionne un workflow"
+msgstr "How a workflow works"
+
+msgid "1. Un déclencheur"
+msgstr "1. A trigger"
+
+msgid "Manuel, planifié, un webhook ou un événement : paiement reçu, demande de devis, inscription…"
+msgstr "Manual, scheduled, a webhook or an event: payment received, quote request, sign-up…"
+
+msgid "2. Des conditions"
+msgstr "2. Conditions"
+
+msgid "Continuer seulement si le montant dépasse un seuil, si un champ contient un mot…"
+msgstr "Continue only if the amount exceeds a threshold, if a field contains a word…"
+
+msgid "3. Des actions"
+msgstr "3. Actions"
+
+msgid "Courriel, message Slack ou Discord, appel d'API, réponse d'un agent IA. Nouvelle tentative automatique en cas d'erreur."
+msgstr "Email, Slack or Discord message, API call, AI agent reply. Automatic retry on error."
+
+msgid "Toutes les intégrations"
+msgstr "All integrations"
+
+msgid "Nous automatisons pour vous"
+msgstr "We automate for you"
+
+msgid "Connectez vos services : courriel, webhooks, Slack, Discord, Google, Microsoft, CRM et toute API."
+msgstr "Connect your services: email, webhooks, Slack, Discord, Google, Microsoft, CRM and any API."
+
+msgid "Nouvelle intégration"
+msgstr "New integration"
+
+msgid "Mes intégrations"
+msgstr "My integrations"
+
+msgid "Secret"
+msgstr "Secret"
+
+msgid "enregistré"
+msgstr "saved"
+
+msgid "Inactive"
+msgstr "Inactive"
+
+msgid "Aucune intégration pour le moment."
+msgstr "No integrations yet."
+
+msgid "Intégration"
+msgstr "Integration"
+
+msgid "Un secret est déjà enregistré (chiffré). Il n'est jamais réaffiché."
+msgstr "A secret is already saved (encrypted). It is never shown again."
+
+msgid "Exemples de réglages"
+msgstr "Settings examples"
+
+msgid "collez l'URL du webhook entrant dans « Secret »."
+msgstr "paste the incoming webhook URL into \"Secret\"."
+
+msgid "jeton d'accès dans « Secret »."
+msgstr "access token in \"Secret\"."
+
+msgid "Nous automatisons vos processus : factures, relances, synchronisation de vos outils, agents IA."
+msgstr "We automate your processes: invoices, follow-ups, syncing your tools, AI agents."
+
+msgid "Vous n'avez pas le temps de construire vos workflows ? Nous le faisons pour vous, clé en main."
+msgstr "No time to build your workflows? We do it for you, turnkey."
+
+msgid "Les forfaits arrivent bientôt."
+msgstr "Packages are coming soon."
+
+msgid "Un processus à automatiser ?"
+msgstr "A process to automate?"
+
+msgid "Décrivez-le : nous répondons avec une proposition claire, un prix et un délai."
+msgstr "Describe it: we reply with a clear proposal, a price and a timeline."
+
+msgid "Créez des workflows : déclencheur, conditions et actions (courriel, Slack, Discord, API, agents IA)."
+msgstr "Create workflows: trigger, conditions and actions (email, Slack, Discord, API, AI agents)."
+
+msgid "Nouveau workflow"
+msgstr "New workflow"
+
+msgid "Étapes"
+msgstr "Steps"
+
+msgid "Vous n'avez pas encore de workflow."
+msgstr "You don't have any workflows yet."
+
+msgid "Connectez-vous pour créer vos propres workflows."
+msgstr "Sign in to create your own workflows."
+
+msgid "Actions disponibles"
+msgstr "Available actions"
+
+msgid "Mettre en pause"
+msgstr "Pause"
+
+msgid "Modifier"
+msgstr "Edit"
+
+msgid "Adresse du webhook"
+msgstr "Webhook URL"
+
+msgid "Envoyez une requête POST avec un corps JSON. Signature facultative (obligatoire si cochée) : en-tête X-Batch-Signature = « sha256= » + HMAC-SHA256 du corps avec votre secret."
+msgstr "Send a POST request with a JSON body. Optional signature (required if checked): header X-Batch-Signature = \"sha256=\" + HMAC-SHA256 of the body with your secret."
+
+msgid "Afficher le secret de signature"
+msgstr "Show the signing secret"
+
+msgid "Aucune étape."
+msgstr "No steps."
+
+msgid "Lancer un test"
+msgstr "Run a test"
+
+msgid "Données (JSON)"
+msgstr "Data (JSON)"
+
+msgid "Lancer maintenant"
+msgstr "Run now"
+
+msgid "Historique des exécutions"
+msgstr "Run history"
+
+msgid "Aucune exécution pour le moment."
+msgstr "No runs yet."
+
+msgid "Supprimer ce workflow et son historique ?"
+msgstr "Delete this workflow and its history?"
+
+msgid "Supprimer le workflow"
+msgstr "Delete the workflow"
+
+msgid "Nouveau"
+msgstr "New"
+
+msgid "Modifier le workflow"
+msgstr "Edit the workflow"
+
+msgid "Les étapes s'exécutent dans l'ordre. Dans les paramètres JSON, utilisez {{ payload.champ }} pour les données du déclencheur."
+msgstr "Steps run in order. In the JSON parameters, use {{ payload.field }} for the trigger data."
+
+msgid "Réponse du support"
+msgstr "Support reply"
+
+#, python-format
+msgid "Nouvelle réponse à votre ticket %(number)s."
+msgstr "New reply to your ticket %(number)s."
+
+msgid "Sujet"
+msgstr "Subject"
+
+msgid "Priorité"
+msgstr "Priority"
+
+msgid "Ouvert le"
+msgstr "Opened on"
+
+msgid "Mis à jour"
+msgstr "Updated"
+
+msgid "ticket de support"
+msgstr "support ticket"
+
+msgid "tickets de support"
+msgstr "support tickets"
+
+msgid "Réponse de l'équipe"
+msgstr "Team reply"
+
+msgid "message de support"
+msgstr "support message"
+
+msgid "messages de support"
+msgstr "support messages"
+
+msgid "Facturation et paiement"
+msgstr "Billing and payment"
+
+msgid "Problème technique"
+msgstr "Technical issue"
+
+msgid "Logiciel ou agent IA"
+msgstr "Software or AI agent"
+
+msgid "Autre"
+msgstr "Other"
+
+msgid "Basse"
+msgstr "Low"
+
+msgid "Normale"
+msgstr "Normal"
+
+msgid "Haute"
+msgstr "High"
+
+msgid "Urgente"
+msgstr "Urgent"
+
+msgid "Ouvert"
+msgstr "Open"
+
+msgid "En attente de votre réponse"
+msgstr "Waiting for your reply"
+
+msgid "Répondu"
+msgstr "Answered"
+
+msgid "Fermé"
+msgstr "Closed"
+
+msgid "Assigné à"
+msgstr "Assigned to"
+
+msgid "Ticket fermé."
+msgstr "Ticket closed."
+
+msgid "Décrivez votre demande"
+msgstr "Describe your request"
+
+msgid "Ticket envoyé. Nous vous répondons rapidement."
+msgstr "Ticket sent. We will reply shortly."
+
+msgid "Paiements et factures"
+msgstr "Payments and invoices"
+
+msgid "Factures"
+msgstr "Invoices"
+
+msgid "Aucune facture."
+msgstr "No invoices."
+
+msgid "Historique des paiements"
+msgstr "Payment history"
+
+msgid "Aucun paiement."
+msgstr "No payments."
+
+msgid "produits et services"
+msgstr "products and services"
+
+msgid "abonnements actifs"
+msgstr "active subscriptions"
+
+msgid "payés au total"
+msgstr "paid in total"
+
+msgid "tokens IA (30 jours)"
+msgstr "AI tokens (30 days)"
+
+msgid "exécutions restantes"
+msgstr "runs left"
+
+msgid "Mes produits"
+msgstr "My products"
+
+msgid "service"
+msgstr "service"
+
+msgid "Aucun produit pour le moment."
+msgstr "No products yet."
+
+msgid "Découvrir nos logiciels"
+msgstr "Discover our software"
+
+msgid "Mes formations"
+msgstr "My courses"
+
+msgid "Mes agents IA"
+msgstr "My AI agents"
+
+msgid "Aucun agent utilisé."
+msgstr "No agents used."
+
+msgid "Mes automatisations"
+msgstr "My automations"
+
+msgid "Aucune exécution récente."
+msgstr "No recent runs."
+
+msgid "Mes workflows"
+msgstr "My workflows"
+
+msgid "Mes factures"
+msgstr "My invoices"
+
+msgid "Mes tickets"
+msgstr "My tickets"
+
+msgid "Aucun ticket."
+msgstr "No tickets."
+
+msgid "Nouveau ticket"
+msgstr "New ticket"
+
+msgid "Logiciels"
+msgstr "Software"
+
+msgid "Services achetés"
+msgstr "Purchased services"
+
+msgid "Agents IA"
+msgstr "AI agents"
+
+msgid "formations"
+msgstr "courses"
+
+msgid "réponses IA (30 jours)"
+msgstr "AI replies (30 days)"
+
+msgid "tickets ouverts"
+msgstr "open tickets"
+
+msgid "Dernières commandes"
+msgstr "Latest orders"
+
+msgid "Tout voir"
+msgstr "See all"
+
+msgid "Aucune commande."
+msgstr "No orders."
+
+msgid "Aucun abonnement actif."
+msgstr "No active subscription."
+
+msgid "Conversations IA"
+msgstr "AI conversations"
+
+msgid "Agents"
+msgstr "Agents"
+
+msgid "Aucune conversation."
+msgstr "No conversations."
+
+msgid "Support"
+msgstr "Support"
+
+msgid "Mes commandes"
+msgstr "My orders"
+
+msgid "Remboursement d'une formation :"
+msgstr "Course refund:"
+
+msgid "Mes achats de formations"
+msgstr "My course purchases"
+
+msgid "Mes abonnements"
+msgstr "My subscriptions"
+
+msgid "se termine le"
+msgstr "ends on"
+
+msgid "renouvellement le"
+msgstr "renews on"
+
+msgid "Reprendre l'abonnement"
+msgstr "Resume subscription"
+
+msgid "Annuler à la fin de la période payée ?"
+msgstr "Cancel at the end of the paid period?"
+
+msgid "Aucun abonnement."
+msgstr "No subscriptions."
+
+msgid "Gérer cet abonnement"
+msgstr "Manage this subscription"
+
+msgid "Mon compte"
+msgstr "My account"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Sécurité"
+msgstr "Security"
+
+msgid "Facturation"
+msgstr "Billing"
+
+msgid "Commandes"
+msgstr "Orders"
+
+msgid "Tableau de bord client"
+msgstr "Client dashboard"
+
+msgid "Mes outils"
+msgstr "My tools"
+
+msgid "Automatisations"
+msgstr "Automations"
+
+msgid "Retour au tableau de bord"
+msgstr "Back to dashboard"
+
+msgid "ouvert le"
+msgstr "opened on"
+
+msgid "Équipe Batch Code IA"
+msgstr "Batch Code IA team"
+
+msgid "Fermer le ticket"
+msgstr "Close ticket"
+
+msgid "Ce ticket est fermé. Ouvrez un nouveau ticket si besoin."
+msgstr "This ticket is closed. Open a new ticket if needed."
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Aucun ticket. Une question ? Ouvrez un ticket : nous répondons rapidement."
+msgstr "No tickets. A question? Open a ticket: we reply quickly."
+
+#, python-format
+msgid "%(calls)s réponses sur 30 jours"
+msgstr "%(calls)s replies over 30 days"
+
+msgid "certificat"
+msgstr "certificate"
+
+msgid "certificats"
+msgstr "certificates"
+
+msgid "Contenu (Markdown)"
+msgstr "Content (Markdown)"
+
+msgid "Image de couverture"
+msgstr "Cover image"
+
+msgid "Publié le"
+msgstr "Published on"
+
+msgid "article"
+msgstr "post"
+
+msgid "articles du blog"
+msgstr "blog posts"
+
+msgid "Section"
+msgstr "Section"
+
+msgid "Publiée"
+msgstr "Published"
+
+msgid "page de documentation"
+msgstr "documentation page"
+
+msgid "pages de documentation"
+msgstr "documentation pages"
+
+msgid "Auteur"
+msgstr "Author"
+
+msgid "Regroupe les pages : guide, api, academy, ai, automation, produit…"
+msgstr "Groups pages: guide, api, academy, ai, automation, product…"
+
+msgid "Page parente"
+msgstr "Parent page"
+
+msgid "Revenus et analytics"
+msgstr "Revenue and analytics"
+
+msgid "Activez la double authentification pour accéder à l'administration."
+msgstr "Turn on two-factor authentication to access the administration."
+
+msgid "Articles de Batch Code IA sur l'intelligence artificielle, le développement logiciel, l'automatisation et la formation."
+msgstr "Batch Code IA articles on artificial intelligence, software development, automation and training."
+
+msgid "Les premiers articles arrivent bientôt."
+msgstr "The first articles are coming soon."
+
+msgid "Sommaire de la documentation"
+msgstr "Documentation contents"
+
+msgid "Mis à jour le"
+msgstr "Updated on"
+
+msgid "Documentation de Batch Code IA : guides, API, agents IA, automatisations et formations."
+msgstr "Batch Code IA documentation: guides, API, AI agents, automations and courses."
+
+msgid "Guides pour utiliser nos logiciels, nos agents IA, nos automatisations, l'API et l'Academy."
+msgstr "Guides for using our software, AI agents, automations, the API and the Academy."
+
+msgid "La documentation arrive bientôt."
+msgstr "Documentation is coming soon."
+
+msgid "Par"
+msgstr "By"
+
+msgid "À lire aussi"
+msgstr "Read also"
+
+msgid "Des agents qui exécutent des tâches complètes."
+msgstr "Agents that carry out complete tasks."
+
+msgid "Copilotes"
+msgstr "Copilots"
+
+msgid "Une aide au quotidien pour vos équipes."
+msgstr "Everyday help for your teams."
+
+msgid "Solutions IA"
+msgstr "AI solutions"
+
+msgid "Des solutions conçues pour votre métier."
+msgstr "Solutions designed for your business."
+
+msgid "Plateforme IA"
+msgstr "AI platform"
+
+msgid "Modèles, outils, quotas et coûts maîtrisés."
+msgstr "Models, tools, quotas and costs under control."
+
+msgid "Applications"
+msgstr "Applications"
+
+msgid "Des applications web sur mesure."
+msgstr "Custom web applications."
+
+msgid "API et outils qui accélèrent le développement."
+msgstr "APIs and tools that speed up development."
+
+msgid "Le catalogue complet de Batch Software."
+msgstr "The full Batch Software catalog."
+
+msgid "Déclencheurs, conditions et actions."
+msgstr "Triggers, conditions and actions."
+
+msgid "Courriel, Slack, CRM, API et plus."
+msgstr "Email, Slack, CRM, APIs and more."
+
+msgid "Automatisation IA"
+msgstr "AI automation"
+
+msgid "Des automatisations qui comprennent et décident."
+msgstr "Automations that understand and decide."
+
+msgid "Python, Django, IA, DevOps et plus."
+msgstr "Python, Django, AI, DevOps and more."
+
+msgid "Des suites de cours vers un métier."
+msgstr "Course sequences toward a career."
+
+msgid "Des certificats vérifiables en ligne."
+msgstr "Certificates you can verify online."
+
+msgid "En petit groupe, à places limitées."
+msgstr "Small groups, limited seats."
+
+msgid "Batch Code IA : agents d'intelligence artificielle, logiciels, automatisations et formations pour les entreprises et les développeurs."
+msgstr "Batch Code IA: AI agents, software, automations and training for businesses and developers."
+
+msgid "Intelligence artificielle, logiciels, automatisation et formation."
+msgstr "Artificial intelligence, software, automation and education."
+
+msgid "Apprenez à construire avec le code et l'IA."
+msgstr "Learn to build with code and AI."
+
+msgid "Des formations pratiques en programmation, IA, DevOps et automatisation, avec des projets réels et des certificats vérifiables."
+msgstr "Hands-on courses in programming, AI, DevOps and automation, with real projects and verifiable certificates."
+
+msgid "Tout pour progresser"
+msgstr "Everything you need to progress"
+
+msgid "Des cours complets, du premier programme à la mise en ligne."
+msgstr "Complete courses, from your first program to going live."
+
+msgid "Des devoirs corrigés et des projets concrets."
+msgstr "Graded assignments and real projects."
+
+msgid "Vérifiables en ligne par un employeur."
+msgstr "Verifiable online by an employer."
+
+msgid "Votre avancement, cours par cours."
+msgstr "Your progress, course by course."
+
+msgid "Piste"
+msgstr "Track"
+
+msgid "Mes projets"
+msgstr "My projects"
+
+msgid "À rendre"
+msgstr "To submit"
+
+msgid "Projet"
+msgstr "Project"
+
+msgid "Aucun projet à rendre pour le moment."
+msgstr "No projects to submit right now."
+
+msgid "Rendus"
+msgstr "Submitted"
+
+msgid "En correction"
+msgstr "Being graded"
+
+msgid "Vous n'avez encore rendu aucun projet."
+msgstr "You haven't submitted any projects yet."
+
+msgid "Voir les formations avec projets"
+msgstr "See courses with projects"
+
+msgid "Une IA qui travaille pour vous."
+msgstr "AI that works for you."
+
+msgid "Des agents qui exécutent des tâches complètes, des copilotes qui assistent vos équipes et des solutions IA conçues pour votre métier."
+msgstr "Agents that carry out complete tasks, copilots that help your teams and AI solutions designed for your business."
+
+msgid "Quatre façons d'utiliser l'IA"
+msgstr "Four ways to use AI"
+
+msgid "Ils exécutent une tâche de bout en bout avec vos outils : rechercher, rédiger, classer, relancer."
+msgstr "They carry out a task end to end with your tools: research, write, sort, follow up."
+
+msgid "Voir les agents"
+msgstr "See agents"
+
+msgid "Ils assistent une personne pendant son travail ; la décision reste humaine."
+msgstr "They assist a person while they work; the decision stays human."
+
+msgid "Voir les copilotes"
+msgstr "See copilots"
+
+msgid "Des solutions complètes, conçues et intégrées pour votre entreprise."
+msgstr "Complete solutions, designed and integrated for your business."
+
+msgid "Voir les solutions"
+msgstr "See solutions"
+
+msgid "Plusieurs fournisseurs de modèles (Claude, OpenAI, compatibles), outils sécurisés, quotas et coûts suivis à chaque réponse."
+msgstr "Several model providers (Claude, OpenAI, compatible), secure tools, quotas and costs tracked on every reply."
+
+msgid "Disponibles maintenant"
+msgstr "Available now"
+
+msgid "Tous les agents"
+msgstr "All agents"
+
+msgid "Automatisez le travail répétitif."
+msgstr "Automate repetitive work."
+
+msgid "Des workflows qui relient vos outils, prennent des décisions simples et appellent l'IA quand il faut comprendre ou rédiger."
+msgstr "Workflows that connect your tools, make simple decisions and call on AI when something needs understanding or writing."
+
+msgid "Principe d'un workflow"
+msgstr "How a workflow works"
+
+msgid "un événement arrive"
+msgstr "an event happens"
+
+msgid "une tâche s'exécute"
+msgstr "a task runs"
+
+msgid "on vérifie une règle"
+msgstr "a rule is checked"
+
+msgid "l'IA comprend ou rédige"
+msgstr "AI understands or writes"
+
+msgid "le travail est fait"
+msgstr "the work is done"
+
+msgid "Des workflows qui font gagner des heures"
+msgstr "Workflows that save hours"
+
+msgid "Créer le mien"
+msgstr "Create mine"
+
+msgid "Connectez vos outils"
+msgstr "Connect your tools"
+
+msgid "Des logiciels prêts à travailler."
+msgstr "Software ready to work."
+
+msgid "SaaS, API et outils pour développeurs, et des applications construites sur mesure pour votre entreprise."
+msgstr "SaaS, APIs and developer tools, plus applications custom-built for your business."
+
+msgid "Quatre familles de produits"
+msgstr "Four product families"
+
+msgid "Essayer"
+msgstr "Try"
+
+msgid "Voir la formation"
+msgstr "See the course"
+
+msgid "Découvrir"
+msgstr "Discover"
+
+msgid "Intelligence artificielle, logiciels, automatisation et formation, pour les entreprises et les développeurs."
+msgstr "Artificial intelligence, software, automation and education, for businesses and developers."
+
+msgid "Carrières"
+msgstr "Careers"
+
+msgid "Centre d'aide"
+msgstr "Help center"
+
+msgid "Légal"
+msgstr "Legal"
+
+msgid "La plateforme Batch Code IA et ses quatre activités"
+msgstr "The Batch Code IA platform and its four activities"
+
+msgid "Agents et copilotes"
+msgstr "Agents and copilots"
+
+msgid "SaaS et API"
+msgstr "SaaS and APIs"
+
+msgid "Étapes du workflow"
+msgstr "Workflow steps"
+
+msgid "Les composants réutilisables de la plateforme. Toutes les pages utilisent ces mêmes composants et ces mêmes variables (docs/design.md)."
+msgstr "The platform's reusable components. Every page uses these same components and variables (docs/design.md)."
+
+msgid "Palette"
+msgstr "Palette"
+
+msgid "Titre de section"
+msgstr "Section title"
+
+msgid "Titre de carte"
+msgstr "Card title"
+
+msgid "Corps de texte · Inter 400, 16 px, interligne 1,6."
+msgstr "Body text · Inter 400, 16 px, line height 1.6."
+
+msgid "La barre de navigation (avec ses menus déroulants) et le pied de page sont ceux de cette page. Barre latérale des espaces :"
+msgstr "The navigation bar (with its dropdown menus) and the footer are the ones on this page. Sidebar for the app spaces:"
+
+msgid "Exemple d'onglets"
+msgstr "Tabs example"
+
+msgid "Aperçu"
+msgstr "Overview"
+
+msgid "Détails"
+msgstr "Details"
+
+msgid "Contenu du premier onglet."
+msgstr "Content of the first tab."
+
+msgid "Contenu du second onglet."
+msgstr "Content of the second tab."
+
+msgid "Information : votre profil est à jour."
+msgstr "Info: your profile is up to date."
+
+msgid "Travailler avec Batch Code IA : développeurs, formateurs et spécialistes de l'IA."
+msgstr "Work with Batch Code IA: developers, instructors and AI specialists."
+
+msgid "Aucun poste n'est ouvert pour le moment. Nous travaillons régulièrement avec des développeurs, des formateurs et des spécialistes de l'IA en mission."
+msgstr "No positions are open right now. We regularly work with freelance developers, instructors and AI specialists."
+
+msgid "Développement"
+msgstr "Development"
+
+msgid "Django, API, applications web, intégrations."
+msgstr "Django, APIs, web applications, integrations."
+
+msgid "Enseigner sur Batch Academy : cours, sessions en direct, correction de projets."
+msgstr "Teach on Batch Academy: courses, live sessions, project reviews."
+
+msgid "Intelligence artificielle"
+msgstr "Artificial intelligence"
+
+msgid "Conception d'agents, d'automatisations et de solutions IA."
+msgstr "Designing agents, automations and AI solutions."
+
+msgid "Envie de collaborer ?"
+msgstr "Want to work with us?"
+
+msgid "Présentez-vous en quelques lignes, avec un lien vers vos réalisations."
+msgstr "Introduce yourself in a few lines, with a link to your work."
+
+msgid "Nous écrire"
+msgstr "Write to us"
+
+msgid "Intelligence artificielle, logiciels, automatisation et formation"
+msgstr "Artificial intelligence, software, automation and education"
+
+msgid "Construisez plus intelligemment."
+msgstr "Build smarter."
+
+msgid "Automatisez le reste."
+msgstr "Automate the rest."
+
+msgid "Batch Code IA conçoit des agents d'intelligence artificielle, des logiciels et des automatisations pour les entreprises, et forme les développeurs qui les construisent."
+msgstr "Batch Code IA designs AI agents, software and automations for businesses, and trains the developers who build them."
+
+msgid "Explorer nos solutions"
+msgstr "Explore our solutions"
+
+msgid "Une plateforme, quatre activités"
+msgstr "One platform, four activities"
+
+msgid "Tout ce qu'il faut pour construire avec l'IA"
+msgstr "Everything you need to build with AI"
+
+msgid "Pour commencer"
+msgstr "Getting started"
+
+msgid "Trois façons de travailler avec nous"
+msgstr "Three ways to work with us"
+
+msgid "Confiez-nous un projet"
+msgstr "Give us a project"
+
+msgid "Site, application, agent IA ou automatisation : un forfait clair, ou un devis sous 2 jours ouvrables."
+msgstr "Website, application, AI agent or automation: a clear package, or a quote within 2 business days."
+
+msgid "Utilisez nos produits"
+msgstr "Use our products"
+
+msgid "Des logiciels, des agents IA et des workflows prêts à l'emploi, par abonnement."
+msgstr "Ready-to-use software, AI agents and workflows, by subscription."
+
+msgid "Formez-vous"
+msgstr "Learn"
+
+msgid "Python, Django, IA, DevOps et automatisation : des cours pratiques et des projets réels."
+msgstr "Python, Django, AI, DevOps and automation: hands-on courses and real projects."
+
+msgid "Formations à la une"
+msgstr "Featured courses"
+
+msgid "Comment Batch Code IA protège vos comptes, vos paiements et vos données."
+msgstr "How Batch Code IA protects your accounts, payments and data."
+
+msgid "Ce que nous faisons pour protéger vos comptes, vos paiements et vos données."
+msgstr "What we do to protect your accounts, payments and data."
+
+msgid "Paiements"
+msgstr "Payments"
+
+msgid "Les paiements passent par Stripe. Nous ne voyons ni ne conservons jamais votre numéro de carte."
+msgstr "Payments go through Stripe. We never see or keep your card number."
+
+msgid "Comptes"
+msgstr "Accounts"
+
+msgid "Double authentification disponible pour tous, obligatoire pour notre équipe ; blocage temporaire après plusieurs mots de passe erronés."
+msgstr "Two-factor authentication available to everyone, required for our team; temporary lockout after several wrong passwords."
+
+msgid "Données"
+msgstr "Data"
+
+msgid "Connexion chiffrée (HTTPS), secrets chiffrés, conversations IA visibles seulement par vous. Vous pouvez exporter ou supprimer vos données depuis votre compte."
+msgstr "Encrypted connection (HTTPS), encrypted secrets, AI conversations visible only to you. You can export or delete your data from your account."
+
+msgid "Signaler un problème"
+msgstr "Report an issue"
+
+#, python-format
+msgid "Vous pensez avoir trouvé une faille ? Écrivez-nous à %(email)s : nous répondons rapidement et en toute discrétion."
+msgstr "Think you found a vulnerability? Write to us at %(email)s: we reply quickly and discreetly."
+
+#, python-format
+msgid "Découvrir %(name)s"
+msgstr "Discover %(name)s"
+
+msgid "Progression moyenne"
+msgstr "Average progress"
+
+msgid "Aucun cours suivi."
+msgstr "No courses yet."
+
+msgid "Devoirs rendus"
+msgstr "Assignments submitted"
+
+msgid "Devoirs à faire"
+msgstr "Assignments to do"
+

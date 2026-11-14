@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="academy"{% endblock %}
+{% block title %}{{ info.name }} · Batch Academy{% endblock %}
+{% block meta_description %}{{ info.description }}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'academy:home' %}">Batch Academy</a></li><li aria-current="page">{{ info.name }}</li></ol></nav>
+<div class="page-head"><span class="eyebrow">Batch Academy</span><h1>{{ info.name }}</h1><p class="muted">{{ info.description }}</p></div>
+{% if page.object_list %}
+  <div class="grid">{% for course in page.object_list %}{% include "courses/_card.html" %}{% endfor %}</div>
+  {% include "components/pagination.html" %}
+{% else %}
+  <p class="muted">{% trans "Les formations de cette piste arrivent bientôt." %} <a href="{% url 'courses:list' %}">{% trans "Voir toutes les formations" %}</a></p>
+{% endif %}
+{% endblock %}

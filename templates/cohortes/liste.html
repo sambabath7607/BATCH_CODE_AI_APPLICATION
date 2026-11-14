@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sessions de formation" %}{% endblock %}
+{% block meta_description %}{% trans "Les prochaines sessions de formation en petit groupe, avec un formateur : places limitées, dates de début et inscriptions." %}{% endblock %}
+{% block content %}
+<h1>{% trans "Sessions de formation" %}</h1>
+<p class="muted">{% trans "Des formations en petit groupe, avec un formateur, à places limitées. Réservez votre place en payant en ligne." %}</p>
+
+{% if sessions %}
+<div class="grid">
+  {% for s in sessions %}
+  <article class="card">
+    {% if s.inscriptions_ouvertes and s.restantes > 0 %}
+      <span class="small">{% blocktrans count jours=s.jours_avant_cloture %}clôture dans {{ jours }} jour{% plural %}clôture dans {{ jours }} jours{% endblocktrans %}</span>
+    {% else %}
+      <span class="small muted">{% trans "Inscriptions fermées" %}</span>
+    {% endif %}
+    <h2 style="margin:8px 0">{{ s.titre }}</h2>
+    {% if s.theme %}<p class="small muted">{{ s.theme.title }}</p>{% endif %}
+    <p class="small">
+      {% trans "Début" %} : <strong>{{ s.date_debut|date:"j F Y" }}</strong>
+      {% if s.date_fin %} · {% trans "Fin" %} : {{ s.date_fin|date:"j F Y" }}{% endif %}
+    </p>
+    <p class="small">{% blocktrans with restantes=s.restantes places=s.places trimmed %}<strong>{{ restantes }}</strong> place(s) disponible(s) sur {{ places }}{% endblocktrans %}</p>
+    <p><strong>{{ s.prix }} $</strong></p>
+    <a class="btn" href="{{ s.get_absolute_url }}">{% trans "Voir la session" %}</a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="notice">{% trans "Aucune session prévue pour le moment. Revenez bientôt !" %}</div>
+{% endif %}
+
+{% if user.is_authenticated %}
+<p style="margin-top:24px"><a href="{% url 'cohortes:mes_sessions' %}">{% trans "Mes sessions" %}</a></p>
+{% endif %}
+{% endblock %}

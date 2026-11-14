@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}Solutions{% endblock %}
+{% block meta_description %}{% trans "Sites web, applications, agents IA et automatisations construits pour votre entreprise par Batch Code IA." %}{% endblock %}
+{% block content %}
+<section class="division-hero">
+  <div>
+    <span class="eyebrow">{{ BRAND_NAME }}</span>
+    <h1>{% trans "Des solutions construites pour votre entreprise" %}</h1>
+    <p class="lead">{% trans "Applications web, agents IA, automatisations et formations d'équipe : choisissez un forfait clé en main ou demandez une solution sur mesure." %}</p>
+    <div class="cluster"><a class="btn large" href="{% url 'solutions:quote' %}">{% trans "Demander un devis" %}</a><a class="btn secondary large" href="{% url 'solutions:pricing' %}">{% trans "Voir les tarifs" %}</a></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">{% include "components/platform_diagram.html" %}</div>
+</section>
+
+<section class="section" style="margin-top:32px">
+  <ol class="steps">
+    <li class="step"><h3>{% trans "1. Vous choisissez" %}</h3><p class="muted">{% trans "Un forfait clé en main, ou une demande de devis pour un projet sur mesure." %}</p></li>
+    <li class="step"><h3>{% trans "2. Nous construisons" %}</h3><p class="muted">{% trans "Un interlocuteur unique, des points d'étape réguliers, un délai annoncé à l'avance." %}</p></li>
+    <li class="step"><h3>{% trans "3. Vous l'utilisez" %}</h3><p class="muted">{% trans "Livraison, mise en ligne, formation de votre équipe et support." %}</p></li>
+  </ol>
+</section>
+
+{% for group in groups %}{% with d=group.division %}{% if group.packages %}
+<section class="section" style="margin-top:64px" id="{{ d.code }}" data-division="{{ d.code }}" aria-labelledby="sol-{{ d.code }}">
+  <div class="section-head"><div><span class="eyebrow">{{ d.name }}</span><h2 id="sol-{{ d.code }}" style="margin:6px 0 0">{{ d.tagline }}</h2></div>
+    {% url d.url_name as d_url %}{% if d_url %}<a class="arrow-link" href="{{ d_url }}">{% trans "En savoir plus" %} →</a>{% endif %}</div>
+  <div class="pricing">{% for package in group.packages %}{% include "solutions/_package_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}{% endwith %}{% endfor %}
+
+<section class="cta-band">
+  <div><h2 style="margin:0 0 6px">{% trans "Vous ne trouvez pas votre besoin ?" %}</h2><p class="muted" style="margin:0">{% trans "Chaque entreprise est différente. Parlons de votre projet." %}</p></div>
+  <a class="btn large" href="{% url 'solutions:quote' %}">{% trans "Demander un devis" %}</a>
+</section>
+{% endblock %}

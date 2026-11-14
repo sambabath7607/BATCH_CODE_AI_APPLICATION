@@ -47,6 +47,24 @@ class ProfileForm(forms.ModelForm):
         fields = ("first_name", "last_name", "bio", "show_on_leaderboard")
 
 
+class ProfileDetailsForm(forms.ModelForm):
+    """Champs du profil (entreprise, téléphone…). La photo est vérifiée : image, 2 Mo au plus."""
+
+    class Meta:
+        from .models import Profile
+
+        model = Profile
+        fields = ("avatar", "company", "job_title", "phone", "country", "website", "marketing_opt_in")
+
+    def clean_avatar(self):
+        from core.validators import validate_image_upload
+
+        avatar = self.cleaned_data.get("avatar")
+        if avatar and hasattr(avatar, "content_type"):
+            validate_image_upload(avatar, max_mb=2)
+        return avatar
+
+
 from django.contrib.auth.forms import AuthenticationForm  # noqa: E402
 
 from . import security  # noqa: E402

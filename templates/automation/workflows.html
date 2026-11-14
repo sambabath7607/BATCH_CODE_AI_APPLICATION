@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="automation"{% endblock %}
+{% block title %}Workflows · Batch Automation{% endblock %}
+{% block meta_description %}{% trans "Créez des workflows : déclencheur, conditions et actions (courriel, Slack, Discord, API, agents IA)." %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'automation:home' %}">Batch Automation</a></li><li aria-current="page">Workflows</li></ol></nav>
+<div class="section-head"><div><span class="eyebrow">Batch Automation</span><h1 style="margin:6px 0 0">Workflows</h1></div>
+  {% if user.is_authenticated %}<a class="btn" href="{% url 'automation:workflow_new' %}">+ {% trans "Nouveau workflow" %}</a>{% endif %}</div>
+{% if user.is_authenticated %}
+  {% if remaining is not None %}<p class="muted small">{% blocktrans count n=remaining %}{{ n }} exécution restante ce mois-ci{% plural %}{{ n }} exécutions restantes ce mois-ci{% endblocktrans %}</p>{% endif %}
+  {% if workflows %}
+  <div class="table-wrap"><table class="responsive">
+    <thead><tr><th>{% trans "Nom" %}</th><th>{% trans "Déclencheur" %}</th><th>{% trans "Étapes" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+    <tbody>{% for w in workflows %}<tr>
+      <td data-label="{% trans "Nom" %}"><a href="{{ w.get_absolute_url }}">{{ w.name }}</a></td>
+      <td data-label="{% trans "Déclencheur" %}">{{ w.get_trigger_type_display }}</td>
+      <td data-label="{% trans "Étapes" %}">{{ w.steps.all|length }}</td>
+      <td data-label="{% trans "Statut" %}">{% if w.status == "active" %}<span class="pill success">{{ w.get_status_display }}</span>{% else %}<span class="pill muted">{{ w.get_status_display }}</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="muted">{% trans "Vous n'avez pas encore de workflow." %}</p>{% endif %}
+{% else %}
+  <p>{% trans "Connectez-vous pour créer vos propres workflows." %} <a href="{% url 'login' %}?next={{ request.path|urlencode }}">{% trans "Se connecter" %}</a></p>
+{% endif %}
+<section class="section" style="margin-top:48px"><h2>{% trans "Actions disponibles" %}</h2>
+  <ul class="checks grid-2" style="gap:10px 24px">{% for code, label in actions %}<li><code>{{ code }}</code> — {{ label }}</li>{% endfor %}</ul></section>
+{% endblock %}

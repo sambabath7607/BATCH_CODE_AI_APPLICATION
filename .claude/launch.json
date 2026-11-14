@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "batchcode-local",
+      "runtimeExecutable": "C:/Users/samba/OneDrive/Desktop/batch-code-ia/.venv/Scripts/python.exe",
+      "runtimeArgs": ["C:/Users/samba/OneDrive/Desktop/batch-code-ia/manage.py", "runserver", "127.0.0.1:8011"],
+      "port": 8011
+    }
+  ]
+}

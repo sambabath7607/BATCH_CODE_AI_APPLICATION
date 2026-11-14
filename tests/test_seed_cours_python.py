@@ -22,6 +22,16 @@ class SeedCoursPythonTests(TestCase):
         self.assertEqual(Quiz.objects.filter(lesson__module__course=course).count(), 12)
         self.assertEqual(self.client.get(course.get_absolute_url()).status_code, 200)
 
+    def test_renames_course_created_under_old_title(self):
+        from accounts.management.commands.seed_cours_python import ANCIENS_TITRES, TITLE
+        User.objects.create_superuser("admin", "a@x.co", "pw-Solide-123")
+        call_command("seed_cours_python", stdout=open(__import__("os").devnull, "w"))
+        course = Course.objects.get()
+        Course.objects.filter(pk=course.pk).update(title=ANCIENS_TITRES[0])  # comme le cours déjà en ligne
+        call_command("seed_cours_python", stdout=open(__import__("os").devnull, "w"))
+        renomme = Course.objects.get()  # pas de deuxième cours créé
+        self.assertEqual((renomme.pk, renomme.title, renomme.slug), (course.pk, TITLE, course.slug))
+
     def test_adds_missing_chapters_to_an_existing_course(self):
         User.objects.create_superuser("admin", "a@x.co", "pw-Solide-123")
         call_command("seed_cours_python", stdout=open(__import__("os").devnull, "w"))

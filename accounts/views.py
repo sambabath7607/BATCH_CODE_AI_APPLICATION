@@ -22,6 +22,7 @@ from notifications.services import Msg, notify
 
 from . import security
 from .forms import ProfileForm, SignUpForm
+from courses.utils import lesson_count
 
 
 @require_POST
@@ -50,6 +51,9 @@ def signup(request):
         user = form.save()
         login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         log_activity(user, ActivityLog.Action.SIGNUP, role=user.role)
+        from billing.services import _emit
+
+        _emit("accounts.user.signup", {"username": user.username, "email": user.email}, user)
         notify(user, Msg("Bienvenue sur Batch Code IA"), Msg("Votre compte est prêt."), url="/compte/tableau-de-bord/")
         security.send_verification_email(user)
         messages.success(request, gettext("Bienvenue! Votre compte a été créé."))
@@ -113,12 +117,18 @@ def student_dashboard(request):
 
 @login_required
 def profile(request):
+    from .forms import ProfileDetailsForm
+    from .models import Profile
+
+    details, _ = Profile.objects.get_or_create(user=request.user)
     form = ProfileForm(request.POST or None, instance=request.user)
-    if request.method == "POST" and form.is_valid():
+    details_form = ProfileDetailsForm(request.POST or None, request.FILES or None, instance=details)
+    if request.method == "POST" and form.is_valid() and details_form.is_valid():
         form.save()
+        details_form.save()
         messages.success(request, gettext("Profil mis à jour."))
         return redirect("accounts:profile")
-    return render(request, "accounts/profile.html", {"form": form})
+    return render(request, "accounts/profile.html", {"form": form, "details_form": details_form})
 
 
 def instructor_profile(request, username):
@@ -127,7 +137,7 @@ def instructor_profile(request, username):
 
     teacher = get_object_or_404(get_user_model(), username=username, is_active=True)
     courses = (Course.objects.filter(instructor=teacher, is_published=True)
-               .annotate(avg_rating=Avg("reviews__rating"), n_students=Count("enrollments", distinct=True)))
+               .annotate(avg_rating=Avg("reviews__rating"), n_students=Count("enrollments", distinct=True)).annotate(n_lessons=lesson_count()))
     if not teacher.is_instructor or not courses:
         raise Http404
     return render(request, "accounts/instructor_profile.html", {
@@ -453,3 +463,4 @@ def social_unlink(request, provider):
         user.social_accounts.filter(provider=provider).delete()
         messages.info(request, gettext("Compte délié."))
     return redirect("accounts:security")
+

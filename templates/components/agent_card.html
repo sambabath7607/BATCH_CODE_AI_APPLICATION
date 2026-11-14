@@ -1,0 +1,16 @@
+{% load i18n %}{% comment %}AgentCard : nom, description, capacités (outils), statut, boutons Essayer / En savoir plus.{% endcomment %}<article class="card agent-card" style="display:flex;flex-direction:column;gap:12px">
+  <div class="row" style="gap:12px;margin:0">
+    <span class="icon-box">{% if agent.category == "copilots" %}{% include "components/icon.html" with name="copilot" %}{% elif agent.category == "solutions" %}{% include "components/icon.html" with name="puzzle" %}{% else %}{% include "components/icon.html" with name="agent" %}{% endif %}</span>
+    <div><h3 style="font-size:1.05rem">{{ agent.name }}</h3><span class="small muted">{{ agent.get_category_display }}</span></div>
+  </div>
+  {% if agent.tagline %}<p class="muted" style="margin:0">{{ agent.tagline }}</p>{% endif %}
+  {% with tools=agent.tools.all %}{% if tools %}<ul>{% for t in tools|slice:":3" %}<li>{{ t.name }}</li>{% endfor %}</ul>{% endif %}{% endwith %}
+  <div class="cluster" style="gap:6px">
+    {% if agent.status == "beta" %}<span class="pill warning">{% trans "Bêta" %}</span>{% elif agent.status == "live" %}<span class="pill success">{% trans "Disponible" %}</span>{% else %}<span class="pill">{{ agent.get_status_display }}</span>{% endif %}
+    {% if agent.access == "subscribers" %}<span class="pill">{% trans "Abonnés" %}</span>{% else %}<span class="pill">{% trans "Essai gratuit" %}</span>{% endif %}
+  </div>
+  <div class="card-footer">
+    <a class="btn small" href="{{ agent.get_absolute_url }}#essayer">{% trans "Essayer" %}</a>
+    <a class="arrow-link" href="{{ agent.get_absolute_url }}">{% trans "En savoir plus" %} {% include "components/icon.html" with name="arrow-right" %}</a>
+  </div>
+</article>

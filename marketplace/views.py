@@ -156,6 +156,14 @@ def stripe_webhook(request):
         return HttpResponse(status=503)
     except (ValueError, stripe.SignatureVerificationError):
         return HttpResponseBadRequest("signature invalide")
+    from billing.ledger import record_from_event  # registre de tous les paiements (tableau des revenus)
+    from billing.webhooks import handle_event as billing_handle_event  # commerce de la plateforme
+    from cohortes.services import traiter_evenement_stripe   # sessions de formation (paiement d'une place)
+    record_from_event(event)
+    if billing_handle_event(event):
+        return HttpResponse(status=200)
+    if traiter_evenement_stripe(event):
+        return HttpResponse(status=200)
     if membership_service_handle(event):
         return HttpResponse(status=200)
     if installments.handle_event(event) and event["type"] != "checkout.session.completed":

@@ -1,2 +1,4 @@
 # Fichiers exécutés sur le serveur Linux : toujours en fins de ligne Unix
 deploy/* text eol=lf
+docker/* text eol=lf
+*.sh text eol=lf

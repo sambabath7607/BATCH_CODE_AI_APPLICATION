@@ -40,7 +40,7 @@
           </fieldset>
           {% elif row.teachers|length == 1 %}<p class="small muted" style="margin:0">{{ row.course.title }} : {{ row.teachers.0 }}</p>{% endif %}
         {% endif %}{% endfor %}
-        <button class="btn warm block large" type="submit">{% trans "Acheter le parcours" %}</button>
+        <button class="btn block large" type="submit">{% trans "Acheter le parcours" %}</button>
       </form>
       <p class="small muted" style="margin:0">{% trans "Les formations que vous possédez déjà sont déduites du prix." %}</p>
     {% endif %}

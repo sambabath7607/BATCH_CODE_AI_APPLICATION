@@ -122,8 +122,11 @@ class HomePageTests(TestCase):
     def test_home_structure_matches_design(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        for text in ("Apprenez. Codez.", "Innovez", "Découvrir les formations", "Explorer les ressources", "Se connecter",
-                     "Accueil", "Formations", "Projets", "Ressources", "À propos"):
+        # Direction artistique du 13 nov. 2026 (docs/CAHIER_DESIGN.md) : titre fort, deux appels à l'action,
+        # navigation AI / Software / Automation / Academy / Solutions / Tarifs, Documentation, connexion, « Commencer ».
+        for text in ("Construisez plus intelligemment.", "Commencer", "Explorer nos solutions", "Se connecter", "Documentation",
+                     ">AI ", ">Software ", ">Automation ", ">Academy ", "Solutions", "Tarifs",
+                     "Accueil", "Formations", "Projets", "Ressources", "À propos", "Carrières", "Sécurité"):
             self.assertContains(response, text)
 
     def test_home_lists_published_courses_only(self):

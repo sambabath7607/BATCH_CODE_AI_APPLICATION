@@ -1,0 +1,33 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Espace client" %}{% endblock %}
+{% block dash_content %}
+<h1>{% trans "Espace client" %}</h1>
+<div class="stats">
+  <div class="stat"><b>{{ products|length|add:packages|length }}</b><span>{% trans "produits et services" %}</span></div>
+  <div class="stat"><b>{{ data.active_subscriptions }}</b><span>{% trans "abonnements actifs" %}</span></div>
+  <div class="stat"><b>{{ data.total_paid|floatformat:2 }} $</b><span>{% trans "payés au total" %}</span></div>
+  <div class="stat"><b>{{ data.ai_usage.input_tokens|default:0|add:data.ai_usage.output_tokens|default:0 }}</b><span>{% trans "tokens IA (30 jours)" %}</span></div>
+  <div class="stat"><b>{% if runs_left is None %}∞{% else %}{{ runs_left }}{% endif %}</b><span>{% trans "exécutions restantes" %}</span></div>
+</div>
+<div class="grid-2">
+  <section class="card stack"><h2 style="margin:0">{% trans "Mes produits" %}</h2>
+    {% for p in products %}<a href="{{ p.get_absolute_url }}">{{ p.name }}</a>{% endfor %}
+    {% for p in packages %}<span>{{ p.name }} <span class="pill info">{% trans "service" %}</span></span>{% endfor %}
+    {% if not products and not packages %}<p class="muted" style="margin:0">{% trans "Aucun produit pour le moment." %} <a href="{% url 'catalog:products' %}">{% trans "Découvrir nos logiciels" %}</a></p>{% endif %}</section>
+  <section class="card stack"><h2 style="margin:0">{% trans "Mes formations" %}</h2>
+    <p style="margin:0">{% blocktrans count n=data.courses %}{{ n }} formation{% plural %}{{ n }} formations{% endblocktrans %} · {% blocktrans count n=data.certificates %}{{ n }} certificat{% plural %}{{ n }} certificats{% endblocktrans %}</p>
+    <a class="arrow-link" href="{% url 'academy:dashboard' %}">{% trans "Espace étudiant" %} →</a></section>
+  <section class="card stack"><h2 style="margin:0">{% trans "Mes agents IA" %}</h2>
+    {% for a in agents %}<a href="{{ a.get_absolute_url }}">{{ a.name }}</a>{% empty %}<p class="muted" style="margin:0">{% trans "Aucun agent utilisé." %}</p>{% endfor %}
+    <span class="muted small">{% blocktrans with cost=data.ai_usage.cost|default:0|floatformat:4 calls=data.ai_usage.calls|default:0 %}{{ calls }} réponses sur 30 jours{% endblocktrans %}</span></section>
+  <section class="card stack"><h2 style="margin:0">{% trans "Mes automatisations" %}</h2>
+    {% for e in data.executions %}<a href="{% url 'automation:execution' e.pk %}">{{ e.workflow.name }} · {{ e.get_status_display }}</a>{% empty %}<p class="muted" style="margin:0">{% trans "Aucune exécution récente." %}</p>{% endfor %}
+    <a class="arrow-link" href="{% url 'automation:workflows' %}">{% trans "Mes workflows" %} →</a></section>
+  <section class="card stack"><h2 style="margin:0">{% trans "Mes factures" %}</h2>
+    {% for i in data.invoices %}<a href="{% url 'billing:invoice_pdf' i.number %}">{{ i.number }} · {{ i.total }} $</a>{% empty %}<p class="muted" style="margin:0">{% trans "Aucune facture." %}</p>{% endfor %}</section>
+  <section class="card stack"><h2 style="margin:0">{% trans "Mes tickets" %}</h2>
+    {% for t in data.tickets %}<a href="{{ t.get_absolute_url }}">{{ t.number }} · {{ t.subject|truncatechars:40 }}</a>{% empty %}<p class="muted" style="margin:0">{% trans "Aucun ticket." %}</p>{% endfor %}
+    <a class="arrow-link" href="{% url 'support:new' %}">{% trans "Nouveau ticket" %} →</a></section>
+</div>
+{% endblock %}

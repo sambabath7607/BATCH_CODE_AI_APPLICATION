@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="automation"{% endblock %}
+{% block title %}{% trans "Intégration" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'automation:integrations' %}">{% trans "Intégrations" %}</a></li><li aria-current="page">{{ integration.name|default:_("Nouvelle") }}</li></ol></nav>
+<div class="narrow stack">
+  <h1>{% if integration.pk %}{{ integration.name }}{% else %}{% trans "Nouvelle intégration" %}{% endif %}</h1>
+  <form method="post" class="card" autocomplete="off">{% csrf_token %}{{ form.as_p }}
+    {% if integration.has_secret %}<p class="muted small">{% trans "Un secret est déjà enregistré (chiffré). Il n'est jamais réaffiché." %}</p>{% endif %}
+    <button class="btn" type="submit">{% trans "Enregistrer" %}</button></form>
+  <div class="card small"><strong>{% trans "Exemples de réglages" %}</strong>
+    <ul><li>{% trans "Courriel" %} : <code>{"to": "equipe@exemple.com"}</code></li>
+      <li>Webhook : <code>{"url": "https://exemple.com/hook", "method": "POST"}</code></li>
+      <li>Slack / Discord : {% trans "collez l'URL du webhook entrant dans « Secret »." %}</li>
+      <li>CRM : <code>{"base_url": "https://api.hubapi.com"}</code> + {% trans "jeton d'accès dans « Secret »." %}</li></ul></div>
+</div>
+{% endblock %}

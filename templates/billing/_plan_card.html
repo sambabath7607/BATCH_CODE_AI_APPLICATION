@@ -1,0 +1,12 @@
+{% load i18n %}<div class="card price-card{% if plan.is_featured %} featured{% endif %}" data-division="{{ plan.division }}">
+  {% if plan.is_featured %}<span class="pill ribbon">{% trans "Populaire" %}</span>{% endif %}
+  <h3 style="margin:0">{{ plan.name }}</h3>
+  {% if plan.product %}<span class="muted small">{{ plan.product.name }}</span>{% endif %}
+  <p class="amount">{{ plan.price|floatformat:"-2" }} $ <small>/ {% if plan.interval == "year" %}{% trans "an" %}{% else %}{% trans "mois" %}{% endif %}</small></p>
+  {% if plan.description %}<p class="muted" style="margin:0">{{ plan.description }}</p>{% endif %}
+  {% if plan.features %}<ul class="checks">{% for f in plan.features %}<li>{{ f }}</li>{% endfor %}</ul>{% endif %}
+  {% if plan.trial_days %}<span class="pill info">{% blocktrans with days=plan.trial_days %}{{ days }} jours d'essai gratuit{% endblocktrans %}</span>{% endif %}
+  <form method="post" action="{% url 'billing:subscribe' plan.slug %}">{% csrf_token %}
+    <button class="btn {% if plan.is_featured %}division{% else %}secondary{% endif %} block" type="submit">{% trans "S'abonner" %}</button>
+  </form>
+</div>

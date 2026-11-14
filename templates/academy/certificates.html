@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="academy"{% endblock %}
+{% block title %}{% trans "Mes certificats" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% include "academy/_student_nav.html" %}
+  <div class="stack">
+    <h1>{% trans "Mes certificats" %}</h1>
+    {% if certificates %}
+    <div class="grid">{% for e in certificates %}
+      <div class="card" style="display:flex;flex-direction:column;gap:10px">
+        <span class="icon-box">{% include "components/icon.html" with name="award" %}</span>
+        <h3 style="margin:0">{{ e.course.title }}</h3>
+        <span class="muted small">{% trans "Obtenu le" %} {{ e.completed_at|date:"j F Y" }} · {% trans "Code" %} {{ e.certificate_code }}</span>
+        <span class="card-footer">
+          <a class="btn small" href="{% url 'learning:certificate' e.course.slug %}">{% trans "Voir" %}</a>
+          <a class="btn secondary small" href="{% url 'learning:certificate_pdf' e.course.slug %}">PDF</a>
+          <a class="small" href="{% url 'learning:certificate_verify' e.certificate_code %}">{% trans "Lien de vérification" %}</a>
+        </span>
+      </div>{% endfor %}
+    </div>
+    {% else %}<p class="muted">{% trans "Terminez un cours pour obtenir votre premier certificat." %}</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

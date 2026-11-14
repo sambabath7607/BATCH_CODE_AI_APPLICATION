@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="academy"{% endblock %}
+{% block title %}{% trans "Ma progression" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% include "academy/_student_nav.html" %}
+  <div class="stack">
+    <h1>{% trans "Ma progression" %}</h1>
+    {% if rows %}
+    <div class="table-wrap"><table class="responsive">
+      <thead><tr><th>{% trans "Cours" %}</th><th>{% trans "Leçons" %}</th><th>{% trans "Quiz réussis" %}</th><th>{% trans "Progression" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+      <tbody>{% for r in rows %}
+        <tr>
+          <td data-label="{% trans "Cours" %}"><a href="{% url 'learning:course_home' r.course.slug %}">{{ r.course.title }}</a></td>
+          <td data-label="{% trans "Leçons" %}">{{ r.done }} / {{ r.total }}</td>
+          <td data-label="{% trans "Quiz réussis" %}">{{ r.quizzes }}</td>
+          <td data-label="{% trans "Progression" %}" style="min-width:140px"><div class="progress"><i style="width:{{ r.percent }}%"></i></div><span class="small muted">{{ r.percent }} %</span></td>
+          <td data-label="{% trans "Statut" %}">{% if r.enrollment.is_completed %}<span class="pill success">{% trans "Terminé" %}</span>{% else %}<span class="pill info">{% trans "En cours" %}</span>{% endif %}</td>
+        </tr>{% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<p class="muted">{% trans "Aucun cours en cours." %} <a href="{% url 'courses:list' %}">{% trans "Trouver une formation" %}</a></p>{% endif %}
+  </div>
+</div>
+{% endblock %}

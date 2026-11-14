@@ -26,7 +26,7 @@
     <label>{% trans "Nombre de places" %}<input type="number" name="seats" min="2" value="{{ post.seats|default:5 }}" required></label>
     {% if discounts %}<p class="small muted" style="margin:0">{% trans "Rabais de volume :" %} {% for n, p in discounts %}{% blocktrans with n=n p=p trimmed %}{{ n }} places et plus, {{ p }} %{% endblocktrans %}{% if not forloop.last %} · {% endif %}{% endfor %}.</p>{% endif %}
   {% endif %}
-  <button class="btn warm large" type="submit">{% trans "Continuer vers le paiement" %}</button>
+  <button class="btn large" type="submit">{% trans "Continuer vers le paiement" %}</button>
   <p class="small muted" style="margin:0">{% trans "Le montant exact (rabais et taxes compris) s'affiche sur la page de paiement sécurisée." %}</p>
 </form>
 </div>

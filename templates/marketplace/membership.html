@@ -36,9 +36,9 @@
         {% endif %}
       </form>
     {% elif user.is_authenticated %}
-      <form method="post" action="{% url 'marketplace:membership_start' %}">{% csrf_token %}<button class="btn warm block large" type="submit">{% trans "S'abonner" %}</button></form>
+      <form method="post" action="{% url 'marketplace:membership_start' %}">{% csrf_token %}<button class="btn block large" type="submit">{% trans "S'abonner" %}</button></form>
     {% else %}
-      <a class="btn warm block large" href="{% url 'login' %}?next={% url 'marketplace:membership' %}">{% trans "Se connecter pour s'abonner" %}</a>
+      <a class="btn block large" href="{% url 'login' %}?next={% url 'marketplace:membership' %}">{% trans "Se connecter pour s'abonner" %}</a>
     {% endif %}
     <ul class="checks small"><li>{% trans "Sans engagement : arrêt à tout moment" %}</li><li>{% trans "Progression conservée" %}</li><li>{% trans "Paiement sécurisé par carte" %}</li></ul>
   </aside>

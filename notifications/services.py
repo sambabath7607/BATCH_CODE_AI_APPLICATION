@@ -14,13 +14,10 @@ def notify(user, title, body="", url="", kind=Notification.Kind.INFO, email=Fals
     note = Notification.objects.create(user=user, title=title, body=body, url=url, kind=kind)
     if email and user.email:
         link = f"\n\n{settings.SITE_URL}{localize_url(url, user_language(user))}" if url else ""
-        send_mail(
-            subject=f"Batch Code IA · {title}",
-            message=f"{body}{link}".strip() or title,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[user.email],
-            fail_silently=True,
-        )
+        # Envoi en tâche de fond (Celery) : la page n'attend pas le serveur de courriel ; nouvel essai en cas d'erreur réseau.
+        from core.tasks import send_email_task
+
+        send_email_task.delay(f"Batch Code IA · {title}", f"{body}{link}".strip() or title, [user.email])
     from .push import send_push
 
     send_push(user, title, body, url)

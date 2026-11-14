@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Vous allez envoyer l'infolettre <strong>« {{ lettre.subject }} »</strong>.</p>
+<ul>
+  <li>Abonnés actifs qui ne l'ont pas encore reçue : <strong>{{ restants }}</strong></li>
+  <li>Envoyés maintenant : <strong>{{ maintenant }}</strong> (limite de {{ limite }} courriels par 24 heures)</li>
+  {% if restants > maintenant %}<li>Les autres pourront être envoyés demain, en relançant la même action.</li>{% endif %}
+</ul>
+<p>Après le début de l'envoi, l'infolettre ne pourra plus être modifiée. Pensez à vous envoyer un essai d'abord.</p>
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="{{ action_checkbox_name }}" value="{{ lettre.pk }}">
+  <input type="hidden" name="action" value="{{ action }}">
+  <input type="hidden" name="confirmer" value="oui">
+  <input type="submit" value="Oui, envoyer">
+  <a href="{% url 'admin:pages_newsletter_changelist' %}" class="button cancel-link">Non, revenir</a>
+</form>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="automation"{% endblock %}
+{% block title %}{% trans "Solutions d'automatisation" %}{% endblock %}
+{% block meta_description %}{% trans "Nous automatisons vos processus : factures, relances, synchronisation de vos outils, agents IA." %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'automation:home' %}">Batch Automation</a></li><li aria-current="page">Solutions</li></ol></nav>
+<div class="page-head"><span class="eyebrow">Batch Automation</span><h1>{% trans "Solutions d'automatisation" %}</h1>
+  <p class="muted">{% trans "Vous n'avez pas le temps de construire vos workflows ? Nous le faisons pour vous, clé en main." %}</p></div>
+{% if packages %}<div class="pricing">{% for package in packages %}{% include "solutions/_package_card.html" %}{% endfor %}</div>
+{% else %}<p class="muted">{% trans "Les forfaits arrivent bientôt." %}</p>{% endif %}
+<section class="cta-band"><div><h2 style="margin:0 0 6px">{% trans "Un processus à automatiser ?" %}</h2><p class="muted" style="margin:0">{% trans "Décrivez-le : nous répondons avec une proposition claire, un prix et un délai." %}</p></div>
+  <a class="btn large" href="{% url 'solutions:quote' %}?division=automation">{% trans "Demander un devis" %}</a></section>
+{% endblock %}

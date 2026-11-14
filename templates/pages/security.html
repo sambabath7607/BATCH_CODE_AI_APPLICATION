@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sécurité" %}{% endblock %}
+{% block meta_description %}{% trans "Comment Batch Code IA protège vos comptes, vos paiements et vos données." %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">{{ BRAND_NAME }}</span>
+  <h1>{% trans "Sécurité" %}</h1>
+  <p>{% trans "Ce que nous faisons pour protéger vos comptes, vos paiements et vos données." %}</p>
+</div>
+<div class="grid-2">
+  <div class="card"><h3>{% trans "Paiements" %}</h3><p class="muted" style="margin:0">{% trans "Les paiements passent par Stripe. Nous ne voyons ni ne conservons jamais votre numéro de carte." %}</p></div>
+  <div class="card"><h3>{% trans "Comptes" %}</h3><p class="muted" style="margin:0">{% trans "Double authentification disponible pour tous, obligatoire pour notre équipe ; blocage temporaire après plusieurs mots de passe erronés." %}</p></div>
+  <div class="card"><h3>{% trans "Données" %}</h3><p class="muted" style="margin:0">{% trans "Connexion chiffrée (HTTPS), secrets chiffrés, conversations IA visibles seulement par vous. Vous pouvez exporter ou supprimer vos données depuis votre compte." %}</p></div>
+  <div class="card"><h3>{% trans "Signaler un problème" %}</h3><p class="muted" style="margin:0">{% blocktrans with email=CONTACT_EMAIL %}Vous pensez avoir trouvé une faille ? Écrivez-nous à {{ email }} : nous répondons rapidement et en toute discrétion.{% endblocktrans %}</p></div>
+</div>
+{% endblock %}

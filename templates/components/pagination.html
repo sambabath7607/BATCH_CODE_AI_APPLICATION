@@ -1,0 +1,5 @@
+{% load i18n platform_ui %}{% comment %}Pagination : « page » (Paginator). Les filtres de l'adresse actuelle (q, type, piste…) sont gardés automatiquement.{% endcomment %}{% if page.has_other_pages %}{% query_without_page as query %}<nav class="pager" aria-label="{% trans "Pagination" %}">
+  {% if page.has_previous %}<a class="btn secondary small" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}" rel="prev">← {% trans "Précédent" %}</a>{% endif %}
+  <span class="muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn secondary small" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}" rel="next">{% trans "Suivant" %} →</a>{% endif %}
+</nav>{% endif %}

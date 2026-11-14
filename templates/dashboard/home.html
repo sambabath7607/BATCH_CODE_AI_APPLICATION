@@ -1,0 +1,36 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Tableau de bord" %}{% endblock %}
+{% block dash_content %}
+<h1>{% blocktrans with name=user.first_name|default:user.username %}Bonjour {{ name }}{% endblocktrans %}</h1>
+<div class="stats">
+  <div class="stat"><b>{{ data.courses }}</b><span>{% trans "formations" %}</span></div>
+  <div class="stat"><b>{{ data.active_subscriptions }}</b><span>{% trans "abonnements actifs" %}</span></div>
+  <div class="stat"><b>{{ data.ai_usage.calls|default:0 }}</b><span>{% trans "réponses IA (30 jours)" %}</span></div>
+  <div class="stat"><b>{{ data.workflows }}</b><span>{% trans "workflows" %}</span></div>
+  <div class="stat"><b>{{ data.open_tickets }}</b><span>{% trans "tickets ouverts" %}</span></div>
+</div>
+<div class="grid-2">
+  <section class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Progression" %}</h2><a href="{% url 'academy:progress' %}">{% trans "Détails" %}</a></div>
+    <div class="row between"><span>{% trans "Progression moyenne" %}</span><b>{{ data.progress.average }} %</b></div>
+    {% for r in data.progress_rows %}<div><div class="row between small"><span>{{ r.course.title|truncatechars:40 }}</span><span>{{ r.percent }} %</span></div>
+      <div class="progress" role="progressbar" aria-valuenow="{{ r.percent }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ r.course.title }}"><i style="width:{{ r.percent }}%"></i></div></div>
+    {% empty %}<p class="muted" style="margin:0">{% trans "Aucun cours suivi." %}</p>{% endfor %}</section>
+  <section class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Projets" %}</h2><a href="{% url 'academy:projects' %}">{% trans "Tout voir" %}</a></div>
+    <div class="row between"><span>{% trans "Devoirs rendus" %}</span><b>{{ data.projects_done }}</b></div>
+    <div class="row between"><span>{% trans "Devoirs à faire" %}</span><b>{{ data.projects_todo }}</b></div></section>
+  <section class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Dernières commandes" %}</h2><a href="{% url 'dashboard:orders' %}">{% trans "Tout voir" %}</a></div>
+    {% for o in data.orders %}<div class="row between"><span>{{ o.number }} · {{ o.items|join:", "|truncatechars:50 }}</span><span>{{ o.total }} $</span></div>
+    {% empty %}<p class="muted" style="margin:0">{% trans "Aucune commande." %}</p>{% endfor %}</section>
+  <section class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Abonnements" %}</h2><a href="{% url 'dashboard:subscriptions' %}">{% trans "Gérer" %}</a></div>
+    {% for s in data.subscriptions %}<div class="row between"><span>{{ s.plan.name }}</span><span class="pill success">{{ s.get_status_display }}</span></div>
+    {% empty %}{% if not data.membership.is_active %}<p class="muted" style="margin:0">{% trans "Aucun abonnement actif." %} <a href="{% url 'solutions:pricing' %}">{% trans "Voir les tarifs" %}</a></p>{% endif %}{% endfor %}
+    {% if data.membership.is_active %}<div class="row between"><span>{% trans "Notions de base" %}</span><span class="pill success">{% trans "Actif" %}</span></div>{% endif %}</section>
+  <section class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Agents IA" %}</h2><a href="{% url 'agents:home' %}">{% trans "Agents" %}</a></div>
+    {% for c in data.conversations %}<a href="{{ c.get_absolute_url }}">{{ c.agent.name }} · {{ c|truncatechars:40 }}</a>
+    {% empty %}<p class="muted" style="margin:0">{% trans "Aucune conversation." %}</p>{% endfor %}</section>
+  <section class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Support" %}</h2><a href="{% url 'support:new' %}">{% trans "Nouveau ticket" %}</a></div>
+    {% for t in data.tickets %}<a href="{{ t.get_absolute_url }}">{{ t.number }} · {{ t.subject|truncatechars:40 }} <span class="pill muted">{{ t.get_status_display }}</span></a>
+    {% empty %}<p class="muted" style="margin:0">{% trans "Aucun ticket." %}</p>{% endfor %}</section>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load i18n seo_platform %}
+{% block body_attrs %} data-division="{{ product.division }}"{% endblock %}
+{% block title %}{{ product.seo_title|default:product.name }}{% endblock %}
+{% block meta_description %}{{ product.seo_description|default:product.tagline }}{% endblock %}
+{% block og_title %}{{ product.name }} · {{ division.name }}{% endblock %}
+{% block og_description %}{{ product.tagline }}{% endblock %}
+{% block head %}{% product_jsonld product %}{% if product.status == "draft" %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb">
+  <li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li>
+  {% url division.url_name as division_url %}<li><a href="{{ division_url }}">{{ division.name }}</a></li>
+  <li aria-current="page">{{ product.name }}</li>
+</ol></nav>
+
+<section class="division-hero">
+  <div>
+    <span class="eyebrow">{{ product.get_product_type_display }}{% if product.category %} · {{ product.category.name }}{% endif %}</span>
+    <h1>{{ product.name }}</h1>
+    {% if product.tagline %}<p class="lead">{{ product.tagline }}</p>{% endif %}
+    <div class="cluster" style="margin-bottom:16px">
+      {% if product.status == "beta" %}<span class="pill warning">{% trans "Bêta" %}</span>{% elif product.status == "live" %}<span class="pill success">{% trans "Disponible" %}</span>{% elif product.status == "draft" %}<span class="pill muted">{% trans "Brouillon" %}</span>{% else %}<span class="pill muted">{% trans "Abandonné" %}</span>{% endif %}
+      {% if product.current_version %}<span class="pill info">v{{ product.current_version }}</span>{% endif %}
+    </div>
+    <div class="cluster">
+      {% if plans %}<a class="btn large" href="#plans">{% trans "Voir les plans" %}</a>{% endif %}
+      {% if product.website_url %}<a class="btn {% if plans %}secondary{% else %}division{% endif %} large" href="{{ product.website_url }}" target="_blank" rel="noopener">{% trans "Ouvrir le produit" %}</a>{% endif %}
+      {% url 'solutions:quote' as quote_url %}{% if quote_url %}<a class="btn secondary large" href="{{ quote_url }}?division={{ product.division }}&produit={{ product.slug }}">{% trans "Nous contacter" %}</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="row" style="gap:12px">{% if product.logo %}<img src="{{ product.logo.url }}" alt="" width="56" height="56" style="border-radius:12px">{% else %}<span class="icon-box">{% include "components/icon.html" with name="software" %}</span>{% endif %}<div><b>{{ product.name }}</b><br><span class="small muted">{{ product.get_product_type_display }}</span></div></div>
+    {% if product.features.all %}<ul class="checks" style="margin-top:16px">{% for f in product.features.all|slice:":4" %}<li>{{ f.title }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+</section>
+
+{% if product.description %}
+<section class="section prose" style="margin-top:32px">{{ product.description|linebreaks }}</section>
+{% endif %}
+
+{% if product.features.all %}
+<section class="section" style="margin-top:56px" aria-labelledby="features">
+  <h2 id="features">{% trans "Fonctionnalités" %}</h2>
+  <div class="grid">
+    {% for f in product.features.all %}
+      <div class="card"><span class="icon-box">{% include "components/icon.html" with name="check" %}</span><h3 style="margin-top:12px">{{ f.title }}</h3>{% if f.description %}<p class="muted" style="margin:0">{{ f.description }}</p>{% endif %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if product.images.all %}
+<section class="section" style="margin-top:56px" aria-labelledby="gallery">
+  <h2 id="gallery">{% trans "Captures d'écran" %}</h2>
+  <div class="grid-2">{% for img in product.images.all %}<img src="{{ img.image.url }}" alt="{{ img.alt }}" loading="lazy" style="border-radius:14px;border:1px solid var(--line);height:auto">{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if plans %}
+<section class="section" style="margin-top:56px" id="plans" aria-labelledby="plans-title">
+  <h2 id="plans-title">{% trans "Plans et tarifs" %}</h2>
+  <div class="pricing">{% for plan in plans %}{% include "billing/_plan_card.html" %}{% endfor %}</div>
+</section>
+{% elif product.price_from is not None or product.pricing_note %}
+<section class="section" style="margin-top:56px">
+  <div class="card"><strong>{% trans "Prix" %} :</strong> {% if product.is_free %}{% trans "Gratuit" %}{% elif product.price_from is not None %}{% blocktrans with price=product.price_from|floatformat:"-2" %}dès {{ price }} ${% endblocktrans %}{% endif %} {{ product.pricing_note }}</div>
+</section>
+{% endif %}
+
+{% if docs or product.docs_url %}
+<section class="section" style="margin-top:56px" aria-labelledby="docs-title">
+  <h2 id="docs-title">{% trans "Documentation" %}</h2>
+  <ul class="checks">
+    {% for page in docs %}<li><a href="{{ page.get_absolute_url }}">{{ page.title }}</a></li>{% endfor %}
+    {% if product.docs_url %}<li><a href="{{ product.docs_url }}" target="_blank" rel="noopener">{% trans "Documentation complète" %}</a></li>{% endif %}
+  </ul>
+</section>
+{% endif %}
+
+{% if product.versions.all %}
+<section class="section" style="margin-top:56px" aria-labelledby="versions-title">
+  <h2 id="versions-title">{% trans "Historique des versions" %}</h2>
+  <div class="stack">
+    {% for v in product.versions.all|slice:":5" %}<div class="card"><strong>v{{ v.version }}</strong> <span class="muted small">· {{ v.released_at|date:"j F Y" }}</span>{% if v.notes %}<div class="muted" style="margin-top:6px">{{ v.notes|linebreaksbr }}</div>{% endif %}</div>{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes commandes" %}{% endblock %}
+{% block dash_content %}
+<h1>{% trans "Mes commandes" %}</h1>
+{% if orders %}
+<div class="table-wrap"><table class="responsive">
+  <thead><tr><th>{% trans "Commande" %}</th><th>{% trans "Date" %}</th><th>{% trans "Contenu" %}</th><th class="num">{% trans "Total" %}</th><th>{% trans "Statut" %}</th></tr></thead>
+  <tbody>{% for o in orders %}<tr>
+    <td data-label="{% trans "Commande" %}">{{ o.number }}{% if o.kind == "academy" %} <span class="pill" data-division="academy">Academy</span>{% endif %}</td>
+    <td data-label="{% trans "Date" %}">{{ o.date|date:"Y-m-d" }}</td>
+    <td data-label="{% trans "Contenu" %}">{{ o.items|join:", "|truncatechars:80 }}</td>
+    <td class="num" data-label="{% trans "Total" %}">{{ o.total }} $</td>
+    <td data-label="{% trans "Statut" %}">{% if o.paid %}<span class="pill success">{{ o.status }}</span>{% else %}<span class="pill muted">{{ o.status }}</span>{% endif %}
+      {% if o.kind == "academy" and o.paid %}<a class="small" href="{% url 'marketplace:invoice' o.object.pk %}">{% trans "Facture" %}</a>{% endif %}</td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+<p class="muted small">{% trans "Remboursement d'une formation :" %} <a href="{% url 'marketplace:orders' %}">{% trans "Mes achats de formations" %}</a></p>
+{% else %}<p class="muted">{% trans "Aucune commande." %}</p>{% endif %}
+{% endblock %}

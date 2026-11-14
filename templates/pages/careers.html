@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Carrières" %}{% endblock %}
+{% block meta_description %}{% trans "Travailler avec Batch Code IA : développeurs, formateurs et spécialistes de l'IA." %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <span class="eyebrow">{{ BRAND_NAME }}</span>
+  <h1>{% trans "Carrières" %}</h1>
+  <p>{% trans "Aucun poste n'est ouvert pour le moment. Nous travaillons régulièrement avec des développeurs, des formateurs et des spécialistes de l'IA en mission." %}</p>
+</div>
+<div class="grid-3">
+  <div class="card"><span class="icon-box">{% include "components/icon.html" with name="software" %}</span><h3 style="margin-top:12px">{% trans "Développement" %}</h3><p class="muted" style="margin:0">{% trans "Django, API, applications web, intégrations." %}</p></div>
+  <div class="card"><span class="icon-box">{% include "components/icon.html" with name="academy" %}</span><h3 style="margin-top:12px">{% trans "Formation" %}</h3><p class="muted" style="margin:0">{% trans "Enseigner sur Batch Academy : cours, sessions en direct, correction de projets." %}</p></div>
+  <div class="card"><span class="icon-box">{% include "components/icon.html" with name="ai" %}</span><h3 style="margin-top:12px">{% trans "Intelligence artificielle" %}</h3><p class="muted" style="margin:0">{% trans "Conception d'agents, d'automatisations et de solutions IA." %}</p></div>
+</div>
+<section class="cta-band">
+  <div><h2>{% trans "Envie de collaborer ?" %}</h2><p>{% trans "Présentez-vous en quelques lignes, avec un lien vers vos réalisations." %}</p></div>
+  <a class="btn large" href="{% url 'pages:contact' %}">{% trans "Nous écrire" %}</a>
+</section>
+{% endblock %}

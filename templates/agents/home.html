@@ -1,0 +1,28 @@
+{% extends "core/division_base.html" %}
+{% load i18n %}
+{% block hero_title %}{% trans "Une IA qui travaille pour vous." %}{% endblock %}
+{% block hero_lead %}{% trans "Des agents qui exécutent des tâches complètes, des copilotes qui assistent vos équipes et des solutions IA conçues pour votre métier." %}{% endblock %}
+{% block hero_actions %}
+  <a class="btn large" href="{% url 'agents:list' 'agents' %}">{% trans "Essayer nos agents" %}</a>
+  <a class="btn secondary large" href="{% url 'solutions:quote' %}?division=ai">{% trans "Un agent sur mesure" %}</a>
+{% endblock %}
+{% block division_content %}
+<section class="section reveal" aria-labelledby="ai-areas">
+  <div class="section-head"><div><span class="eyebrow">Batch AI</span><h2 id="ai-areas">{% trans "Quatre façons d'utiliser l'IA" %}</h2></div></div>
+  <div class="grid-4">
+    <a class="card card-link" href="{% url 'agents:list' 'agents' %}"><span class="icon-box">{% include "components/icon.html" with name="agent" %}</span><h3>AI Agents</h3><p class="muted" style="margin:0">{% trans "Ils exécutent une tâche de bout en bout avec vos outils : rechercher, rédiger, classer, relancer." %}</p><span class="card-footer"><span class="arrow-link">{% trans "Voir les agents" %} {% include "components/icon.html" with name="arrow-right" %}</span></span></a>
+    <a class="card card-link" href="{% url 'agents:list' 'copilots' %}"><span class="icon-box">{% include "components/icon.html" with name="copilot" %}</span><h3>AI Copilots</h3><p class="muted" style="margin:0">{% trans "Ils assistent une personne pendant son travail ; la décision reste humaine." %}</p><span class="card-footer"><span class="arrow-link">{% trans "Voir les copilotes" %} {% include "components/icon.html" with name="arrow-right" %}</span></span></a>
+    <a class="card card-link" href="{% url 'agents:list' 'solutions' %}"><span class="icon-box">{% include "components/icon.html" with name="puzzle" %}</span><h3>AI Solutions</h3><p class="muted" style="margin:0">{% trans "Des solutions complètes, conçues et intégrées pour votre entreprise." %}</p><span class="card-footer"><span class="arrow-link">{% trans "Voir les solutions" %} {% include "components/icon.html" with name="arrow-right" %}</span></span></a>
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="layers" %}</span><h3 style="margin-top:12px">AI Platform</h3><p class="muted" style="margin:0">{% trans "Plusieurs fournisseurs de modèles (Claude, OpenAI, compatibles), outils sécurisés, quotas et coûts suivis à chaque réponse." %}</p></div>
+  </div>
+</section>
+
+<section class="section reveal" aria-labelledby="agents-title">
+  <div class="section-head">
+    <div><span class="eyebrow">{% trans "Disponibles maintenant" %}</span><h2 id="agents-title">{% trans "Nos agents et copilotes" %}</h2></div>
+    <a class="arrow-link" href="{% url 'agents:list' 'agents' %}">{% trans "Tous les agents" %} {% include "components/icon.html" with name="arrow-right" %}</a>
+  </div>
+  {% if agents %}<div class="grid-3">{% for agent in agents %}{% include "components/agent_card.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">{% trans "Les premiers agents arrivent bientôt." %}</p>{% endif %}
+</section>
+{% endblock %}

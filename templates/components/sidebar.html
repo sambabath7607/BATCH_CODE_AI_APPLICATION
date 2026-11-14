@@ -1,0 +1,4 @@
+{% load i18n %}{% comment %}Sidebar : barre latérale des espaces applicatifs. « items » = liste de (nom d'URL, libellé, icône) ; « title » = titre ; « current » = nom d'URL de la page.{% endcomment %}<nav class="sidebar" aria-label="{{ title }}">
+  <h4>{{ title }}</h4>
+  {% for url, label, icon in items %}{% if url == "-" %}<h4>{{ label }}</h4>{% else %}<a href="{% url url %}" {% if url == current %}aria-current="page"{% endif %}>{% include "components/icon.html" with name=icon %}{{ label }}</a>{% endif %}{% endfor %}
+</nav>

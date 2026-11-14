@@ -1,0 +1,26 @@
+{% extends "core/division_base.html" %}
+{% load i18n %}
+{% block hero_title %}{% trans "Des logiciels prêts à travailler." %}{% endblock %}
+{% block hero_lead %}{% trans "SaaS, API et outils pour développeurs, et des applications construites sur mesure pour votre entreprise." %}{% endblock %}
+{% block hero_actions %}
+  <a class="btn large" href="{% url 'catalog:products' %}">{% trans "Voir les produits" %}</a>
+  <a class="btn secondary large" href="{% url 'solutions:quote' %}?division=software">{% trans "Créer une application sur mesure" %}</a>
+{% endblock %}
+{% block division_content %}
+<section class="section reveal" aria-labelledby="products-title">
+  <div class="section-head">
+    <div><span class="eyebrow">{% trans "Catalogue" %}</span><h2 id="products-title">{% trans "Nos produits" %}</h2></div>
+    <a class="arrow-link" href="{% url 'catalog:products' %}">{% trans "Tous les produits" %} {% include "components/icon.html" with name="arrow-right" %}</a>
+  </div>
+  {% if products %}<div class="grid-3">{% for product in products %}{% include "components/product_card.html" %}{% endfor %}</div>
+  {% else %}<p class="muted">{% trans "Les premiers produits arrivent bientôt." %}</p>{% endif %}
+</section>
+<section class="section reveal" aria-labelledby="types-title">
+  <div class="section-head"><div><span class="eyebrow">Batch Software</span><h2 id="types-title">{% trans "Quatre familles de produits" %}</h2></div></div>
+  <div class="grid-4">
+    {% for item in division.menu %}{% load platform_ui %}{% menu_url item as item_url %}
+      <a class="card card-link" href="{{ item_url }}"><span class="icon-box">{% include "components/icon.html" with name=item.icon %}</span><h3>{{ item.label }}</h3><p class="muted" style="margin:0">{{ item.description }}</p></a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+# Développement local complet : docker compose up --build
+# Puis : http://localhost:8000  (créer un administrateur : docker compose exec web python manage.py createsuperuser)
+# Les valeurs ci-dessous sont des valeurs de DÉVELOPPEMENT, jamais des secrets de production.
+
+x-app: &app
+  build: .
+  env_file:
+    - path: .env
+      required: false
+  environment:
+    DJANGO_ENV: development
+    DJANGO_DEBUG: "1"
+    DJANGO_SECRET_KEY: dev-only-docker-change-me
+    DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+    DATABASE_URL: postgres://batchcode:batchcode@db:5432/batchcode
+    REDIS_URL: redis://redis:6379/0
+    SITE_URL: http://localhost:8000
+  volumes:
+    - media:/app/media
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  web:
+    <<: *app
+    environment:
+      DJANGO_ENV: development
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: dev-only-docker-change-me
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,web
+      DATABASE_URL: postgres://batchcode:batchcode@db:5432/batchcode
+      REDIS_URL: redis://redis:6379/0
+      SITE_URL: http://localhost:8000
+      RUN_MIGRATIONS: "1"
+    ports:
+      - "8000:8000"
+
+  worker:
+    <<: *app
+    command: ["celery", "-A", "config", "worker", "-l", "info", "--concurrency", "2"]
+    healthcheck:
+      disable: true
+
+  beat:
+    <<: *app
+    command: ["celery", "-A", "config", "beat", "-l", "info", "--schedule", "/tmp/celerybeat-schedule"]
+    healthcheck:
+      disable: true
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: batchcode
+      POSTGRES_USER: batchcode
+      POSTGRES_PASSWORD: batchcode
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U batchcode -d batchcode"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  media:

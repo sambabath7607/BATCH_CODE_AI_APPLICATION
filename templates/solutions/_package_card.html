@@ -1,0 +1,9 @@
+{% load i18n %}<div class="card price-card{% if package.is_featured %} featured{% endif %}" data-division="{{ package.division }}">
+  {% if package.is_featured %}<span class="pill ribbon">{% trans "Le plus choisi" %}</span>{% endif %}
+  <h3 style="margin:0"><a href="{{ package.get_absolute_url }}" style="color:inherit;text-decoration:none">{{ package.name }}</a></h3>
+  <p class="muted" style="margin:0">{{ package.summary }}</p>
+  <p class="amount">{% if package.price_is_starting %}<small>{% trans "à partir de" %}</small> {% endif %}{{ package.price|floatformat:"-2" }} $</p>
+  {% if package.deliverables %}<ul class="checks">{% for d in package.deliverables|slice:":5" %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}
+  <span class="muted small">{% blocktrans with days=package.delivery_days %}Livré en {{ days }} jours ouvrables{% endblocktrans %}</span>
+  <a class="btn {% if package.is_featured %}division{% else %}secondary{% endif %} block" href="{{ package.get_absolute_url }}">{% trans "Voir le forfait" %}</a>
+</div>

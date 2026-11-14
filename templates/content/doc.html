@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ page.title }} · {% trans "Documentation" %}{% endblock %}
+{% block meta_description %}{{ page.summary|default:page.title }}{% endblock %}
+{% block head %}{% if not page.is_published %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb"><li><a href="{% url 'content:docs' %}">{% trans "Documentation" %}</a></li><li>{{ page.section }}</li><li aria-current="page">{{ page.title }}</li></ol></nav>
+<div class="docs-layout">
+  <nav class="dash-nav" aria-label="{% trans "Sommaire de la documentation" %}">
+    {% for section, pages in sections.items %}<h4>{{ section }}</h4>
+      {% for p in pages %}<a href="{{ p.get_absolute_url }}" {% if p.pk == page.pk %}aria-current="page"{% endif %}>{{ p.title }}</a>{% endfor %}{% endfor %}
+  </nav>
+  <article class="prose">
+    <h1>{{ page.title }}</h1>
+    {% if page.product %}<p class="muted">{% trans "Produit" %} : <a href="{{ page.product.get_absolute_url }}">{{ page.product.name }}</a></p>{% endif %}
+    {{ body }}
+    <p class="muted small">{% trans "Mis à jour le" %} {{ page.updated_at|date:"j F Y" }}</p>
+  </article>
+</div>
+{% endblock %}

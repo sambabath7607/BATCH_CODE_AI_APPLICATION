@@ -1,6 +1,6 @@
 // Service worker de Batch Code IA : rend le site installable et affiche une page claire hors ligne.
 // Il ne met JAMAIS en cache les pages du site (comptes, cours, paiements) : seulement les fichiers statiques.
-const VERSION = "v8";
+const VERSION = "v9";  // v9 : nouveau design system (novembre 2026)
 const STATIC_CACHE = "bci-static-" + VERSION;
 const OFFLINE_URL = "/hors-ligne/";
 

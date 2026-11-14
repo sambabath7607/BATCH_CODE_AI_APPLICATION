@@ -1,0 +1,27 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes abonnements" %}{% endblock %}
+{% block dash_content %}
+<h1>{% trans "Mes abonnements" %}</h1>
+{% for s in subs %}
+  <div class="card stack">
+    <div class="row between"><h2 style="margin:0">{{ s.plan.name }}{% if s.plan.product %} · {{ s.plan.product.name }}{% endif %}</h2>
+      {% if s.is_active %}<span class="pill success">{{ s.get_status_display }}</span>{% else %}<span class="pill muted">{{ s.get_status_display }}</span>{% endif %}</div>
+    <p class="muted" style="margin:0">{{ s.plan.price }} $ / {{ s.plan.get_interval_display|lower }}{% if s.current_period_end %} · {% if s.cancel_at_period_end %}{% trans "se termine le" %}{% else %}{% trans "renouvellement le" %}{% endif %} {{ s.current_period_end|date:"j F Y" }}{% endif %}</p>
+    {% if s.is_active %}
+      {% if s.cancel_at_period_end %}
+        <form method="post" action="{% url 'billing:subscription_resume' s.pk %}">{% csrf_token %}<button class="btn small" type="submit">{% trans "Reprendre l'abonnement" %}</button></form>
+      {% else %}
+        <form method="post" action="{% url 'billing:subscription_cancel' s.pk %}" onsubmit="return confirm('{% trans "Annuler à la fin de la période payée ?" %}')">{% csrf_token %}<button class="btn danger small" type="submit">{% trans "Annuler l'abonnement" %}</button></form>
+      {% endif %}
+    {% endif %}
+  </div>
+{% empty %}
+  {% if not membership %}<p class="muted">{% trans "Aucun abonnement." %} <a href="{% url 'solutions:pricing' %}">{% trans "Voir les tarifs" %}</a></p>{% endif %}
+{% endfor %}
+{% if membership %}
+  <div class="card stack"><div class="row between"><h2 style="margin:0">{% trans "Notions de base" %} · Academy</h2>
+    {% if membership.is_active %}<span class="pill success">{% trans "Actif" %}</span>{% else %}<span class="pill muted">{{ membership.status }}</span>{% endif %}</div>
+    <a href="{% url 'marketplace:membership' %}">{% trans "Gérer cet abonnement" %}</a></div>
+{% endif %}
+{% endblock %}

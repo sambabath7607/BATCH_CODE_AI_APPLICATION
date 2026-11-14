@@ -5,14 +5,16 @@
 <div class="narrow stack">
   <h1>{% trans "Mon profil" %}</h1>
   <p class="muted">{{ user.username }} · {{ user.email }} · {{ user.get_role_display }}</p>
-  <form method="post" class="card">
+  <form method="post" class="card" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
+    <h2>{% trans "Coordonnées" %}</h2>
+    {{ details_form.as_p }}
     <button class="btn" type="submit">{% trans "Enregistrer" %}</button>
   </form>
   <div class="card stack">
     <h2>{% trans "Sécurité et données" %}</h2>
-    <p style="margin:0"><a href="{% url 'accounts:security' %}">{% trans "Double authentification" %}</a>{% if not user.email_verified %} · <span class="muted">{% trans "courriel non confirmé" %}</span>{% endif %}</p>
+    <p style="margin:0"><a href="{% url 'accounts:security' %}">{% trans "Double authentification" %}</a> · <a href="{% url 'password_change' %}">{% trans "Changer mon mot de passe" %}</a>{% if not user.email_verified %} · <span class="muted">{% trans "courriel non confirmé" %}</span>{% endif %}</p>
     <p style="margin:0"><a href="{% url 'accounts:export_data' %}">{% trans "Télécharger mes données (JSON)" %}</a></p>
     <p style="margin:0"><a href="{% url 'accounts:delete_account' %}">{% trans "Supprimer mon compte" %}</a></p>
   </div>

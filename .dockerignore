@@ -1,0 +1,15 @@
+.git
+.github
+.idea
+.venv
+.claude
+**/__pycache__
+**/*.pyc
+.env
+db.sqlite3
+media
+staticfiles
+frontend/node_modules
+mobile
+*.java
+docs/rapport_*.md

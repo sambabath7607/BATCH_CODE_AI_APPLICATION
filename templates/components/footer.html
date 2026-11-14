@@ -1,0 +1,67 @@
+{% load i18n static platform_ui %}{% url_or_empty 'content:docs' as u_docs %}{% url_or_empty 'content:blog' as u_blog %}
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="{% url 'pages:home' %}" aria-label="{% trans "Batch Code IA, accueil" %}"><img src="{% static 'img/favicon.svg' %}" alt="" width="28" height="28"><span>BATCH CODE IA</span></a>
+      <p>{% trans "Intelligence artificielle, logiciels, automatisation et formation, pour les entreprises et les développeurs." %}</p>
+      <form class="newsletter" method="post" action="{% url 'pages:newsletter' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <label for="nl-email" class="sr-only">{% trans "Courriel pour l'infolettre" %}</label>
+        <input id="nl-email" type="email" name="email" placeholder="{% trans "Votre courriel" %}" required autocomplete="email">
+        <button class="btn secondary" type="submit">{% trans "S'abonner" %}</button>
+      </form>
+      <div class="social">
+        {% if YOUTUBE_URL %}<a href="{{ YOUTUBE_URL }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube">{% include "components/icon.html" with name="youtube" %}</a>{% endif %}
+        {% if LINKEDIN_URL %}<a href="{{ LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">{% include "components/icon.html" with name="linkedin" %}</a>{% endif %}
+        {% if GITHUB_URL %}<a href="{{ GITHUB_URL }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">{% include "components/icon.html" with name="github" %}</a>{% endif %}
+      </div>
+    </div>
+    <div>
+      <h4>{{ BRAND_NAME }}</h4>
+      <ul>
+        <li><a href="{% url 'pages:home' %}">{% trans "Accueil" %}</a></li>
+        {% for d in DIVISIONS %}{% url d.url_name as d_url %}<li><a href="{{ d_url }}">{{ d.name|cut:"Batch " }}</a></li>{% endfor %}
+        <li><a href="{% url 'solutions:pricing' %}">{% trans "Tarifs" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{% trans "Entreprise" %}</h4>
+      <ul>
+        <li><a href="{% url 'pages:about' %}">{% trans "À propos" %}</a></li>
+        <li><a href="{% url 'pages:careers' %}">{% trans "Carrières" %}</a></li>
+        <li><a href="{% url 'pages:contact' %}">{% trans "Contact" %}</a></li>
+        <li><a href="{% url 'solutions:home' %}">Solutions</a></li>
+        <li><a href="{% url 'solutions:quote' %}">{% trans "Demander un devis" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{% trans "Ressources" %}</h4>
+      <ul>
+        {% if u_docs %}<li><a href="{{ u_docs }}">{% trans "Documentation" %}</a></li>{% endif %}
+        {% if u_blog %}<li><a href="{{ u_blog }}">Blog</a></li>{% endif %}
+        <li><a href="{% url 'pages:faq' %}">{% trans "Centre d'aide" %}</a></li>
+        <li><a href="{% url 'pages:projects' %}">{% trans "Projets" %}</a></li>
+        <li><a href="{% url 'pages:resources' %}">{% trans "Ressources" %}</a></li>
+        <li><a href="{% url 'pages:playground' %}">{% trans "Atelier de code" %}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>{% trans "Légal" %}</h4>
+      <ul>
+        <li><a href="{% url 'pages:privacy' %}">{% trans "Confidentialité" %}</a></li>
+        <li><a href="{% url 'pages:terms' %}">{% trans "Conditions d'utilisation" %}</a></li>
+        <li><a href="{% url 'pages:security' %}">{% trans "Sécurité" %}</a></li>
+        <li><a href="{% url 'pages:refund_policy' %}">{% trans "Remboursement" %}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {% now "Y" %} Batch Code IA</span>
+    <form method="post" action="{% url 'set_language' %}" class="lang-switch cluster" style="gap:4px">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% get_current_language as CURRENT_LANGUAGE %}{% get_available_languages as LANGS %}
+      {% for code, name in LANGS %}{% get_language_info for code as li %}<button class="link" type="submit" name="language" value="{{ code }}" lang="{{ code }}"{% if code == CURRENT_LANGUAGE %} aria-current="true" style="color:var(--foreground);font-weight:600"{% endif %}>{{ li.name_local|capfirst }}</button>{% endfor %}
+    </form>
+  </div>
+</footer>

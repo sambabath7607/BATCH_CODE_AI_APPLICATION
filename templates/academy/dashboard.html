@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="academy"{% endblock %}
+{% block title %}{% trans "Espace étudiant" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="app-shell">
+  {% include "academy/_student_nav.html" %}
+  <div class="stack">
+    <h1>{% blocktrans with name=user.first_name|default:user.username %}Bonjour {{ name }}{% endblocktrans %}</h1>
+    <div class="stats">
+      <div class="stat"><b>{{ summary.courses }}</b><span>{% trans "cours suivis" %}</span></div>
+      <div class="stat"><b>{{ summary.completed }}</b><span>{% trans "cours terminés" %}</span></div>
+      <div class="stat"><b>{{ summary.lessons }}</b><span>{% trans "leçons terminées" %}</span></div>
+      <div class="stat"><b>{{ summary.average }} %</b><span>{% trans "progression moyenne" %}</span></div>
+    </div>
+    <h2>{% trans "Reprendre" %}</h2>
+    {% if rows %}
+      <div class="grid">{% for r in rows %}
+        <a class="card division-card" href="{% url 'learning:course_home' r.course.slug %}">
+          <h3 style="margin:0">{{ r.course.title }}</h3>
+          <div class="progress" role="progressbar" aria-valuenow="{{ r.percent }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ r.percent }}%"></i></div>
+          <span class="muted small">{% blocktrans with done=r.done total=r.total %}{{ done }} leçons sur {{ total }}{% endblocktrans %} · {{ r.percent }} %</span>
+        </a>{% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">{% trans "Aucun cours en cours." %} <a href="{% url 'courses:list' %}">{% trans "Trouver une formation" %}</a></p>
+    {% endif %}
+    {% if certificates %}
+      <h2>{% trans "Derniers certificats" %}</h2>
+      <ul class="checks">{% for e in certificates %}<li><a href="{% url 'learning:certificate' e.course.slug %}">{{ e.course.title }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

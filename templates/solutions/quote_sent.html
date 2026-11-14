@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Demande envoyée" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="narrow stack" style="margin:40px auto">
+  <h1>{% trans "Merci, votre demande est envoyée" %}</h1>
+  <p>{% trans "Nous vous répondons sous 2 jours ouvrables avec une proposition claire, un prix et un délai." %}</p>
+  <div class="cluster"><a class="btn" href="{% url 'solutions:pricing' %}">{% trans "Voir les tarifs" %}</a><a class="btn secondary" href="{% url 'pages:home' %}">{% trans "Retour à l'accueil" %}</a></div>
+</div>
+{% endblock %}

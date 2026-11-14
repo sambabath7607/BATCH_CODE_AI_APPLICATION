@@ -1,0 +1,12 @@
+{% load i18n %}{% comment %}ProductCard : logo, nom, type, description, fonctionnalités, prix, appel à l'action.{% endcomment %}<a class="card card-link product-card" href="{{ product.get_absolute_url }}">
+  <div class="row" style="gap:12px;margin:0">
+    {% if product.logo %}<img class="logo" src="{{ product.logo.url }}" alt="" width="44" height="44" loading="lazy">{% else %}<span class="icon-box">{% if product.product_type == "api" %}{% include "components/icon.html" with name="plug" %}{% elif product.product_type == "dev_tool" %}{% include "components/icon.html" with name="terminal" %}{% elif product.product_type == "saas" %}{% include "components/icon.html" with name="cloud" %}{% else %}{% include "components/icon.html" with name="software" %}{% endif %}</span>{% endif %}
+    <div><h3 style="font-size:1.05rem">{{ product.name }}</h3><span class="small muted">{{ product.get_product_type_display }}</span></div>
+  </div>
+  {% if product.tagline %}<p class="muted" style="margin:0">{{ product.tagline }}</p>{% endif %}
+  {% with features=product.features.all %}{% if features %}<ul>{% for f in features|slice:":3" %}<li>{{ f.title }}</li>{% endfor %}</ul>{% endif %}{% endwith %}
+  <div class="card-footer">
+    <span class="price">{% if product.price_from is not None %}{% if product.is_free %}{% trans "Gratuit" %}{% else %}{% blocktrans with price=product.price_from|floatformat:"-2" %}dès {{ price }} ${% endblocktrans %} <small>{{ product.pricing_note }}</small>{% endif %}{% else %}<small>{{ product.pricing_note|default:_("Sur devis") }}</small>{% endif %}</span>
+    <span class="arrow-link">{% trans "Découvrir" %} {% include "components/icon.html" with name="arrow-right" %}</span>
+  </div>
+</a>

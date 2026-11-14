@@ -1,6 +1,9 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n seo_platform %}
 {% block title %}{{ course.title }}{% endblock %}
+{% block meta_description %}{{ course.subtitle|default:course.description|striptags|truncatechars:155 }}{% endblock %}
+{% block og_title %}{{ course.title }}{% endblock %}
+{% block head %}{% if course.is_published %}{% course_jsonld course %}{% else %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 {% block content %}
 <div class="split">
   <div class="stack">
@@ -69,10 +72,12 @@
       <a class="btn block" href="{% url 'learning:course_home' course.slug %}">{% trans "Accéder au cours" %}</a>
     {% elif own %}
       <a class="btn" href="{% url 'courses:course_edit' course.pk %}">{% trans "Modifier mon cours" %}</a>
+    {% elif has_academy_access and course.is_published %}
+      <form method="post" action="{% url 'billing:academy_open' course.slug %}">{% csrf_token %}<button class="btn block large" type="submit">{% trans "Suivre avec Academy tout inclus" %}</button></form>
     {% elif course.in_subscription and has_membership %}
-      <form method="post" action="{% url 'marketplace:membership_open_course' course.slug %}">{% csrf_token %}<button class="btn warm block large" type="submit">{% trans "Suivre avec mon abonnement" %}</button></form>
+      <form method="post" action="{% url 'marketplace:membership_open_course' course.slug %}">{% csrf_token %}<button class="btn block large" type="submit">{% trans "Suivre avec mon abonnement" %}</button></form>
     {% elif course.in_subscription and not course.price %}
-      <a class="btn warm block large" href="{% url 'marketplace:membership' %}">{% trans "Inclus dans l'abonnement" %}</a>
+      <a class="btn block large" href="{% url 'marketplace:membership' %}">{% trans "Inclus dans l'abonnement" %}</a>
     {% elif can_apply %}
       <form method="post" action="{% url 'courses:apply_to_teach' course.pk %}" class="stack">{% csrf_token %}
         <textarea name="message" rows="3" maxlength="1500" placeholder="Pourquoi souhaitez-vous enseigner dans cette formation ? (facultatif)"></textarea>
@@ -100,7 +105,7 @@
           <input type="text" name="coupon" maxlength="30" placeholder="{% trans "CODE" %}" autocomplete="off" aria-label="{% trans "Code promo" %}">
         </details>
         {% endif %}
-        <button class="btn warm block large" type="submit">{% if course.is_free %}{% trans "S'inscrire gratuitement" %}{% else %}{% trans "Acheter cette formation" %}{% endif %}</button>
+        <button class="btn block large" type="submit">{% if course.is_free %}{% trans "S'inscrire gratuitement" %}{% else %}{% trans "Acheter cette formation" %}{% endif %}</button>
       </form>
       {% if not course.is_free %}
       <p class="small" style="margin:0"><a href="{% url 'marketplace:group_buy' 'cadeau' course.pk %}">{% trans "Offrir cette formation" %}</a> · <a href="{% url 'marketplace:group_buy' 'equipe' course.pk %}">{% trans "Licence d'équipe" %}</a></p>

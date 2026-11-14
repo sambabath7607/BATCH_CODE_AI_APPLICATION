@@ -58,6 +58,11 @@ class Course(models.Model):
 
     review_status = models.CharField("Validation", max_length=10, choices=Review.choices, default=Review.DRAFT)
     review_note = models.CharField(gettext_lazy("Remarque de l'équipe"), max_length=400, blank=True)
+    position = models.PositiveIntegerField(
+        gettext_lazy("Position"), default=0, db_index=True,
+        help_text=gettext_lazy("Ordre d'affichage sur le site : 1 en premier. Si une autre formation a déjà ce numéro, "
+                               "elle prend l'ancien numéro de celle-ci (les deux s'échangent)."),
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -72,6 +77,13 @@ class Course(models.Model):
                 slug = f"{base}-{n}"
                 n += 1
             self.slug = slug
+        if not self.position:  # nouvelle formation (ou sans numéro) : à la fin de la liste
+            self.position = (Course.objects.exclude(pk=self.pk).aggregate(m=models.Max("position"))["m"] or 0) + 1
+        elif self.pk:
+            ancienne = Course.objects.filter(pk=self.pk).values_list("position", flat=True).first()
+            if ancienne and ancienne != self.position:
+                # le numéro est pris par une autre formation : elle reçoit l'ancien numéro de celle-ci (échange)
+                Course.objects.filter(position=self.position).exclude(pk=self.pk).update(position=ancienne)
         super().save(*args, **kwargs)
 
     def get_absolute_url(self):

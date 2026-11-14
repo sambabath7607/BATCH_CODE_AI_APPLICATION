@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Paiement" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="narrow stack" style="margin:40px auto">
+  {% if order.status == "paid" %}
+    <h1>{% trans "Paiement reçu. Merci !" %}</h1>
+    <p>{% blocktrans with number=order.number %}Votre commande {{ number }} est confirmée. Un courriel de confirmation vous a été envoyé.{% endblocktrans %}</p>
+    {% if order.kind == "deposit" %}<p class="muted">{% trans "Nous vous contactons sous 2 jours ouvrables pour démarrer votre projet." %}</p>{% endif %}
+  {% else %}
+    <h1>{% trans "Paiement en cours de confirmation" %}</h1>
+    <p class="muted">{% trans "Stripe confirme votre paiement ; cela prend en général quelques secondes. Vous recevrez un courriel." %}</p>
+  {% endif %}
+  {% url 'dashboard:orders' as orders_url %}
+  <div class="cluster">{% if orders_url %}<a class="btn" href="{{ orders_url }}">{% trans "Voir mes commandes" %}</a>{% endif %}<a class="btn secondary" href="{% url 'pages:home' %}">{% trans "Retour à l'accueil" %}</a></div>
+</div>
+{% endblock %}

@@ -1,101 +1,59 @@
 {% extends "base.html" %}
-{% load i18n %}
-{% load static %}
-{% block title %}{% trans "Apprenez. Codez. Innovez avec l'IA" %}{% endblock %}
-{% block head %}
-  {# Préchargements : la scène 3D et sa police se téléchargent en même temps que la feuille de style. #}
-  <link rel="preload" href="{% static 'fonts/poppins-latin-800-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'js/hero3d.js' %}" as="script" fetchpriority="high">
-  <script>
-    // Navigateur compatible WebGL : l'image plate reste masquée et la scène 3D s'affiche directement.
-    if ("WebGLRenderingContext" in window) document.documentElement.classList.add("webgl");
-  </script>
-{% endblock %}
+{% load seo_platform i18n %}
+{% block title %}{% trans "Intelligence artificielle, logiciels, automatisation et formation" %}{% endblock %}
+{% block og_title %}BATCH CODE IA{% endblock %}
+{% block head %}{% organization_jsonld %}{% endblock %}
 {% block content %}
-<section class="home-hero">
+<section class="hero-block" aria-labelledby="hero-title">
   <div>
-    <h1>{% trans "Apprenez. Codez." %}<br><span class="hl">{% trans "Innovez" %}</span> {% trans "avec l'IA." %}</h1>
-    <p class="lead">{% trans "Batch Code IA est une plateforme complète pour maîtriser la programmation et l'intelligence artificielle à travers des cours pratiques et des projets réels." %}</p>
-    <div class="hero-cta">
-      <a class="btn large" href="{% url 'courses:list' %}">{% trans "Découvrir les formations" %}</a>
-      <a class="btn secondary large" href="{% url 'pages:resources' %}">{% trans "Explorer les ressources" %}</a>
+    <span class="eyebrow">{{ BRAND_POSITIONING }}</span>
+    <h1 id="hero-title">{% trans "Construisez plus intelligemment." %}<br>{% trans "Automatisez le reste." %}</h1>
+    <p class="lead">{% trans "Batch Code IA conçoit des agents d'intelligence artificielle, des logiciels et des automatisations pour les entreprises, et forme les développeurs qui les construisent." %}</p>
+    <div class="cluster">
+      <a class="btn large" href="{% url 'accounts:signup' %}">{% trans "Commencer" %}</a>
+      <a class="btn secondary large" href="{% url 'solutions:home' %}">{% trans "Explorer nos solutions" %}</a>
     </div>
   </div>
-  <div class="stage" id="hero-3d">
-    <img class="fallback" src="{% static 'img/hero.svg' %}" alt="{% trans "Un ordinateur affichant du code, un cerveau, les icônes Python, JavaScript, Django et une base de données" %}" width="560" height="420">
-  </div>
-  <script>
-    // Filet de sécurité : si la scène 3D n'est pas prête après 6 secondes, on montre l'image plate.
-    setTimeout(function () {
-      var stage = document.getElementById("hero-3d");
-      if (!stage.dataset.ready) stage.classList.add("no-3d");
-    }, 6000);
-  </script>
-</section>
-
-<section class="section" aria-labelledby="why">
-  <div class="why">
-    <div class="intro">
-      <h2 id="why">{% trans "Pourquoi Batch Code IA ?" %}</h2>
-      <p>{% trans "Tout ce qu'il faut pour apprendre, pratiquer et prouver ce que vous savez faire, au même endroit." %}</p>
-    </div>
-    <div class="features">
-      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="5" x2="10" y2="19"/></svg></div><h3>{% trans "Des cours pratiques" %}</h3><p>{% trans "Leçons en texte, vidéo et PDF, organisées en modules, avec des ressources à télécharger." %}</p></div>
-      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6c0 2 1 3.5 2 4.5V17h8v-3.5c1-1 2-2.5 2-4.5a6 6 0 0 0-6-6z"/><line x1="9" y1="20" x2="15" y2="20"/></svg></div><h3>{% trans "Batch AI, votre assistant" %}</h3><p>{% trans "Posez vos questions sur une leçon, comprenez vos erreurs et recevez des recommandations." %}</p></div>
-      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="3 17 9 11 13 15 21 6"/><polyline points="15 6 21 6 21 12"/></svg></div><h3>{% trans "Une progression claire" %}</h3><p>{% trans "Suivez votre avancement, passez des quiz corrigés tout de suite et reprenez où vous en étiez." %}</p></div>
-      <div class="feature"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><polyline points="8.5 14 7 22 12 19 17 22 15.5 14"/></svg></div><h3>{% trans "Un certificat vérifiable" %}</h3><p>{% trans "Terminez un cours et obtenez une attestation avec un code que chacun peut vérifier." %}</p></div>
-    </div>
+  <div class="hero-visual" aria-hidden="true">
+    {% include "components/platform_diagram.html" %}
   </div>
 </section>
 
-<section class="section" aria-labelledby="ia">
-  <div class="ai-showcase">
-    <div>
-      <h2 id="ia">{% trans "Batch AI connaît votre leçon" %}</h2>
-      <p class="muted">{% trans "Bloqué sur une boucle ? Une erreur au quiz ? Batch AI explique avec les mots de la leçon, sans donner la réponse toute faite, et vous propose les prochains cours adaptés à votre niveau." %}</p>
-      <ul class="checks"><li>{% trans "Réponses liées à la leçon en cours" %}</li><li>{% trans "Explication de chaque erreur de quiz" %}</li><li>{% trans "Recommandations de formations" %}</li></ul>
-    </div>
-    <div class="chat" role="img" aria-label="{% trans "Exemple de conversation avec Batch AI" %}">
-      <div class="bubble me">{% trans "Pourquoi ma boucle" %} <code>{% trans "for" %}</code> {% trans "s'arrête avant le dernier élément ?" %}</div>
-      <div class="bubble ia"><b>{% trans "Batch AI" %}</b><span>{% trans "Avec" %} <code>{% trans "range(5)" %}</code>{% trans ", Python compte de 0 à 4. Pour aller jusqu'à 5, écris" %} <code>{% trans "range(6)" %}</code>{% trans ", ou parcours directement ta liste." %}</span></div>
-      <div class="bubble me">{% trans "Merci, c'est plus clair !" %}</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="how">
-  <div class="section-head"><h2 id="how">{% trans "Comment ça marche" %}</h2></div>
-  <ol class="steps">
-    <li class="step"><h3>{% trans "Choisissez une formation" %}</h3><p>{% trans "Parcourez le catalogue et testez les leçons en aperçu gratuit." %}</p></li>
-    <li class="step"><h3>{% trans "Apprenez en pratiquant" %}</h3><p>{% trans "Suivez les modules, passez les quiz et demandez de l'aide à Batch AI." %}</p></li>
-    <li class="step"><h3>{% trans "Obtenez votre certificat" %}</h3><p>{% trans "Terminez le cours et partagez une attestation vérifiable." %}</p></li>
-  </ol>
-</section>
-
-<section class="section" aria-labelledby="recent">
+<section class="section reveal" aria-labelledby="divisions">
   <div class="section-head">
-    <h2 id="recent">{% trans "Formations récentes" %}</h2>
-    <a href="{% url 'courses:list' %}">{% trans "Voir toutes les formations" %}</a>
+    <div><span class="eyebrow">{% trans "Une plateforme, quatre activités" %}</span><h2 id="divisions">{% trans "Tout ce qu'il faut pour construire avec l'IA" %}</h2></div>
+    <a class="arrow-link" href="{% url 'solutions:pricing' %}">{% trans "Voir les tarifs" %} {% include "components/icon.html" with name="arrow-right" %}</a>
   </div>
-  {% if courses %}
-    <div class="grid">
-      {% for course in courses %}{% include "courses/_card.html" %}{% endfor %}
-    </div>
-  {% else %}
-    <div class="notice">{% trans "Les premières formations arrivent bientôt." %}</div>
-  {% endif %}
+  <div class="grid-4">{% for d in DIVISIONS %}{% include "components/division_card.html" %}{% endfor %}</div>
 </section>
 
-<section class="cta-band">
-  <div>
-    <h2>{% trans "Prêt à passer au niveau supérieur ?" %}</h2>
-    <p>{% trans "Créez votre compte gratuitement et commencez dès aujourd'hui." %}</p>
+<section class="section reveal" aria-labelledby="start">
+  <div class="section-head"><div><span class="eyebrow">{% trans "Pour commencer" %}</span><h2 id="start">{% trans "Trois façons de travailler avec nous" %}</h2></div></div>
+  <div class="grid-3">
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="puzzle" %}</span><h3 style="margin-top:16px">{% trans "Confiez-nous un projet" %}</h3>
+      <p class="muted">{% trans "Site, application, agent IA ou automatisation : un forfait clair, ou un devis sous 2 jours ouvrables." %}</p>
+      <a class="arrow-link" href="{% url 'solutions:quote' %}">{% trans "Demander un devis" %} {% include "components/icon.html" with name="arrow-right" %}</a></div>
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="layers" %}</span><h3 style="margin-top:16px">{% trans "Utilisez nos produits" %}</h3>
+      <p class="muted">{% trans "Des logiciels, des agents IA et des workflows prêts à l'emploi, par abonnement." %}</p>
+      <a class="arrow-link" href="{% url 'catalog:products' %}">{% trans "Voir les produits" %} {% include "components/icon.html" with name="arrow-right" %}</a></div>
+    <div class="card"><span class="icon-box">{% include "components/icon.html" with name="academy" %}</span><h3 style="margin-top:16px">{% trans "Formez-vous" %}</h3>
+      <p class="muted">{% trans "Python, Django, IA, DevOps et automatisation : des cours pratiques et des projets réels." %}</p>
+      <a class="arrow-link" href="{% url 'courses:list' %}">{% trans "Voir les formations" %} {% include "components/icon.html" with name="arrow-right" %}</a></div>
   </div>
-  {% if user.is_authenticated %}
-    <a class="btn green large" href="{% url 'accounts:dashboard' %}">{% trans "Mon tableau de bord" %}</a>
-  {% else %}
-    <a class="btn green large" href="{% url 'accounts:signup' %}">{% trans "Créer mon compte" %}</a>
-  {% endif %}
 </section>
-<script src="{% static 'js/hero3d.js' %}" defer></script>
+
+{% if courses %}
+<section class="section reveal" aria-labelledby="recent">
+  <div class="section-head">
+    <div><span class="eyebrow">Batch Academy</span><h2 id="recent">{% trans "Formations à la une" %}</h2></div>
+    <a class="arrow-link" href="{% url 'courses:list' %}">{% trans "Toutes les formations" %} {% include "components/icon.html" with name="arrow-right" %}</a>
+  </div>
+  <div class="grid-3">{% for course in courses %}{% include "components/course_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="cta-band reveal">
+  <div><h2>{% trans "Un projet en tête ?" %}</h2><p>{% trans "Décrivez votre besoin : nous répondons avec une proposition claire, un prix et un délai." %}</p></div>
+  <div class="cluster"><a class="btn large" href="{% url 'solutions:quote' %}">{% trans "Demander un devis" %}</a><a class="btn secondary large" href="{% url 'accounts:signup' %}">{% trans "Créer un compte" %}</a></div>
+</section>
 {% endblock %}

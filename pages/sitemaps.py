@@ -40,4 +40,86 @@ class Courses(_Base):
         return obj.updated_at
 
 
-SITEMAPS = {"pages": StaticPages, "courses": Courses}
+class PlatformPages(_Base):
+    """Pages des divisions et pages commerciales de la plateforme."""
+
+    priority = 0.9
+    changefreq = "weekly"
+
+    def items(self):
+        return [
+            "agents:home", "catalog:home", "catalog:products", "automation:home", "automation:workflows", "automation:integrations",
+            "automation:solutions", "academy:home", "academy:instructors", "solutions:home", "solutions:pricing", "solutions:quote",
+            "content:blog", "content:docs",
+        ] + [("agents:list", c) for c in ("agents", "copilots", "solutions")]
+
+    def location(self, item):
+        if isinstance(item, tuple):
+            return reverse(item[0], args=[item[1]])
+        return reverse(item)
+
+
+class Products(_Base):
+    priority = 0.8
+    changefreq = "weekly"
+
+    def items(self):
+        from catalog.models import Product
+
+        return Product.objects.public().order_by("pk")
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+class Agents(_Base):
+    priority = 0.7
+    changefreq = "weekly"
+
+    def items(self):
+        from agents.models import AIAgent
+
+        return AIAgent.objects.filter(status__in=["beta", "live"]).exclude(access="staff").order_by("pk")
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+class ServicePackages(_Base):
+    priority = 0.8
+    changefreq = "monthly"
+
+    def items(self):
+        from solutions.models import ServicePackage
+
+        return ServicePackage.objects.filter(is_active=True).order_by("pk")
+
+
+class BlogPosts(_Base):
+    priority = 0.6
+    changefreq = "monthly"
+
+    def items(self):
+        from content.models import BlogPost
+
+        return BlogPost.objects.published().order_by("pk")
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+class DocPages(_Base):
+    priority = 0.5
+    changefreq = "monthly"
+
+    def items(self):
+        from content.models import DocumentationPage
+
+        return DocumentationPage.objects.filter(is_published=True).order_by("pk")
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+SITEMAPS = {"pages": StaticPages, "platform": PlatformPages, "courses": Courses, "products": Products, "agents": Agents,
+            "services": ServicePackages, "blog": BlogPosts, "docs": DocPages}

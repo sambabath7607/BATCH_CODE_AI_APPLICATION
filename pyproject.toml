@@ -1,0 +1,19 @@
+# Outils de qualité utilisés par la CI (.github/workflows/ci.yml). Le code Django se configure dans config/settings.py.
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = [".venv", "mobile", "frontend", "node_modules", "staticfiles", "media", "*/migrations/*"]
+
+[tool.ruff.lint]
+# Erreurs réelles seulement (syntaxe, noms indéfinis, imports inutilisés, variables inutilisées, redéfinitions) :
+# l'ancien code n'est pas reformaté, mais aucune vraie erreur ne passe (décision D18).
+select = ["E9", "F63", "F7", "F82", "F401", "F811", "F841"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/__init__.py" = ["F401"]
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests", "mobile", "frontend", "node_modules"]
+# B101 : assert (utilisé seulement dans les outils) ; B311 : random pour des données non sensibles (ex. code-rain, quiz).
+skips = ["B101", "B311"]

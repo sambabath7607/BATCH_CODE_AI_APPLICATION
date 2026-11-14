@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mes produits" %}{% endblock %}
+{% block dash_content %}
+<h1>{% trans "Mes produits" %}</h1>
+{% if products %}<h2>{% trans "Logiciels" %}</h2><div class="grid">{% for product in products %}{% include "catalog/_product_card.html" %}{% endfor %}</div>{% endif %}
+{% if packages %}<h2>{% trans "Services achetés" %}</h2><ul class="checks">{% for p in packages %}<li>{{ p.name }} — {{ p.summary }}</li>{% endfor %}</ul>{% endif %}
+{% if agents %}<h2>{% trans "Agents IA" %}</h2><div class="grid">{% for agent in agents %}{% include "agents/_agent_card.html" %}{% endfor %}</div>{% endif %}
+{% if not products and not packages and not agents %}<p class="muted">{% trans "Aucun produit pour le moment." %} <a href="{% url 'solutions:pricing' %}">{% trans "Voir les tarifs" %}</a></p>{% endif %}
+{% endblock %}

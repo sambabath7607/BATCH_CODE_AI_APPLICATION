@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block body_attrs %} data-division="software"{% endblock %}
+{% block title %}{% trans "Produits logiciels" %}{% endblock %}
+{% block meta_description %}{% trans "Les logiciels de Batch Software : SaaS, applications web, API et outils pour développeurs et entreprises." %}{% endblock %}
+{% block content %}
+<nav aria-label="{% trans "Fil d'Ariane" %}"><ol class="breadcrumb">
+  <li><a href="{% url 'pages:home' %}">{{ BRAND_NAME }}</a></li><li><a href="{% url 'catalog:home' %}">Batch Software</a></li><li aria-current="page">{% trans "Produits" %}</li>
+</ol></nav>
+<div class="page-head"><span class="eyebrow">Batch Software</span><h1>{% trans "Produits logiciels" %}</h1></div>
+
+<form class="filters" method="get" role="search">
+  <p style="margin:0"><label for="q">{% trans "Rechercher" %}</label><input id="q" type="search" name="q" value="{{ query }}" maxlength="80"></p>
+  <p style="margin:0"><label for="type">{% trans "Type" %}</label>
+    <select id="type" name="type"><option value="">{% trans "Tous" %}</option>{% for value, label in types %}<option value="{{ value }}"{% if value == current_type %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></p>
+  <p style="margin:0"><label for="categorie">{% trans "Catégorie" %}</label>
+    <select id="categorie" name="categorie"><option value="">{% trans "Toutes" %}</option>{% for c in categories %}<option value="{{ c.slug }}"{% if c.slug == current_category %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></p>
+  <button class="btn" type="submit">{% trans "Filtrer" %}</button>
+</form>
+
+{% if page.object_list %}
+  <div class="grid-3">{% for product in page.object_list %}{% include "components/product_card.html" %}{% endfor %}</div>
+  {% include "components/pagination.html" %}
+{% else %}
+  <p class="muted">{% trans "Aucun produit ne correspond à votre recherche." %}</p>
+{% endif %}
+{% endblock %}

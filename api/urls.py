@@ -10,6 +10,7 @@ router.register("me/orders", views.MyOrdersView, basename="api-order")
 router.register("instructor/courses", views.InstructorCourseViewSet, basename="api-instructor-course")
 
 urlpatterns = [
+    path("v1/", include("api.v1.urls")),  # API versionnée de la plateforme (l'ancienne API ci-dessous reste pour l'application mobile)
     path("auth/login/", views.LoginView.as_view(), name="api-login"),
     path("auth/logout/", views.LogoutView.as_view(), name="api-logout"),
     path("me/", views.MeView.as_view(), name="api-me"),

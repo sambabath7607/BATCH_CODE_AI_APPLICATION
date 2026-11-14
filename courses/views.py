@@ -12,31 +12,35 @@ from django.views.decorators.http import require_POST
 from analytics.logging import log_activity
 from analytics.models import ActivityLog
 
+from billing.access import has_academy_access
 from marketplace.membership import has_active_membership
 
 from .access import can_teach_course, is_enrolled
 from .forms import ReviewForm
 from .models import Category, Course, Review, course_teachers
+from .utils import lesson_count
 
 SORTS = {
+    "ordre": "position",  # l'ordre choisi par l'administrateur (par défaut)
     "recent": "-created_at",
     "price_asc": "price",
     "price_desc": "-price",
     "rating": "-avg_rating",
     "popular": "-n_students",
 }
+COURSES_PER_PAGE = 3  # page des formations : 3 par page, puis « Précédent / Suivant »
 
 
 def course_list(request):
     courses = (
         Course.objects.filter(is_published=True)
         .select_related("instructor", "category")
-        .annotate(avg_rating=Avg("reviews__rating"), n_students=Count("enrollments", distinct=True))
+        .annotate(avg_rating=Avg("reviews__rating"), n_students=Count("enrollments", distinct=True)).annotate(n_lessons=lesson_count())
     )
     q = request.GET.get("q", "").strip()
     category = request.GET.get("categorie", "")
     level = request.GET.get("niveau", "")
-    sort = request.GET.get("tri", "recent")
+    sort = request.GET.get("tri", "ordre")
     if q:
         courses = courses.filter(
             Q(title__icontains=q) | Q(subtitle__icontains=q) | Q(description__icontains=q)
@@ -47,8 +51,8 @@ def course_list(request):
         courses = courses.filter(level=level)
     if request.GET.get("gratuit") == "1":
         courses = courses.filter(price=0)
-    courses = courses.order_by(SORTS.get(sort, "-created_at"), "-id")
-    page = Paginator(courses, 12).get_page(request.GET.get("page"))
+    courses = courses.order_by(SORTS.get(sort, "position"), "position", "-id")
+    page = Paginator(courses, COURSES_PER_PAGE).get_page(request.GET.get("page"))
     return render(
         request,
         "courses/list.html",
@@ -85,6 +89,7 @@ def course_detail(request, slug):
             "own": own,
             "teachers": course_teachers(course),
             "has_membership": has_active_membership(request.user),
+            "has_academy_access": has_academy_access(request.user),
             "installment_choices": [
                 (n, course.price / n) for n in settings.INSTALLMENT_OPTIONS
                 if course.price >= settings.INSTALLMENT_MIN_TOTAL
@@ -156,3 +161,4 @@ def mux_webhook(request):
     except ValueError:
         return HttpResponseBadRequest("json invalide")
     return HttpResponse(status=200)
+
