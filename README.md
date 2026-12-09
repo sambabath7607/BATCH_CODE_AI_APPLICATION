@@ -266,3 +266,5 @@ templates/ static/ frontend/ mobile/ tests/ tools/
 - **Application mobile** : testée dans le navigateur contre l'API ; **jamais sur un appareil réel**. La publication sur l'App Store et Google Play demande vos comptes développeur (Apple : 99 $/an, Google : 25 $ une fois) et une revue des magasins.
 - **Stockage cloud (S3)** des fichiers et un service externe de suivi des erreurs : à ajouter selon votre hébergeur (les erreurs sont déjà envoyées par courriel aux administrateurs, voir `docs/observability.md`).
 - **Paiement réel** : Stripe n'a été testé qu'avec des simulations ; faites un achat en mode test avec vos clés avant le lancement.
+#   B A T C H _ C O D E _ A I _ A P P L I C A T I O N  
+ 

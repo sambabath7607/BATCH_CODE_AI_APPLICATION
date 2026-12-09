@@ -86,7 +86,15 @@
 
 /* Mode clair / sombre du contenu de la leçon seulement (bouton en haut de la leçon) : le cadre reprend
    les couleurs du mode choisi ; le fond, le menu et le sommaire gardent les leurs. */
-.lesson-body[data-theme=light] { background: var(--surface); color: var(--ink); }
+/* Cadre clair alors que le site est en mode sombre : les couleurs sont résolues sur :root (sombres), on redonne
+   donc ici les valeurs du thème clair de tokens.css (anciens noms inclus), sinon le fond restait noir. */
+.lesson-body[data-theme=light] {
+  color-scheme: light; color: #0E1116; background: #FFFFFF;
+  --background: #FFFFFF; --foreground: #0E1116; --card: #FFFFFF; --secondary: #F4F6F9; --muted: #566070;
+  --border: #E2E5EB; --border-strong: #CDD2DB; --accent: #2F5BEA; --accent-soft: rgba(47, 91, 234, .08);
+  --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F4F6F9; --ink: #0E1116; --line: #E2E5EB; --line-strong: #CDD2DB;
+  --link: #2F5BEA; --green: #157A46; --cyan: #2F5BEA; --violet: #2F5BEA; --good: #157A46; --bad: #C2362C; --star: #8A5A00;
+}
 /* Cadre sombre alors que le site est en mode clair : on lui rend les couleurs d'origine du mode sombre. */
 .lesson-body[data-theme=dark] {
   color-scheme: dark; color: #ECEEF2;
@@ -122,3 +130,11 @@
 
 /* Un bloc de code ou un tableau large défile dans son cadre au lieu d'élargir toute la page (téléphones surtout). */
 .lesson-layout > * { min-width: 0; }
+
+/* Encadré de définition (bloc ```definition) : le mot-clé en orange, puis sa définition. Sombre dans les deux modes,
+   comme les blocs de code. */
+.lecon-definition { margin: 14px 0; padding: 14px 16px; border: 1px solid rgba(245, 165, 36, .45); border-left: 4px solid #F5A524;
+  border-radius: var(--radius); background: #0a1030; color: #d7def7; }
+.lecon-definition .lecon-mot { margin: 0 0 6px; color: #F5A524; font: 700 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lecon-definition p { margin: 0 0 6px; }
+.lecon-definition p:last-child { margin-bottom: 0; }
